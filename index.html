@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Himavanth Karpurapu — AI/ML + Full-Stack Engineer. Portfolio built as an explorable 3D world." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>" />
+
+    <!-- Fonts: Fredoka (chunky display) + Nunito (friendly body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Himavanth Karpurapu</title>
+  </head>
+  <body>
+    <!-- Fixed full-viewport WebGL world lives behind everything -->
+    <canvas id="scene"></canvas>
+    <div id="scene-overlay" aria-hidden="true"></div>
+
+    <!-- Scroll progress rail -->
+    <div id="progress-rail" aria-hidden="true"><div id="progress-fill"></div></div>
+
+    <!-- Top navigation -->
+    <header id="nav">
+      <a href="#top" class="nav-brand" data-brand></a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#awards">Awards</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav-cta">Get in touch</a>
+      </nav>
+    </header>
+
+    <!-- Content is injected from content.js by main.js -->
+    <main id="app"></main>
+
+    <noscript>
+      <div style="padding:2rem;color:#1b2a3a;font-family:sans-serif">
+        This portfolio uses WebGL and JavaScript. Please enable JavaScript to view it.
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
