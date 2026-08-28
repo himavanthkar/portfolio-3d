@@ -2,64 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Himavanth Karpurapu — AI/ML + Full-Stack Engineer. Portfolio built as an explorable 3D world." />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Himavanth Karpurapu — AI/ML + Full-Stack Engineer. A portfolio you walk through: an explorable 3D city." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏙️</text></svg>" />
 
-    <!-- Social link previews (Open Graph + Twitter).
-         og-cover.jpg is served from /public at the site root.
-         Tip: for LinkedIn/Facebook, replace the two image URLs below with the
-         FULL absolute URL once deployed, e.g. https://your-site.vercel.app/og-cover.jpg -->
+    <!-- Social link previews (Open Graph + Twitter). Replace image URLs with the
+         absolute deployed URL for LinkedIn/Facebook, e.g. https://your-site.vercel.app/og-cover.jpg -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Himavanth Karpurapu — Portfolio" />
-    <meta property="og:description" content="AI/ML + Full-Stack Engineer. An explorable Roblox-style 3D portfolio, built with Three.js." />
+    <meta property="og:title" content="Himavanth Karpurapu — Portfolio City" />
+    <meta property="og:description" content="A portfolio you walk through: an explorable 3D city built with React Three Fiber." />
     <meta property="og:image" content="/og-cover.jpg" />
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="900" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Himavanth Karpurapu — Portfolio" />
-    <meta name="twitter:description" content="AI/ML + Full-Stack Engineer. An explorable Roblox-style 3D portfolio, built with Three.js." />
+    <meta name="twitter:title" content="Himavanth Karpurapu — Portfolio City" />
+    <meta name="twitter:description" content="A portfolio you walk through: an explorable 3D city built with React Three Fiber." />
     <meta name="twitter:image" content="/og-cover.jpg" />
 
-    <!-- Fonts: Fredoka (chunky display) + Nunito (friendly body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <title>Himavanth Karpurapu</title>
+    <title>Himavanth Karpurapu — Portfolio City</title>
   </head>
   <body>
-    <!-- Fixed full-viewport WebGL world lives behind everything -->
-    <canvas id="scene"></canvas>
-    <div id="scene-overlay" aria-hidden="true"></div>
-
-    <!-- Scroll progress rail -->
-    <div id="progress-rail" aria-hidden="true"><div id="progress-fill"></div></div>
-
-    <!-- Top navigation -->
-    <header id="nav">
-      <a href="#top" class="nav-brand" data-brand></a>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#awards">Awards</a>
-        <a href="#work">Work</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact" class="nav-cta">Get in touch</a>
-      </nav>
-    </header>
-
-    <!-- Content is injected from content.js by main.js -->
-    <main id="app"></main>
-
-    <noscript>
-      <div style="padding:2rem;color:#1b2a3a;font-family:sans-serif">
-        This portfolio uses WebGL and JavaScript. Please enable JavaScript to view it.
-      </div>
-    </noscript>
-
-    <script type="module" src="/src/main.js"></script>
+    <div id="root"></div>
+    <noscript>This portfolio needs JavaScript and WebGL enabled.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

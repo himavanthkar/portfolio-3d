@@ -1,16 +1,19 @@
-# portfolio-3d
+# portfolio-3d — Portfolio City
 
-Himavanth Karpurapu's personal portfolio, built as an explorable **Roblox-style 3D
-world** with **Three.js** + **Vite**. A bright, blocky town (green studded baseplate,
-a Noob avatar on a spawn pad, colorful buildings, trees, floating coins, drifting
-clouds) that the camera glides over as you scroll, with your resume content in
-chunky, readable panels on top.
+Himavanth Karpurapu's personal portfolio, built as a **walkable 3D city** with
+**React Three Fiber** + **Three.js** + **Vite**. Every building is a part of the
+résumé: walk up to one and its panel opens. Steer a blocky avatar in third-person,
+or press **V** to drop into first-person. Colorful low-poly town — studded baseplate,
+beacons you navigate by, trees, coins, real-time shadows.
+
+> **v2.** The `main` branch holds v1, a scroll-driven Roblox world. This branch rebuilds
+> it as an explorable city, inspired by the walkable-world approach in RepoWorld.
 
 ## Preview
 
-![Spawn point — the Noob avatar on the baseplate, with the town behind](screenshots/world-hero.jpg)
+![The city from above — every building is a résumé section, marked by a light beacon](screenshots/city-aerial.jpg)
 
-![Main street — the camera flying over the blocky town as you scroll](screenshots/world-town.jpg)
+![Street level — steer the avatar up to a building to read that section](screenshots/city-street.jpg)
 
 ## Run it
 
@@ -21,31 +24,47 @@ npm run dev
 
 Then open the printed local URL (default http://localhost:5173).
 
+## Controls
+
+| | |
+| --- | --- |
+| **Move** | `W` `A` `S` `D` / arrow keys |
+| **Look** | click to lock the mouse, then move it (`Esc` releases) |
+| **Sprint / Jump** | `Shift` / `Space` |
+| **Toggle 1st ⇄ 3rd person** | `V` |
+| **Read a section** | walk up to a building — its panel opens automatically |
+| **Mobile** | on-screen joystick to move, drag to look |
+
 ## Make it yours
 
-Edit **one file**: [`src/content.js`](src/content.js). Your name, role, tagline,
-projects, skills, and links all live there. Save and the page hot-reloads.
+Edit **one file**: [`src/content.js`](src/content.js) — name, role, experience,
+projects, skills, awards, and links. The city layout (which building is which
+section, positions, colors) lives in [`src/world.js`](src/world.js).
 
 ## Structure
 
 | File | What it does |
 | --- | --- |
-| `src/content.js` | All the text/data. **Edit this.** |
-| `src/scene.js`   | The Three.js Roblox-style world (avatar, buildings, camera). |
-| `src/main.js`    | Builds the DOM from `content.js` and wires scroll/mouse. |
-| `src/style.css`  | Dark theme, layout, typography. |
-| `index.html`     | Shell, fonts, canvas. |
+| `src/content.js` | All the résumé text/data. **Edit this.** |
+| `src/world.js` | Deterministic city layout: buildings, roads, trees, spawn. |
+| `src/state.js` | Shared mutable player state (no re-renders in the loop). |
+| `src/Scene.jsx` | The `<Canvas>` — lights, sky, and the world composition. |
+| `src/components/Player.jsx` | First/third-person controller, WASD, collision. |
+| `src/components/Avatar.jsx` | The Noob, with a walk cycle. |
+| `src/components/Buildings.jsx` | Section buildings, signs, and beacons. |
+| `src/components/HUD.jsx` | Overlay: intro, minimap, view toggle, section panels. |
+| `src/components/MobileControls.jsx` | Touch joystick + drag-look. |
 
-## Build for deploy
+## Build & deploy
 
 ```bash
 npm run build
 ```
 
-Outputs a static site to `dist/` — drop it on Netlify, Vercel, GitHub Pages, or any static host.
+Outputs a static site to `dist/`. `vercel.json` is included for one-click Vercel deploys.
 
 ## Notes
 
-- Respects `prefers-reduced-motion` (fewer particles, calmer camera).
-- Pauses the render loop when the tab is hidden.
-- Pixel ratio is capped at 2 for performance.
+- Third-person by default; first-person toggle (`V`). Auto third-person + joystick on touch.
+- Collision uses a spatial hash so the avatar slides along walls.
+- Real-time shadows; DPR capped for performance; render loop pauses when the tab is hidden.
