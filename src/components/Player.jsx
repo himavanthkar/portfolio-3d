@@ -209,8 +209,12 @@ export default function Player({ buildings = [], spawn = { x: 0, z: 8, yaw: 0 } 
       camera.lookAt(p.x + vdX, p.y + EYE + vdY, p.z + vdZ);
     } else {
       const tX = p.x, tY = p.y + THIRD_Y, tZ = p.z;
-      camera.position.set(tX - vdX * THIRD_DIST, tY - vdY * THIRD_DIST + 1.2, tZ - vdZ * THIRD_DIST);
-      if (camera.position.y < 1) camera.position.y = 1;
+      let cx = tX - vdX * THIRD_DIST, cy = tY - vdY * THIRD_DIST + 1.2, cz = tZ - vdZ * THIRD_DIST;
+      // pull the camera in if a building sits between it and the avatar
+      const d = pullInCamera(world.grid, tX, tY, tZ, cx, cy, cz);
+      cx = tX + (cx - tX) * d; cy = tY + (cy - tY) * d; cz = tZ + (cz - tZ) * d;
+      if (cy < 1) cy = 1;
+      camera.position.set(cx, cy, cz);
       camera.lookAt(tX, tY, tZ);
     }
 
@@ -240,6 +244,27 @@ export default function Player({ buildings = [], spawn = { x: 0, z: 8, yaw: 0 } 
       <Avatar />
     </group>
   );
+}
+
+// Returns a fraction [0..1] of the target->camera distance that keeps the camera
+// out of buildings, so backing the avatar against a wall doesn't clip the view.
+function pullInCamera(grid, tX, tY, tZ, cx, cy, cz) {
+  const dx = cx - tX, dy = cy - tY, dz = cz - tZ;
+  const STEPS = 8;
+  for (let i = 1; i <= STEPS; i++) {
+    const f = i / STEPS;
+    const x = tX + dx * f, y = tY + dy * f, z = tZ + dz * f;
+    const gx = Math.floor(x / CELL), gz = Math.floor(z / CELL);
+    const arr = grid.get(cellKey(gx, gz));
+    if (!arr) continue;
+    for (const b of arr) {
+      if (y > (b.height || 10)) continue;
+      if (Math.abs(x - b.x) < b.w / 2 + 0.4 && Math.abs(z - b.z) < b.d / 2 + 0.4) {
+        return Math.max(0.22, f - 1 / STEPS); // stop just before the wall
+      }
+    }
+  }
+  return 1;
 }
 
 // Push the player cylinder out of any overlapping building AABB along one axis.
