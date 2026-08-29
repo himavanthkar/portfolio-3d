@@ -1,5 +1,7 @@
 # portfolio-3d — Portfolio City
 
+https://himavanthkar.github.io/portfolio-3d/
+
 Himavanth Karpurapu's personal portfolio, built as a **walkable 3D city** with
 **React Three Fiber** + **Three.js** + **Vite**. Every building is a part of the
 résumé: walk up to one and its panel opens. Steer a blocky avatar in third-person,
