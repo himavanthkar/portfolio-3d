@@ -30,7 +30,7 @@ function lerpAngle(a, b, t) {
   return a + d * t;
 }
 
-export default function Player({ buildings = [], spawn = { x: 0, z: 8, yaw: 0 } }) {
+export default function Player({ colliders = [], buildings = [], spawn = { x: 0, z: 8, yaw: 0 } }) {
   const camera = useThree((s) => s.camera);
   const gl = useThree((s) => s.gl);
   const avatarRef = useRef();
@@ -43,11 +43,11 @@ export default function Player({ buildings = [], spawn = { x: 0, z: 8, yaw: 0 } 
   const faceAngle = useRef(spawn.yaw || 0);
   const keys = useRef({ f: false, b: false, l: false, r: false, sprint: false, jump: false });
 
-  // Spatial hash + bounds, rebuilt only when buildings change.
+  // Spatial hash + bounds, rebuilt only when colliders change.
   const world = useMemo(() => {
     const grid = new Map();
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
-    for (const b of buildings) {
+    for (const b of colliders) {
       const hw = b.w / 2, hd = b.d / 2;
       minX = Math.min(minX, b.x - hw); maxX = Math.max(maxX, b.x + hw);
       minZ = Math.min(minZ, b.z - hd); maxZ = Math.max(maxZ, b.z + hd);
@@ -63,7 +63,7 @@ export default function Player({ buildings = [], spawn = { x: 0, z: 8, yaw: 0 } 
     }
     if (!Number.isFinite(minX)) { minX = -40; maxX = 40; minZ = -40; maxZ = 40; }
     return { grid, minX: minX - BOUNDS, maxX: maxX + BOUNDS, minZ: minZ - BOUNDS, maxZ: maxZ + BOUNDS };
-  }, [buildings]);
+  }, [colliders]);
 
   // ---- keyboard ----
   useEffect(() => {
@@ -190,10 +190,23 @@ export default function Player({ buildings = [], spawn = { x: 0, z: 8, yaw: 0 } 
     const moving = inputMag > 0.01 && (v.x * v.x + v.z * v.z) > 1;
     playerState.moving = moving;
 
-    // ---- avatar transform ----
+    // ---- focus + inside (loop the ~10 landmark buildings directly) ----
+    let best = null, bestDist = Infinity, inside = null;
+    for (const b of buildings) {
+      const dx = Math.max(Math.abs(p.x - b.x) - b.w / 2, 0);
+      const dz = Math.max(Math.abs(p.z - b.z) - b.d / 2, 0);
+      const dist = Math.hypot(dx, dz);
+      if (dist < bestDist) { bestDist = dist; best = b; }
+      const it = (b.wallT || 0.6) + 0.2;
+      if (p.y < b.height && Math.abs(p.x - b.x) < b.w / 2 - it && Math.abs(p.z - b.z) < b.d / 2 - it) inside = b.id;
+    }
+    // Inside a room, always use first-person so the camera never sits outside the walls.
+    const fpv = mode === "first" || inside !== null;
+
+    // ---- avatar ----
     const av = avatarRef.current;
     if (av) {
-      av.visible = mode === "third";
+      av.visible = !fpv;
       av.position.set(p.x, p.y, p.z);
       const targetFace = moving ? Math.atan2(tx, tz) : Math.atan2(_f.x, _f.z);
       faceAngle.current = lerpAngle(faceAngle.current, targetFace, Math.min(1, dt * 10));
@@ -204,39 +217,25 @@ export default function Player({ buildings = [], spawn = { x: 0, z: 8, yaw: 0 } 
     const vdX = -Math.sin(yw) * Math.cos(pt);
     const vdY = Math.sin(pt);
     const vdZ = -Math.cos(yw) * Math.cos(pt);
-    if (mode === "first") {
+    if (fpv) {
       camera.position.set(p.x, p.y + EYE, p.z);
       camera.lookAt(p.x + vdX, p.y + EYE + vdY, p.z + vdZ);
     } else {
       const tX = p.x, tY = p.y + THIRD_Y, tZ = p.z;
       let cx = tX - vdX * THIRD_DIST, cy = tY - vdY * THIRD_DIST + 1.2, cz = tZ - vdZ * THIRD_DIST;
-      // pull the camera in if a building sits between it and the avatar
-      const d = pullInCamera(world.grid, tX, tY, tZ, cx, cy, cz);
-      cx = tX + (cx - tX) * d; cy = tY + (cy - tY) * d; cz = tZ + (cz - tZ) * d;
+      const dpull = pullInCamera(world.grid, tX, tY, tZ, cx, cy, cz);
+      cx = tX + (cx - tX) * dpull; cy = tY + (cy - tY) * dpull; cz = tZ + (cz - tZ) * dpull;
       if (cy < 1) cy = 1;
       camera.position.set(cx, cy, cz);
       camera.lookAt(tX, tY, tZ);
     }
 
-    // ---- publish + focus ----
+    // ---- publish ----
     playerState.x = p.x; playerState.y = p.y; playerState.z = p.z;
     playerState.yaw = yw; playerState.pitch = pt;
-
-    let best = null, bestDist = Infinity;
-    const pcx = Math.floor(p.x / CELL), pcz = Math.floor(p.z / CELL);
-    for (let cx = pcx - 2; cx <= pcx + 2; cx++)
-      for (let cz = pcz - 2; cz <= pcz + 2; cz++) {
-        const arr = world.grid.get(cellKey(cx, cz));
-        if (!arr) continue;
-        for (const b of arr) {
-          const dx = Math.max(Math.abs(p.x - b.x) - b.w / 2, 0);
-          const dz = Math.max(Math.abs(p.z - b.z) - b.d / 2, 0);
-          const dist = Math.hypot(dx, dz);
-          if (dist < bestDist) { bestDist = dist; best = b; }
-        }
-      }
     playerState.focusedSection = best && bestDist < FOCUS_RANGE ? best.id : null;
     playerState.focusedDistance = bestDist;
+    playerState.inside = inside;
   });
 
   return (

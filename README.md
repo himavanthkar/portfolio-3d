@@ -2,18 +2,19 @@
 
 Himavanth Karpurapu's personal portfolio, built as a **walkable 3D city** with
 **React Three Fiber** + **Three.js** + **Vite**. Every building is a part of the
-résumé: walk up to one and its panel opens. Steer a blocky avatar in third-person,
-or press **V** to drop into first-person. Colorful low-poly town — studded baseplate,
-beacons you navigate by, trees, coins, real-time shadows.
-
-> **v2.** The `main` branch holds v1, a scroll-driven Roblox world. This branch rebuilds
-> it as an explorable city, inspired by the walkable-world approach in RepoWorld.
+résumé: walk up to one — or **step inside through the door** — and its content
+appears. Steer a blocky avatar in third-person, or press **V** for first-person.
+Colorful low-poly town: studded baseplate, beacons you navigate by, trees, coins,
+real-time shadows. Prefer to skim? A **"view everything" page** (`#all`) lays the
+whole résumé out at once.
 
 ## Preview
 
 ![The city from above — every building is a résumé section, marked by a light beacon](screenshots/city-aerial.jpg)
 
 ![Street level — steer the avatar up to a building to read that section](screenshots/city-street.jpg)
+
+![Inside a building — walk through the door and the section is on the wall](screenshots/interior.jpg)
 
 ## Run it
 
@@ -33,6 +34,8 @@ Then open the printed local URL (default http://localhost:5173).
 | **Sprint / Jump** | `Shift` / `Space` |
 | **Toggle 1st ⇄ 3rd person** | `V` |
 | **Read a section** | walk up to a building — its panel opens automatically |
+| **Go inside** | walk through the door; the camera drops to first-person, content is on the wall |
+| **View everything** | the top-right button (or visit `#all`) opens a flat résumé page |
 | **Mobile** | on-screen joystick to move, drag to look |
 
 ## Make it yours
@@ -51,9 +54,10 @@ section, positions, colors) lives in [`src/world.js`](src/world.js).
 | `src/Scene.jsx` | The `<Canvas>` — lights, sky, and the world composition. |
 | `src/components/Player.jsx` | First/third-person controller, WASD, collision. |
 | `src/components/Avatar.jsx` | The Noob, with a walk cycle. |
-| `src/components/Buildings.jsx` | Section buildings, signs, and beacons. |
-| `src/components/HUD.jsx` | Overlay: intro, minimap, view toggle, section panels. |
+| `src/components/Buildings.jsx` | Hollow, enterable rooms (walls + door), signs, beacons, wall posters. |
+| `src/components/HUD.jsx` | Overlay: intro, minimap, view toggle, "view everything", section panels. |
 | `src/components/MobileControls.jsx` | Touch joystick + drag-look. |
+| `src/FlatPortfolio.jsx` | The `#all` "view everything" flat résumé page. |
 
 ## Build & deploy
 

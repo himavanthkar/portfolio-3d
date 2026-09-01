@@ -9,6 +9,7 @@ export const playerState = {
   moving: false,
   focusedSection: null,   // building id of the nearest landmark in range
   focusedDistance: Infinity,
+  inside: null,           // building id whose interior the player is standing in
 };
 
 export function resetPlayerState(spawn = {}) {

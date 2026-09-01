@@ -52,8 +52,12 @@ export function buildCity() {
   }
 
   // Coins floating down the avenue as a breadcrumb trail into the city.
+  // Skip any that would land inside a building (e.g. the on-axis ABOUT house).
   const coins = [];
-  for (let i = 0; i < 11; i++) coins.push({ x: (rnd() - 0.5) * 2.5, y: 2 + rnd() * 0.8, z: 3 - i * 6 });
+  for (let i = 0; i < 11; i++) {
+    const cx = (rnd() - 0.5) * 2.5, cz = 3 - i * 6, cy = 2 + rnd() * 0.8;
+    if (!nearBuilding(cx, cz)) coins.push({ x: cx, y: cy, z: cz });
+  }
 
   // Clouds
   const clouds = [
@@ -61,5 +65,26 @@ export function buildCity() {
     { x: -8, y: 30, z: -50, s: 1.1 }, { x: 26, y: 22, z: 4, s: 1.0 },
   ];
 
-  return { buildings, roads, spawn, trees, coins, clouds };
+  // Each building is a hollow room. Turn it into wall colliders with a door gap
+  // on the +Z face so the player can walk in. Walls are also what Buildings.jsx
+  // renders, so visuals and physics line up exactly.
+  const WALL_T = 0.6, DOOR_W = 3.0;
+  for (const b of buildings) {
+    const hw = b.w / 2, hd = b.d / 2, H = b.height;
+    const cs = [];
+    cs.push({ x: b.x, z: b.z - hd + WALL_T / 2, w: b.w, d: WALL_T, height: H, side: "back" });
+    cs.push({ x: b.x - hw + WALL_T / 2, z: b.z, w: WALL_T, d: b.d, height: H, side: "left" });
+    cs.push({ x: b.x + hw - WALL_T / 2, z: b.z, w: WALL_T, d: b.d, height: H, side: "right" });
+    const seg = hw - DOOR_W / 2; // width of each front segment beside the door
+    if (seg > 0.15) {
+      cs.push({ x: b.x - (DOOR_W / 2 + seg / 2), z: b.z + hd - WALL_T / 2, w: seg, d: WALL_T, height: H, side: "front" });
+      cs.push({ x: b.x + (DOOR_W / 2 + seg / 2), z: b.z + hd - WALL_T / 2, w: seg, d: WALL_T, height: H, side: "front" });
+    }
+    b.walls = cs;
+    b.wallT = WALL_T;
+    b.doorW = DOOR_W;
+  }
+  const colliders = buildings.flatMap((b) => b.walls);
+
+  return { buildings, roads, spawn, trees, coins, clouds, colliders };
 }

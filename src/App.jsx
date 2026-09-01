@@ -1,11 +1,15 @@
-import { Component, useEffect, useMemo } from "react";
+import { Component, useEffect, useMemo, useState } from "react";
 import Scene from "./Scene.jsx";
 import HUD from "./components/HUD.jsx";
 import MobileControls from "./components/MobileControls.jsx";
+import FlatPortfolio from "./FlatPortfolio.jsx";
 import { buildCity } from "./world.js";
 import { resetPlayerState } from "./state.js";
 
 const isTouch = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+
+const currentRoute = () =>
+  (typeof window !== "undefined" && window.location.hash.replace(/^#\/?/, "")) || "";
 
 /** Keeps a WebGL/component failure from taking down the whole page. */
 class SceneBoundary extends Component {
@@ -27,7 +31,16 @@ class SceneBoundary extends Component {
 
 export default function App() {
   const city = useMemo(() => buildCity(), []);
+  const [route, setRoute] = useState(currentRoute());
+
   useEffect(() => { resetPlayerState(city.spawn); }, [city]);
+  useEffect(() => {
+    const on = () => setRoute(currentRoute());
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
+
+  if (route === "all") return <FlatPortfolio />;
 
   return (
     <div className="rw-root">

@@ -124,6 +124,7 @@ export default function HUD({ city }) {
   const byId = useMemo(() => Object.fromEntries(buildings.map((b) => [b.id, b])), [buildings]);
   const [focusedId, setFocusedId] = useState(null);
   const [mode, setMode] = useState(playerState.mode);
+  const [inside, setInside] = useState(null);
   const [started, setStarted] = useState(false);
   const [, setTick] = useState(0);
   const startedRef = useRef(false);
@@ -132,6 +133,7 @@ export default function HUD({ city }) {
     const id = setInterval(() => {
       setFocusedId(playerState.focusedSection);
       setMode(playerState.mode);
+      setInside(playerState.inside);
       if (!startedRef.current && (playerState.locked || touchInput.driving)) {
         startedRef.current = true;
         setStarted(true);
@@ -151,12 +153,19 @@ export default function HUD({ city }) {
           <div className="rw-role">{content.role}</div>
         </div>
         <div className="rw-tools">
-          <button className="rw-btn" onClick={toggleView}>{mode === "third" ? "1st-person view" : "3rd-person view"} (V)</button>
+          <div className="rw-tool-row">
+            <a className="rw-btn ghost" href="#all">View everything ↗</a>
+            <button className="rw-btn" onClick={toggleView}>{mode === "third" ? "1st-person" : "3rd-person"} (V)</button>
+          </div>
           <Minimap buildings={buildings} />
         </div>
       </header>
 
       <SectionPanel b={focusedId ? byId[focusedId] : null} />
+
+      {inside && (
+        <div className="rw-inside">🏠 Inside <b>{byId[inside]?.sign}</b> — walk out the door to leave</div>
+      )}
 
       {!started && (
         <div className="rw-intro">
