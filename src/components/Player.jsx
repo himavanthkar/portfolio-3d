@@ -16,7 +16,7 @@ import Avatar from "./Avatar.jsx";
 import { playerState, touchInput } from "../state.js";
 
 const WALK = 8, SPRINT = 18, ACCEL = 12, GRAVITY = 30, JUMP = 9.5;
-const RADIUS = 0.8, CELL = 8, EYE = 4.4, THIRD_Y = 3.0, THIRD_DIST = 9;
+const RADIUS = 0.8, CELL = 8, EYE = 3.5, THIRD_Y = 3.0, THIRD_DIST = 9;
 const FOCUS_RANGE = 7, MAX_DT = 0.05, BOUNDS = 70;
 
 const KEY_OFF = 4096, KEY_SPAN = 8192;
@@ -41,6 +41,7 @@ export default function Player({ colliders = [], buildings = [], spawn = { x: 0,
   const vel = useRef(new THREE.Vector3());
   const grounded = useRef(true);
   const faceAngle = useRef(spawn.yaw || 0);
+  const dragging = useRef(false);
   const keys = useRef({ f: false, b: false, l: false, r: false, sprint: false, jump: false });
 
   // Spatial hash + bounds, rebuilt only when colliders change.
@@ -79,6 +80,7 @@ export default function Player({ colliders = [], buildings = [], spawn = { x: 0,
         case "KeyV": if (!e.repeat) playerState.mode = playerState.mode === "third" ? "first" : "third"; break;
         default: return;
       }
+      playerState.locked = true; // engaged — dismisses the intro
       if (e.code === "Space" || e.code.startsWith("Arrow")) e.preventDefault();
     };
     const up = (e) => {
@@ -103,24 +105,31 @@ export default function Player({ colliders = [], buildings = [], spawn = { x: 0,
     };
   }, []);
 
-  // ---- pointer lock + mouse look (desktop) ----
+  // ---- drag-to-look (desktop). No pointer lock: the cursor stays visible so HUD
+  // buttons are always clickable, and there's no "press Esc" to discover. ----
   useEffect(() => {
     const el = gl.domElement;
-    const requestLock = () => { if (!playerState.locked) el.requestPointerLock?.(); };
-    const onLockChange = () => { playerState.locked = document.pointerLockElement === el; };
-    const onMove = (e) => {
-      if (document.pointerLockElement !== el) return;
-      yaw.current -= e.movementX * 0.0022;
-      pitch.current -= e.movementY * 0.0022;
-      pitch.current = Math.max(-1.2, Math.min(1.2, pitch.current));
+    const onDown = (e) => {
+      if (e.button !== 0) return;
+      dragging.current = true;
+      playerState.locked = true;         // engaged — dismisses the intro
+      el.style.cursor = "grabbing";
     };
-    el.addEventListener("click", requestLock);
-    document.addEventListener("pointerlockchange", onLockChange);
-    document.addEventListener("mousemove", onMove);
+    const onUp = () => { dragging.current = false; el.style.cursor = "grab"; };
+    const onMove = (e) => {
+      if (!dragging.current) return;
+      yaw.current -= e.movementX * 0.0034;
+      pitch.current -= e.movementY * 0.0034;
+      pitch.current = Math.max(-1.0, Math.min(1.0, pitch.current));
+    };
+    el.style.cursor = "grab";
+    el.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointermove", onMove);
     return () => {
-      el.removeEventListener("click", requestLock);
-      document.removeEventListener("pointerlockchange", onLockChange);
-      document.removeEventListener("mousemove", onMove);
+      el.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointermove", onMove);
     };
   }, [gl]);
 
@@ -151,16 +160,15 @@ export default function Player({ colliders = [], buildings = [], spawn = { x: 0,
     _f.set(-Math.sin(yw), 0, -Math.cos(yw));       // forward on XZ
     _r.set(-_f.z, 0, _f.x);                          // right on XZ
 
-    const active = playerState.locked || touchInput.driving;
+    // Movement is always live now (WASD / joystick). No click-to-lock needed.
+    const active = true;
     let iz = 0, ix = 0;
-    if (active) {
-      if (k.f) iz += 1;
-      if (k.b) iz -= 1;
-      if (k.r) ix += 1;
-      if (k.l) ix -= 1;
-      iz += touchInput.moveZ;
-      ix += touchInput.moveX;
-    }
+    if (k.f) iz += 1;
+    if (k.b) iz -= 1;
+    if (k.r) ix += 1;
+    if (k.l) ix -= 1;
+    iz += touchInput.moveZ;
+    ix += touchInput.moveX;
     const inputMag = Math.hypot(ix, iz);
     const sprinting = active && k.sprint && inputMag > 0.01;
     const speed = sprinting ? SPRINT : WALK;

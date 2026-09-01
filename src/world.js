@@ -68,7 +68,7 @@ export function buildCity() {
   // Each building is a hollow room. Turn it into wall colliders with a door gap
   // on the +Z face so the player can walk in. Walls are also what Buildings.jsx
   // renders, so visuals and physics line up exactly.
-  const WALL_T = 0.6, DOOR_W = 3.0;
+  const WALL_T = 0.6, DOOR_W = 2.6, DOOR_H = 4.2;
   for (const b of buildings) {
     const hw = b.w / 2, hd = b.d / 2, H = b.height;
     const cs = [];
@@ -83,6 +83,7 @@ export function buildCity() {
     b.walls = cs;
     b.wallT = WALL_T;
     b.doorW = DOOR_W;
+    b.doorH = DOOR_H;
   }
   const colliders = buildings.flatMap((b) => b.walls);
 

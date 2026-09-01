@@ -18,7 +18,7 @@ canvas { display: block; touch-action: none; }
 
 /* ---- HUD overlay (transparent to clicks except its interactive children) ---- */
 .rw-hud { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
-.rw-hud button, .rw-panel, .rw-minimap { pointer-events: auto; }
+.rw-hud button, .rw-hud a, .rw-panel, .rw-minimap { pointer-events: auto; }
 
 .rw-top {
   position: absolute; top: 0; left: 0; right: 0;

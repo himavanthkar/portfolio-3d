@@ -14,7 +14,7 @@ whole résumé out at once.
 
 ![Street level — steer the avatar up to a building to read that section](screenshots/city-street.jpg)
 
-![Inside a building — walk through the door and the section is on the wall](screenshots/interior.jpg)
+![A building's door — walk through it and the section is on the wall inside](screenshots/interior.jpg)
 
 ## Run it
 
@@ -30,7 +30,7 @@ Then open the printed local URL (default http://localhost:5173).
 | | |
 | --- | --- |
 | **Move** | `W` `A` `S` `D` / arrow keys |
-| **Look** | click to lock the mouse, then move it (`Esc` releases) |
+| **Look** | click-drag anywhere (cursor stays visible — no pointer lock) |
 | **Sprint / Jump** | `Shift` / `Space` |
 | **Toggle 1st ⇄ 3rd person** | `V` |
 | **Read a section** | walk up to a building — its panel opens automatically |

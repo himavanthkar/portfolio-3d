@@ -22,7 +22,6 @@ export default function MobileControls() {
       const t = e.changedTouches[0];
       stickId.current = t.identifier;
       touchInput.driving = true;
-      playerState.locked = false; // pointer lock not used on touch
       e.preventDefault();
     };
     const onStickMove = (e) => {

@@ -70,6 +70,21 @@ function Building({ b }) {
         <boxGeometry args={[w + 0.7, 0.8, d + 0.7]} />
         <meshStandardMaterial color={roof} roughness={0.9} flatShading />
       </mesh>
+      {/* door: a proper opening (doorH tall) closed off above by a lintel, with a frame */}
+      <mesh position={[0, (b.doorH + height) / 2, d / 2 - b.wallT / 2]} castShadow>
+        <boxGeometry args={[b.doorW, height - b.doorH, b.wallT]} />
+        <meshStandardMaterial color={color} roughness={0.9} flatShading />
+      </mesh>
+      {[-1, 1].map((sx) => (
+        <mesh key={`post${sx}`} position={[(sx * (b.doorW + 0.25)) / 2, b.doorH / 2, d / 2 + 0.04]} castShadow>
+          <boxGeometry args={[0.25, b.doorH + 0.25, 0.35]} />
+          <meshStandardMaterial color="#2c2119" roughness={1} />
+        </mesh>
+      ))}
+      <mesh position={[0, b.doorH + 0.12, d / 2 + 0.04]} castShadow>
+        <boxGeometry args={[b.doorW + 0.5, 0.25, 0.35]} />
+        <meshStandardMaterial color="#2c2119" roughness={1} />
+      </mesh>
       {/* windows on the two front segments */}
       {b.walls.filter((wl) => wl.side === "front").map((wl, i) => (
         <mesh key={`win${i}`} position={[wl.x - x, height * 0.6, d / 2 + 0.02]}>

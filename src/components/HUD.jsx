@@ -154,7 +154,7 @@ export default function HUD({ city }) {
         </div>
         <div className="rw-tools">
           <div className="rw-tool-row">
-            <a className="rw-btn ghost" href="#all">View everything ↗</a>
+            <button className="rw-btn ghost" onClick={() => { window.location.hash = "all"; }}>View everything ↗</button>
             <button className="rw-btn" onClick={toggleView}>{mode === "third" ? "1st-person" : "3rd-person"} (V)</button>
           </div>
           <Minimap buildings={buildings} />
@@ -177,17 +177,17 @@ export default function HUD({ city }) {
               {isTouch ? (
                 <span>Joystick to move · drag to look</span>
               ) : (
-                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Shift</kbd> sprint · <kbd>Space</kbd> jump · <kbd>V</kbd> view</span>
+                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <b>drag</b> to look · <kbd>Shift</kbd> sprint · <kbd>V</kbd> view</span>
               )}
             </div>
-            <div className="rw-intro-cta">{isTouch ? "Tap the joystick to begin" : "Click anywhere to explore"}</div>
+            <div className="rw-intro-cta">{isTouch ? "Move the joystick to begin" : "Press W or drag to begin"}</div>
           </div>
         </div>
       )}
 
       {started && !isTouch && (
         <div className="rw-hint">
-          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp;·&nbsp; mouse look &nbsp;·&nbsp; <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>Space</kbd> jump &nbsp;·&nbsp; <kbd>V</kbd> toggle view &nbsp;·&nbsp; <kbd>Esc</kbd> cursor
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk &nbsp;·&nbsp; <b>drag</b> to look &nbsp;·&nbsp; <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>Space</kbd> jump &nbsp;·&nbsp; <kbd>V</kbd> toggle view
         </div>
       )}
     </div>
