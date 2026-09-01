@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import * as THREE from "three";
 import { Html } from "@react-three/drei";
 import { content } from "../content.js";
+import HoloInterior from "./HoloInterior.jsx";
 
 /* A readable "poster" drawn to a canvas and hung on the interior back wall. */
 function posterTexture(title, lines) {
@@ -92,11 +93,15 @@ function Building({ b }) {
           <meshStandardMaterial color="#cdeeff" emissive="#8fc6e6" emissiveIntensity={0.35} roughness={0.6} />
         </mesh>
       ))}
-      {/* interior poster on the back wall */}
-      <mesh position={[0, Math.min(height * 0.5, 2.4), -d / 2 + b.wallT + 0.03]}>
-        <planeGeometry args={[posterW, posterH]} />
-        <meshBasicMaterial map={poster} toneMapped={false} />
-      </mesh>
+      {/* interior: holographic display (hero building) or the wall poster (others) */}
+      {b.id === "about" ? (
+        <HoloInterior building={b} kind="identity" />
+      ) : (
+        <mesh position={[0, Math.min(height * 0.5, 2.4), -d / 2 + b.wallT + 0.03]}>
+          <planeGeometry args={[posterW, posterH]} />
+          <meshBasicMaterial map={poster} toneMapped={false} />
+        </mesh>
+      )}
       {/* navigation beacon — starts above the roof so it never fills the room */}
       <mesh position={[0, height + 22, 0]}>
         <cylinderGeometry args={[0.32, 0.32, 44, 8]} />
