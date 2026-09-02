@@ -64,6 +64,7 @@ export default function Player({ buildings = [], spawn = { x: 0, z: 8, yaw: 0 } 
     if (!Number.isFinite(minX)) { minX = -40; maxX = 40; minZ = -40; maxZ = 40; }
     return { grid, minX: minX - BOUNDS, maxX: maxX + BOUNDS, minZ: minZ - BOUNDS, maxZ: maxZ + BOUNDS };
   }, [buildings]);
+  const byId = useMemo(() => Object.fromEntries(buildings.map((b) => [b.id, b])), [buildings]);
 
   // ---- keyboard ----
   useEffect(() => {
@@ -78,6 +79,12 @@ export default function Player({ buildings = [], spawn = { x: 0, z: 8, yaw: 0 } 
         case "Space": k.jump = true; break;
         case "KeyV": if (!e.repeat) playerState.mode = playerState.mode === "third" ? "first" : "third"; break;
         case "KeyR": if (!e.repeat) window.location.hash = "all"; break; // open the "view everything" page
+        case "KeyE":
+          if (e.repeat) break;
+          if (playerState.inside) playerState.inside = null;           // leave
+          else if (playerState.nearDoor) { playerState.inside = playerState.nearDoor; document.exitPointerLock?.(); }
+          break;
+        case "Escape": if (playerState.inside) playerState.inside = null; break;
         default: return;
       }
       if (e.code === "Space" || e.code.startsWith("Arrow")) e.preventDefault();
@@ -133,8 +140,23 @@ export default function Player({ buildings = [], spawn = { x: 0, z: 8, yaw: 0 } 
     vel.current.set(0, 0, 0);
   }, [spawn]);
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     const dt = Math.min(delta || 0, MAX_DT);
+
+    // ---- inside a building: fixed museum view, no walking ----
+    if (playerState.inside) {
+      const av = avatarRef.current; if (av) av.visible = false;
+      const b = byId[playerState.inside];
+      if (b) {
+        const t = state.clock.elapsedTime;
+        const eye = Math.min(b.height * 0.5 + 0.4, 3.3);
+        const pan = Math.sin(t * 0.25) * 1.4;
+        camera.position.set(b.inside.x, eye, b.inside.z);
+        camera.lookAt(b.lookAt.x + pan, eye - 0.25, b.lookAt.z);
+      }
+      return;
+    }
+
     const k = keys.current;
     const p = pos.current;
     const v = vel.current;
@@ -238,6 +260,15 @@ export default function Player({ buildings = [], spawn = { x: 0, z: 8, yaw: 0 } 
       }
     playerState.focusedSection = best && bestDist < FOCUS_RANGE ? best.id : null;
     playerState.focusedDistance = bestDist;
+
+    // ---- door proximity (drives the "press E to enter" prompt) ----
+    let nd = null, ndDist = Infinity;
+    for (const b of buildings) {
+      const dx = p.x - b.doorPos.x, dz = p.z - b.doorPos.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 4.8 && p.z > b.z && dist < ndDist) { nd = b.id; ndDist = dist; }
+    }
+    playerState.nearDoor = nd;
   });
 
   return (
