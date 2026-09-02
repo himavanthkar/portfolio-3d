@@ -120,4 +120,47 @@ export const content = {
     { group: "Cloud & DevOps", items: ["AWS", "Docker", "Kubernetes", "CircleCI", "GitHub Actions"] },
     { group: "Databases", items: ["PostgreSQL", "MySQL", "DynamoDB", "MongoDB", "Redis"] },
   ],
+
+  // --- Articles (write your own; these are starter examples — edit/replace) --
+  articles: [
+    { title: "When LLMs can't check their own work", blurb: "A plain-English tour of the generation–verification gap I research.", url: "#" },
+    { title: "Building a 7-agent system in a weekend", blurb: "What I learned wiring up Fetch.ai uAgents for Rewind.", url: "#" },
+    { title: "Local-first AI search, explained", blurb: "How Dispatch indexes text, images, and code on your own machine.", url: "#" },
+  ],
+
+  // --- Highlights: LinkedIn posts, conferences, prestigious awards ----------
+  highlights: {
+    conferences: [
+      "AWS re:Invent — All Builders Welcome Grant Scholar (1 of 100 globally)",
+      "TreeHacks @ Stanford — Healthcare AI Track Winner",
+      "UC Berkeley AI Hackathon — Winner",
+      "YC Startup School 2026",
+    ],
+    prestigious: [
+      "AWS re:Invent Grant Scholar — 100 selected worldwide",
+      "TreeHacks 2026 — Healthcare AI Track Winner (Stanford)",
+      "LA Hacks 2026 — 1st Place",
+    ],
+    // Paste your real LinkedIn post links + a one-line summary each.
+    linkedin: [
+      { text: "Add a LinkedIn post highlight here — one line about it.", url: "https://www.linkedin.com/in/himavanth-karpurapu-6907561b3/" },
+      { text: "…and another. These show inside the Highlights building.", url: "https://www.linkedin.com/in/himavanth-karpurapu-6907561b3/" },
+    ],
+  },
+
+  // --- "Explain like I'm 5" text, read aloud inside each building -----------
+  simple: {
+    about: "Hi! I'm Himavanth. I go to a big-kid school called SJSU to study computers, and I got the best grade you can get. I teach computers to think and to check their own work, and I love building apps that help people. I also win a lot of coding contests!",
+    "exp-0": "I'm a helper-scientist at my school. I study smart computer brains, called AI, to find out when they get an answer right but don't KNOW they're right — like guessing and not being sure. I even won a prize for explaining it!",
+    "exp-1": "Before school I had a real job making apps for a company far away in India. I built the behind-the-scenes parts that keep apps fast and safe, using Amazon's giant cloud computers.",
+    "proj-0": "Rewind is a team of 7 tiny robot-helpers inside your computer. They plan your day — calendar, emails, and to-dos — and you can even talk to them using smart glasses! It won a big prize at Stanford.",
+    "proj-1": "Dispatch is a super-fast search box for everything on your computer — words, pictures, and code — and it all stays private on YOUR machine. It won 1st place at LA Hacks!",
+    "proj-2": "NeuroBoost helps you get things done. You just talk, and it turns your voice into a to-do list and figures out what matters most. About a thousand people used it!",
+    "proj-3": "I moved a whole app onto Amazon's giant cloud so it never runs out of room and fixes itself when it gets busy. It also tests itself before going live.",
+    skills: "These are all the tools I know how to use — like a big toolbox! I can write in many computer languages and use lots of smart-computer and cloud tools.",
+    awards: "This is my trophy shelf! I've won lots of coding contests and special scholarships. My favorite: Amazon picked me as 1 of only 100 people in the whole world for a special program.",
+    articles: "This is where I share stories I write to teach people about computers and AI. New ones are coming soon!",
+    highlights: "Here are my proud moments — cool things I posted online, big conferences I got to attend, and my most special awards.",
+    contact: "Want to say hi or build something together? This is how you can reach me. My inbox is always open!",
+  },
 };

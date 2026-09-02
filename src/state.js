@@ -9,6 +9,9 @@ export const playerState = {
   moving: false,
   focusedSection: null,   // building id of the nearest landmark in range
   focusedDistance: Infinity,
+  nearDoor: null,         // building id whose door the player can enter
+  inside: null,           // building id the player has entered (museum view)
+  coins: 0,               // coins collected
 };
 
 export function resetPlayerState(spawn = {}) {
@@ -19,6 +22,9 @@ export function resetPlayerState(spawn = {}) {
   playerState.pitch = 0.12;
   playerState.focusedSection = null;
   playerState.focusedDistance = Infinity;
+  playerState.nearDoor = null;
+  playerState.inside = null;
+  playerState.coins = 0;
 }
 
 // Touch input, written by <MobileControls>, read by <Player>.

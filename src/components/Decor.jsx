@@ -1,16 +1,26 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { playerState } from "../state.js";
 
 function Coins({ coins = [] }) {
   const group = useRef();
+  const collected = useRef([]);
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     const g = group.current;
     if (!g) return;
     for (let i = 0; i < g.children.length; i++) {
       const c = g.children[i];
+      if (collected.current[i]) continue;
       c.rotation.y = t * 2 + i;
       c.position.y = coins[i].y + Math.sin(t * 1.6 + i) * 0.18;
+      // collect when the player walks into it
+      const dx = playerState.x - coins[i].x, dz = playerState.z - coins[i].z;
+      if (dx * dx + dz * dz < 2.4 * 2.4) {
+        collected.current[i] = true;
+        c.visible = false;
+        playerState.coins += 1;
+      }
     }
   });
   return (

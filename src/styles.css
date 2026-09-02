@@ -197,3 +197,35 @@ kbd { font-family: "Fredoka", sans-serif; font-size: 0.72rem; background: var(--
   @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
   .rw-role { display: none; }
 }
+
+/* ===================== v5: enter / coins / museum panel ===================== */
+.rw-coins { position: absolute; top: 76px; left: 16px; background: rgba(255,255,255,0.9);
+  border-radius: 999px; padding: 0.4rem 0.9rem; font-family: "Fredoka", sans-serif; font-weight: 700;
+  color: var(--ink); box-shadow: 0 6px 18px rgba(18,60,90,0.16); }
+
+.rw-enter { position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%);
+  background: rgba(10,149,232,0.95); color: #fff; padding: 0.6rem 1.2rem; border-radius: 999px;
+  font-family: "Fredoka", sans-serif; font-weight: 600; box-shadow: 0 8px 22px rgba(10,80,130,0.3);
+  animation: rwpulse 1.4s ease-in-out infinite; }
+.rw-enter kbd { background: rgba(255,255,255,0.25); color: #fff; border-color: rgba(255,255,255,0.4); }
+@keyframes rwpulse { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.05); } }
+
+.rw-center-wrap { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; padding: 1rem; }
+.rw-center { pointer-events: auto; width: min(680px, 92vw); max-height: 86vh; overflow-y: auto;
+  background: var(--card); border-radius: 22px; box-shadow: 0 30px 70px rgba(18,60,90,0.4);
+  padding: 1.8rem 2rem; position: relative; animation: rwpop 0.3s cubic-bezier(0.16,1,0.3,1); }
+@keyframes rwpop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+.rw-close { position: absolute; top: 12px; right: 12px; background: var(--card-2); color: var(--ink);
+  border: none; border-radius: 999px; padding: 0.4rem 0.9rem; font-family: "Fredoka", sans-serif; font-weight: 600; cursor: pointer; }
+.rw-center-body h2 { font-size: 1.8rem; }
+.rw-center-body ul { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.4rem; }
+.rw-center-body li { position: relative; padding-left: 1.2rem; color: var(--ink-dim); }
+.rw-center-body li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+.rw-simple { margin-top: 1.2rem; background: #fff7e8; border: 2px solid #ffe0a3; border-radius: 16px; padding: 1rem 1.2rem; }
+.rw-simple-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.5rem;
+  font-family: "Fredoka", sans-serif; font-weight: 600; color: #8a5a12; }
+.rw-simple p { color: #5a4620; font-size: 1.05rem; line-height: 1.6; }
+
+.art { background: var(--card-2); border-radius: 12px; padding: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.art .sub { font-size: 0.82rem; color: var(--ink-dim); margin: 0; }
+.go { display: inline-block; margin-top: 0.3rem; color: var(--accent); font-family: "Fredoka", sans-serif; font-size: 0.85rem; }

@@ -4,90 +4,137 @@ import { playerState, touchInput } from "../state.js";
 
 const isTouch = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 
-/* ------------------------------ section panels ---------------------------- */
+/* ------- the body of a section, shared by the side panel and the center panel ------- */
+function sectionBody(b) {
+  if (b.section === "about") return (
+    <>
+      <h2>About</h2>
+      {content.about.body.map((p, i) => <p key={i}>{p}</p>)}
+      <div className="chips">
+        {content.about.facts.map((f) => <span className="chip" key={f.label}><b>{f.label}:</b> {f.value}</span>)}
+      </div>
+    </>
+  );
+  if (b.section === "experience") { const e = content.experience[b.expIndex]; return (
+    <>
+      <div className="pill">{e.period}</div>
+      <h2>{e.role}</h2>
+      <div className="sub">{e.org} · {e.meta}</div>
+      <ul>{e.points.map((p, i) => <li key={i}>{p}</li>)}</ul>
+    </>
+  ); }
+  if (b.section === "project") { const p = content.projects[b.projIndex]; return (
+    <>
+      {p.award && <div className="pill">{p.award}</div>}
+      <h2>{p.title}</h2>
+      <p>{p.blurb}</p>
+      <div className="chips">{p.tech.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
+      {p.url && p.url !== "#" && <a className="btn" href={p.url} target="_blank" rel="noopener">View on GitHub →</a>}
+    </>
+  ); }
+  if (b.section === "skills") return (
+    <>
+      <h2>Skills</h2>
+      {content.skills.map((g) => (
+        <div className="skill-row" key={g.group}>
+          <div className="skill-label">{g.group}</div>
+          <div className="chips">{g.items.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
+        </div>
+      ))}
+    </>
+  );
+  if (b.section === "awards") return (
+    <>
+      <h2>Trophy shelf</h2>
+      <div className="award-list">
+        {content.awards.map((a) => (
+          <div className="award" key={a.title}><span className="medal">★</span><div><b>{a.title}</b><div className="sub">{a.sub}</div></div></div>
+        ))}
+      </div>
+    </>
+  );
+  if (b.section === "articles") return (
+    <>
+      <h2>Articles</h2>
+      <p>Things I write to explain AI and engineering in plain words.</p>
+      {content.articles.map((a, i) => (
+        <div className="art" key={i}>
+          <b>{a.title}</b><div className="sub">{a.blurb}</div>
+          {a.url && a.url !== "#" && <a className="go" href={a.url} target="_blank" rel="noopener">Read →</a>}
+        </div>
+      ))}
+    </>
+  );
+  if (b.section === "highlights") { const h = content.highlights; return (
+    <>
+      <h2>Highlights</h2>
+      <div className="skill-label">Conferences &amp; talks</div>
+      <ul>{h.conferences.map((c, i) => <li key={i}>{c}</li>)}</ul>
+      <div className="skill-label" style={{ marginTop: "0.8rem" }}>Most prestigious</div>
+      <ul>{h.prestigious.map((c, i) => <li key={i}>{c}</li>)}</ul>
+      <div className="skill-label" style={{ marginTop: "0.8rem" }}>LinkedIn posts</div>
+      {h.linkedin.map((l, i) => (
+        <div className="art" key={i}><div className="sub">{l.text}</div>{l.url && <a className="go" href={l.url} target="_blank" rel="noopener">Open →</a>}</div>
+      ))}
+    </>
+  ); }
+  if (b.section === "contact") return (
+    <>
+      <h2>Let's build something</h2>
+      <p>Have a role, an idea, or just want to talk shop?</p>
+      <a className="mailto" href={`mailto:${content.email}`}>{content.email}</a>
+      <div className="chips" style={{ marginTop: "1rem" }}>
+        {content.links.filter((l) => l.url && l.url !== "#").map((l) => (
+          <a className="btn" key={l.label} href={l.url} target="_blank" rel="noopener">{l.label}</a>
+        ))}
+      </div>
+    </>
+  );
+  return <h2>{b.sign}</h2>;
+}
+
 function SectionPanel({ b }) {
   if (!b) return null;
-  let inner = null;
-  if (b.section === "about") {
-    inner = (
-      <>
-        <h2>About</h2>
-        {content.about.body.slice(0, 2).map((p, i) => <p key={i}>{p}</p>)}
-        <div className="chips">
-          {content.about.facts.map((f) => (
-            <span className="chip" key={f.label}><b>{f.label}:</b> {f.value}</span>
-          ))}
-        </div>
-      </>
-    );
-  } else if (b.section === "experience") {
-    const e = content.experience[b.expIndex];
-    inner = (
-      <>
-        <div className="pill">{e.period}</div>
-        <h2>{e.role}</h2>
-        <div className="sub">{e.org} · {e.meta}</div>
-        <ul>{e.points.map((p, i) => <li key={i}>{p}</li>)}</ul>
-      </>
-    );
-  } else if (b.section === "project") {
-    const p = content.projects[b.projIndex];
-    inner = (
-      <>
-        {p.award && <div className="pill">{p.award}</div>}
-        <h2>{p.title}</h2>
-        <p>{p.blurb}</p>
-        <div className="chips">{p.tech.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
-        {p.url && p.url !== "#" && (
-          <a className="btn" href={p.url} target="_blank" rel="noopener">View on GitHub →</a>
-        )}
-      </>
-    );
-  } else if (b.section === "skills") {
-    inner = (
-      <>
-        <h2>Skills</h2>
-        {content.skills.map((g) => (
-          <div className="skill-row" key={g.group}>
-            <div className="skill-label">{g.group}</div>
-            <div className="chips">{g.items.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
-          </div>
-        ))}
-      </>
-    );
-  } else if (b.section === "awards") {
-    inner = (
-      <>
-        <h2>Trophy shelf</h2>
-        <div className="award-list">
-          {content.awards.map((a) => (
-            <div className="award" key={a.title}>
-              <span className="medal">★</span>
-              <div><b>{a.title}</b><div className="sub">{a.sub}</div></div>
+  return <aside className="rw-panel" key={b.id}>{sectionBody(b)}</aside>;
+}
+
+/* --------- big center "museum" panel shown when you enter a building -------- */
+function CenterPanel({ b, onLeave }) {
+  const [speaking, setSpeaking] = useState(false);
+  if (!b) return null;
+  const simple = content.simple[b.id] || "";
+  const speak = () => {
+    const synth = window.speechSynthesis;
+    if (!synth) return;
+    if (speaking) { synth.cancel(); setSpeaking(false); return; }
+    try {
+      const u = new SpeechSynthesisUtterance(simple);
+      u.rate = 0.96; u.pitch = 1.05;
+      u.onend = () => setSpeaking(false);
+      synth.cancel(); synth.speak(u); setSpeaking(true);
+    } catch { setSpeaking(false); }
+  };
+  return (
+    <div className="rw-center-wrap">
+      <div className="rw-center">
+        <button className="rw-close" onClick={onLeave}>Leave ✕ <kbd>E</kbd></button>
+        <div className="rw-center-body">{sectionBody(b)}</div>
+        {simple && (
+          <div className="rw-simple">
+            <div className="rw-simple-head">
+              <span>In simple words 🧒</span>
+              <button className="rw-btn" onClick={speak}>{speaking ? "◼ Stop" : "🔊 Read it to me"}</button>
             </div>
-          ))}
-        </div>
-      </>
-    );
-  } else if (b.section === "contact") {
-    inner = (
-      <>
-        <h2>Let's build something</h2>
-        <p>Have a role, an idea, or just want to talk shop?</p>
-        <a className="mailto" href={`mailto:${content.email}`}>{content.email}</a>
-        <div className="chips" style={{ marginTop: "1rem" }}>
-          {content.links.filter((l) => l.url && l.url !== "#").map((l) => (
-            <a className="btn" key={l.label} href={l.url} target="_blank" rel="noopener">{l.label}</a>
-          ))}
-        </div>
-      </>
-    );
-  }
-  return <aside className="rw-panel" key={b.id}>{inner}</aside>;
+            <p>{simple}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 }
 
 /* -------------------------------- minimap --------------------------------- */
-function Minimap({ buildings, tick }) {
+function Minimap({ buildings }) {
   const b = useMemo(() => {
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
     for (const bl of buildings) {
@@ -97,13 +144,11 @@ function Minimap({ buildings, tick }) {
     const pad = 16;
     return { minX: minX - pad, maxX: maxX + pad, minZ: minZ - pad, maxZ: maxZ + pad };
   }, [buildings]);
-
   const W = 150, H = 150;
   const sx = (x) => ((x - b.minX) / (b.maxX - b.minX)) * W;
   const sz = (z) => ((z - b.minZ) / (b.maxZ - b.minZ)) * H;
   const px = sx(playerState.x), pz = sz(playerState.z);
   const focused = playerState.focusedSection;
-
   return (
     <svg className="rw-minimap" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
       <rect x="0" y="0" width={W} height={H} rx="10" fill="rgba(20,40,60,0.55)" />
@@ -124,6 +169,9 @@ export default function HUD({ city }) {
   const byId = useMemo(() => Object.fromEntries(buildings.map((b) => [b.id, b])), [buildings]);
   const [focusedId, setFocusedId] = useState(null);
   const [mode, setMode] = useState(playerState.mode);
+  const [nearDoor, setNearDoor] = useState(null);
+  const [inside, setInside] = useState(null);
+  const [coins, setCoins] = useState(0);
   const [started, setStarted] = useState(false);
   const [, setTick] = useState(0);
   const startedRef = useRef(false);
@@ -132,16 +180,20 @@ export default function HUD({ city }) {
     const id = setInterval(() => {
       setFocusedId(playerState.focusedSection);
       setMode(playerState.mode);
-      if (!startedRef.current && (playerState.locked || touchInput.driving)) {
-        startedRef.current = true;
-        setStarted(true);
-      }
+      setNearDoor(playerState.nearDoor);
+      setInside(playerState.inside);
+      setCoins(playerState.coins);
+      if (!startedRef.current && (playerState.locked || touchInput.driving)) { startedRef.current = true; setStarted(true); }
       setTick((t) => (t + 1) % 100000);
     }, 90);
     return () => clearInterval(id);
   }, []);
 
+  // stop any narration when you leave a room
+  useEffect(() => { if (!inside) window.speechSynthesis?.cancel(); }, [inside]);
+
   const toggleView = () => { playerState.mode = playerState.mode === "third" ? "first" : "third"; setMode(playerState.mode); };
+  const leave = () => { window.speechSynthesis?.cancel(); playerState.inside = null; setInside(null); };
 
   return (
     <div className="rw-hud">
@@ -159,19 +211,29 @@ export default function HUD({ city }) {
         </div>
       </header>
 
-      <SectionPanel b={focusedId ? byId[focusedId] : null} />
+      <div className="rw-coins">🪙 {coins}</div>
+
+      {inside ? (
+        <CenterPanel b={byId[inside]} onLeave={leave} />
+      ) : (
+        <SectionPanel b={focusedId ? byId[focusedId] : null} />
+      )}
+
+      {!inside && nearDoor && started && (
+        <div className="rw-enter">Press <kbd>E</kbd> to enter <b>{byId[nearDoor]?.sign}</b></div>
+      )}
 
       {!started && (
         <div className="rw-intro">
           <div className="rw-intro-card">
             <div className="rw-intro-emoji">🏙️</div>
             <h1>Walk through my portfolio</h1>
-            <p>Every building is a part of my résumé. Walk up to one to read it.</p>
+            <p>Every building is part of my résumé. Walk up to read it, or step through the door to go inside. Grab coins along the way!</p>
             <div className="rw-keys">
               {isTouch ? (
                 <span>Joystick to move · drag to look</span>
               ) : (
-                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Shift</kbd> sprint · <kbd>Space</kbd> jump · <kbd>V</kbd> view</span>
+                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> enter · <kbd>Shift</kbd> sprint · <kbd>V</kbd> view</span>
               )}
             </div>
             <div className="rw-intro-cta">{isTouch ? "Tap the joystick to begin" : "Click anywhere to explore"}</div>
@@ -179,9 +241,9 @@ export default function HUD({ city }) {
         </div>
       )}
 
-      {started && !isTouch && (
+      {started && !isTouch && !inside && (
         <div className="rw-hint">
-          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp;·&nbsp; mouse look &nbsp;·&nbsp; <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>V</kbd> view &nbsp;·&nbsp; <kbd>R</kbd> résumé page &nbsp;·&nbsp; <kbd>Esc</kbd> cursor
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp;·&nbsp; <kbd>E</kbd> enter &nbsp;·&nbsp; <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>V</kbd> view &nbsp;·&nbsp; <kbd>R</kbd> résumé &nbsp;·&nbsp; <kbd>Esc</kbd> cursor
         </div>
       )}
     </div>
