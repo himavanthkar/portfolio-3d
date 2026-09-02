@@ -1,9 +1,9 @@
 {
   "name": "portfolio-3d",
   "private": true,
-  "version": "2.0.0",
+  "version": "4.0.0",
   "type": "module",
-  "description": "Portfolio as a walkable 3D city — React Three Fiber + Vite",
+  "description": "Portfolio as a walkable 3D city with a 'view everything' résumé page — React Three Fiber + Vite",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

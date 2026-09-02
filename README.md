@@ -8,8 +8,9 @@ résumé: walk up to one and its panel opens. Steer a blocky avatar in third-per
 or press **V** to drop into first-person. Colorful low-poly town — studded baseplate,
 beacons you navigate by, trees, coins, real-time shadows.
 
-> **v2.** The `main` branch holds v1, a scroll-driven Roblox world. This branch rebuilds
-> it as an explorable city, inspired by the walkable-world approach in RepoWorld.
+> **v4 — current version.** Walk the city, or hit **View everything** (top-right button or
+> the `R` key) for a flat résumé page. Earlier iterations live in git history: v1 was a
+> scroll-driven Roblox world; v2 the walkable city; v3 (enterable interiors) was dropped.
 
 ## Preview
 
