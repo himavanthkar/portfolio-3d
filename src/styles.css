@@ -129,3 +129,71 @@ kbd { font-family: "Fredoka", sans-serif; font-size: 0.72rem; background: var(--
   @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
   .rw-role { display: none; }
 }
+
+.rw-tool-row { display: flex; gap: 8px; }
+.rw-btn.ghost { background: rgba(255,255,255,0.9); color: var(--ink); box-shadow: 0 4px 0 rgba(18,41,59,0.15); }
+.rw-btn.ghost:active { box-shadow: 0 1px 0 rgba(18,41,59,0.15); }
+/* ======================= flat "view everything" page ======================= */
+.flat {
+  height: 100vh; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  background: linear-gradient(180deg, #eaf6ff, #f5fbff 240px);
+  color: var(--ink); padding-bottom: 3rem;
+}
+.flat-back {
+  position: sticky; top: 14px; margin: 14px 0 0 14px; display: inline-block;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.9rem; color: #fff;
+  background: var(--accent); padding: 0.5rem 1rem; border-radius: 999px; box-shadow: 0 4px 0 var(--accent-dk); z-index: 5;
+}
+.flat-hero { max-width: 900px; margin: 0 auto; padding: 2rem clamp(1.1rem, 5vw, 2rem) 1rem; }
+.flat-hero h1 { font-size: clamp(2.4rem, 8vw, 4rem); }
+.flat-hero .dot { color: var(--accent); }
+.flat-role { font-family: "Fredoka", sans-serif; font-size: clamp(1rem, 3vw, 1.4rem); color: var(--ink-dim); margin-top: 0.3rem; }
+.flat-tagline { color: var(--ink-dim); max-width: 60ch; margin-top: 0.9rem; font-size: 1.05rem; }
+.flat-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+.btn { display: inline-block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.9rem; color: #fff;
+  background: var(--accent); padding: 0.6rem 1.1rem; border-radius: 999px; box-shadow: 0 5px 0 var(--accent-dk); }
+.btn.ghost { background: #fff; color: var(--ink); box-shadow: 0 5px 0 rgba(18,41,59,0.15); }
+
+.flat-sec { max-width: 900px; margin: 0 auto; padding: 1.4rem clamp(1.1rem, 5vw, 2rem);
+  background: #fff; border-radius: var(--radius); box-shadow: 0 14px 34px rgba(18,60,90,0.10);
+  margin-bottom: 1.1rem; }
+.flat-sec > h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 1rem; }
+.flat-sec .dot { color: var(--accent); }
+.flat-about { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: start; }
+.flat-about p { color: var(--ink-dim); margin-bottom: 0.8rem; }
+.flat-facts { display: grid; gap: 0.7rem; }
+.flat-facts .fact { background: var(--card-2); border-radius: 12px; padding: 0.7rem 0.9rem; }
+.flat-facts .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint, #8aa0b3); font-weight: 800; }
+.flat-facts .value { font-family: "Fredoka", sans-serif; font-size: 1.05rem; }
+.flat-awards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.7rem; }
+.flat-awards .award { display: flex; align-items: center; gap: 0.7rem; background: var(--card-2); border-radius: 12px; padding: 0.6rem 0.8rem; }
+.flat-awards .sub { font-size: 0.78rem; color: var(--ink-dim); }
+.flat-exp .exp { border-left: 6px solid var(--accent); background: var(--card-2); border-radius: 12px; padding: 1.1rem 1.3rem; margin-bottom: 1rem; }
+.flat-exp .exp-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; align-items: baseline; }
+.flat-exp .exp-head h3 { font-size: 1.2rem; }
+.flat-exp .exp-head span { font-family: "Fredoka", sans-serif; color: var(--ink-dim); font-size: 0.88rem; }
+.flat-exp .sub { color: var(--ink-faint, #8aa0b3); font-size: 0.85rem; margin-bottom: 0.6rem; }
+.flat-exp ul { list-style: none; display: grid; gap: 0.45rem; }
+.flat-exp li { position: relative; padding-left: 1.2rem; color: var(--ink-dim); font-size: 0.92rem; }
+.flat-exp li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+.flat-projects { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.flat-projects .project { background: var(--card-2); border-radius: 14px; padding: 1.2rem 1.3rem; border-top: 6px solid var(--accent); }
+.flat-projects .project h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+.flat-projects .project p { color: var(--ink-dim); font-size: 0.92rem; margin-bottom: 0.7rem; }
+.flat-projects .go { display: inline-block; margin-top: 0.7rem; color: var(--accent); font-family: "Fredoka", sans-serif; font-size: 0.9rem; }
+.flat-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+.flat-skills .skill-label { font-family: "Fredoka", sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 0.5rem; }
+.flat-contact { text-align: center; }
+.flat-contact p { color: var(--ink-dim); max-width: 44ch; margin: 0.6rem auto 1.2rem; }
+.flat-contact .mailto { font-family: "Fredoka", sans-serif; font-size: clamp(1.1rem, 3vw, 1.5rem); color: var(--accent); border-bottom: 2px solid rgba(10,149,232,0.4); }
+.flat-footer { text-align: center; color: rgba(18,41,59,0.5); font-weight: 700; font-size: 0.85rem; padding: 1.5rem; max-width: 900px; margin: 0 auto; }
+@media (max-width: 720px) {
+  .flat-about { grid-template-columns: 1fr; }
+  .flat-projects { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .rw-panel { top: auto; bottom: 150px; transform: none; width: calc(100vw - 32px); right: 16px; left: 16px; max-height: 40vh; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .rw-role { display: none; }
+}

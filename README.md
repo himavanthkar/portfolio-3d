@@ -35,6 +35,7 @@ Then open the printed local URL (default http://localhost:5173).
 | **Sprint / Jump** | `Shift` / `Space` |
 | **Toggle 1st ⇄ 3rd person** | `V` |
 | **Read a section** | walk up to a building — its panel opens automatically |
+| **View everything** | the top-right button or press `R` — opens a flat résumé page (`#all`) |
 | **Mobile** | on-screen joystick to move, drag to look |
 
 ## Make it yours

@@ -151,7 +151,10 @@ export default function HUD({ city }) {
           <div className="rw-role">{content.role}</div>
         </div>
         <div className="rw-tools">
-          <button className="rw-btn" onClick={toggleView}>{mode === "third" ? "1st-person view" : "3rd-person view"} (V)</button>
+          <div className="rw-tool-row">
+            <button className="rw-btn ghost" onClick={() => { window.location.hash = "all"; }}>View everything ↗</button>
+            <button className="rw-btn" onClick={toggleView}>{mode === "third" ? "1st-person" : "3rd-person"} (V)</button>
+          </div>
           <Minimap buildings={buildings} />
         </div>
       </header>
@@ -178,7 +181,7 @@ export default function HUD({ city }) {
 
       {started && !isTouch && (
         <div className="rw-hint">
-          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp;·&nbsp; mouse look &nbsp;·&nbsp; <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>Space</kbd> jump &nbsp;·&nbsp; <kbd>V</kbd> toggle view &nbsp;·&nbsp; <kbd>Esc</kbd> cursor
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp;·&nbsp; mouse look &nbsp;·&nbsp; <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>V</kbd> view &nbsp;·&nbsp; <kbd>R</kbd> résumé page &nbsp;·&nbsp; <kbd>Esc</kbd> cursor
         </div>
       )}
     </div>

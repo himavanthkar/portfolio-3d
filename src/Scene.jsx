@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Sky, AdaptiveDpr, Preload } from "@react-three/drei";
 
@@ -11,13 +11,29 @@ import Player from "./components/Player.jsx";
 
 export default function Scene({ city }) {
   const { spawn } = city;
+  const createdRef = useRef(false);
+
+  // When the Canvas re-mounts into an already-laid-out page (returning from the
+  // flat view), R3F's first size measurement can be dropped, leaving a blank
+  // canvas. Nudge a window resize until onCreated fires, then stop.
+  useEffect(() => {
+    if (createdRef.current) return undefined;
+    let ticks = 0;
+    const id = setInterval(() => {
+      if (createdRef.current || ++ticks > 60) { clearInterval(id); return; }
+      window.dispatchEvent(new Event("resize"));
+    }, 120);
+    window.dispatchEvent(new Event("resize"));
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <Canvas
       shadows
       dpr={[1, 1.75]}
       gl={{ antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: import.meta.env.DEV }}
       camera={{ fov: 70, near: 0.1, far: 700, position: [spawn.x, 6, spawn.z + 8] }}
-      onCreated={(s) => { if (import.meta.env.DEV) window.__r3f = s; }}
+      onCreated={(s) => { createdRef.current = true; if (import.meta.env.DEV) window.__r3f = s; }}
     >
       <color attach="background" args={["#8fd6ff"]} />
       <fog attach="fog" args={["#bfe6ff", 60, 260]} />
