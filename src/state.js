@@ -1,4 +1,4 @@
-// Shared mutable state — written every frame by the Player controller and read by
+// Shared mutable state - written every frame by the Player controller and read by
 // the HUD via a light poll. Deliberately NOT React state, so the render loop never
 // re-renders. (Same pattern RepoWorld uses for playerState.)
 export const playerState = {

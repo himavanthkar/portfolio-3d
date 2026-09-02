@@ -1,18 +1,25 @@
 import { content } from "./content.js";
 
-// The "view everything at once" page — a classic scrollable résumé for anyone who'd
+const RESUME_PDF = `${import.meta.env.BASE_URL}Himavanth_Karpurapu_Resume.pdf`;
+const RESUME_FILE = "Himavanth_Karpurapu_Resume.pdf";
+
+// The "view everything at once" page - a classic scrollable résumé for anyone who'd
 // rather skim than walk the city. Reached at #all; links back to the city at #.
 export default function FlatPortfolio() {
   return (
     <div className="flat">
-      <a className="flat-back" href="#">← Back to the city</a>
+      <div className="flat-topbar">
+        <a className="flat-back" href="#">← Back to the city</a>
+        <a className="flat-download" href={RESUME_PDF} download={RESUME_FILE}>⬇ Download PDF</a>
+      </div>
 
       <header className="flat-hero">
         <h1>{content.name}<span className="dot">.</span></h1>
         <div className="flat-role">{content.role}</div>
         <p className="flat-tagline">{content.tagline}</p>
         <div className="flat-links">
-          <a className="btn" href={`mailto:${content.email}`}>{content.email}</a>
+          <a className="btn" href={RESUME_PDF} download={RESUME_FILE}>⬇ Download résumé (PDF)</a>
+          <a className="btn ghost" href={`mailto:${content.email}`}>{content.email}</a>
           {content.links.filter((l) => l.url && l.url !== "#").map((l) => (
             <a className="btn ghost" key={l.label} href={l.url} target="_blank" rel="noopener">{l.label}</a>
           ))}

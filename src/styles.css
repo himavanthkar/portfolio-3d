@@ -229,3 +229,10 @@ kbd { font-family: "Fredoka", sans-serif; font-size: 0.72rem; background: var(--
 .art { background: var(--card-2); border-radius: 12px; padding: 0.6rem 0.8rem; margin-top: 0.5rem; }
 .art .sub { font-size: 0.82rem; color: var(--ink-dim); margin: 0; }
 .go { display: inline-block; margin-top: 0.3rem; color: var(--accent); font-family: "Fredoka", sans-serif; font-size: 0.85rem; }
+
+/* ---- flat page: top bar + download button ---- */
+.flat-topbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; padding: 12px 16px; background: linear-gradient(#eaf6ff, rgba(234,246,255,0)); }
+.flat .flat-back { position: static; margin: 0; top: auto; }
+.flat-download { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.9rem; color: #fff;
+  background: #2ecc71; padding: 0.5rem 1.05rem; border-radius: 999px; box-shadow: 0 4px 0 #1f9e56; white-space: nowrap; }

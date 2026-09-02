@@ -1,5 +1,5 @@
 // ============================================================================
-//  YOUR CONTENT — edit here. Everything on the page is driven by this file.
+//  YOUR CONTENT - edit here. Everything on the page is driven by this file.
 //  (Street address and phone are intentionally left off a public page.
 //   Add them back if you want them visible.)
 // ============================================================================
@@ -39,7 +39,7 @@ export const content = {
   // --- Awards / recognition -------------------------------------------------
   awards: [
     { title: "AWS re:Invent Grant Scholar", sub: "100 selected globally" },
-    { title: "TreeHacks 2026 — Healthcare AI Track", sub: "Winner · Stanford" },
+    { title: "TreeHacks 2026: Healthcare AI Track", sub: "Winner · Stanford" },
     { title: "LA Hacks 2026", sub: "1st Place" },
     { title: "UC Berkeley AI Hackathon", sub: "Winner" },
     { title: "SJSU Grad Slam 2026", sub: "Winner" },
@@ -54,9 +54,9 @@ export const content = {
       role: "Research Intern",
       org: "San José State University",
       meta: "Advisor: Dr. Robert Chun",
-      period: "May 2025 – Present",
+      period: "May 2025 to Present",
       points: [
-        "Formalized the generation-verification gap in LLMs as G(M,T) − V(M,T) with LangGraph, building evaluation pipelines that quantify when models solve problems but cannot verify their own outputs.",
+        "Formalized the generation-verification gap in LLMs as G(M,T) - V(M,T) with LangGraph, building evaluation pipelines that quantify when models solve problems but cannot verify their own outputs.",
         "Benchmarked GPT-4o, Claude 3.5 Sonnet, Llama 3.1, and DeepSeek on GSM8K, MATH, HumanEval, and MBPP, analyzing false positives, calibration errors, and diversity collapse.",
         "Won SJSU Grad Slam 2026 presenting findings on when LLMs recognize their own mistakes.",
       ],
@@ -65,7 +65,7 @@ export const content = {
       role: "Software Engineer",
       org: "WinIT",
       meta: "Hyderabad, India",
-      period: "May 2022 – Jul 2024",
+      period: "May 2022 to Jul 2024",
       points: [
         "Delivered features for a production platform on AWS Lambda, API Gateway, and DynamoDB using GitHub Actions and Agile sprints across the full SDLC.",
         "Wrote and maintained Lambda functions and SQL queries, improving performance on high-traffic endpoints.",
@@ -81,7 +81,7 @@ export const content = {
       title: "Rewind",
       award: "TreeHacks 2026 Winner",
       blurb:
-        "A 7-agent autonomous scheduling system on Fetch.ai uAgents / Agentverse — agents coordinate calendar, email, tasks, and context, with Meta Ray-Ban glasses for hands-free voice capture.",
+        "A 7-agent autonomous scheduling system on Fetch.ai uAgents / Agentverse. Agents coordinate calendar, email, tasks, and context, with Meta Ray-Ban glasses for hands-free voice capture.",
       tech: ["Python", "Fetch.ai uAgents", "OpenAI API"],
       url: "https://github.com/himavanthkar",
     },
@@ -121,9 +121,9 @@ export const content = {
     { group: "Databases", items: ["PostgreSQL", "MySQL", "DynamoDB", "MongoDB", "Redis"] },
   ],
 
-  // --- Articles (write your own; these are starter examples — edit/replace) --
+  // --- Articles (write your own; these are starter examples, edit/replace) --
   articles: [
-    { title: "When LLMs can't check their own work", blurb: "A plain-English tour of the generation–verification gap I research.", url: "#" },
+    { title: "When LLMs can't check their own work", blurb: "A plain-English tour of the generation-verification gap I research.", url: "#" },
     { title: "Building a 7-agent system in a weekend", blurb: "What I learned wiring up Fetch.ai uAgents for Rewind.", url: "#" },
     { title: "Local-first AI search, explained", blurb: "How Dispatch indexes text, images, and code on your own machine.", url: "#" },
   ],
@@ -131,36 +131,36 @@ export const content = {
   // --- Highlights: LinkedIn posts, conferences, prestigious awards ----------
   highlights: {
     conferences: [
-      "AWS re:Invent — All Builders Welcome Grant Scholar (1 of 100 globally)",
-      "TreeHacks @ Stanford — Healthcare AI Track Winner",
-      "UC Berkeley AI Hackathon — Winner",
+      "AWS re:Invent: All Builders Welcome Grant Scholar (1 of 100 globally)",
+      "TreeHacks @ Stanford: Healthcare AI Track Winner",
+      "UC Berkeley AI Hackathon: Winner",
       "YC Startup School 2026",
     ],
     prestigious: [
-      "AWS re:Invent Grant Scholar — 100 selected worldwide",
-      "TreeHacks 2026 — Healthcare AI Track Winner (Stanford)",
-      "LA Hacks 2026 — 1st Place",
+      "AWS re:Invent Grant Scholar: 100 selected worldwide",
+      "TreeHacks 2026: Healthcare AI Track Winner (Stanford)",
+      "LA Hacks 2026: 1st Place",
     ],
     // Paste your real LinkedIn post links + a one-line summary each.
     linkedin: [
-      { text: "Add a LinkedIn post highlight here — one line about it.", url: "https://www.linkedin.com/in/himavanth-karpurapu-6907561b3/" },
+      { text: "Add a LinkedIn post highlight here, one line about it.", url: "https://www.linkedin.com/in/himavanth-karpurapu-6907561b3/" },
       { text: "…and another. These show inside the Highlights building.", url: "https://www.linkedin.com/in/himavanth-karpurapu-6907561b3/" },
     ],
   },
 
   // --- "Explain like I'm 5" text, read aloud inside each building -----------
   simple: {
-    about: "I'm Himavanth. After a couple of years working as a software engineer, I came to the U.S. for my Master's at San José State University — I wanted to get my foot in the door and really learn everything about AI. I leaned on that industry experience and threw myself into competitive hackathons, winning prizes at events like TreeHacks at Stanford and LA Hacks. Along the way I got deeply involved in the Bay Area startup scene — including SpartUp, my college's startup accelerator for Bay Area students — and I've built products like an AI tool to help people with ADHD stay focused. I love turning rough ideas into things people actually use.",
-    "exp-0": "I'm a helper-scientist at my school. I study smart computer brains, called AI, to find out when they get an answer right but don't KNOW they're right — like guessing and not being sure. I even won a prize for explaining it!",
+    about: "I'm Himavanth. After a couple of years working as a software engineer, I came to the U.S. for my Master's at San José State University, hoping to get my foot in the door and really learn everything about AI. I leaned on that industry experience and threw myself into competitive hackathons, winning prizes at events like TreeHacks at Stanford and LA Hacks. Along the way I got deeply involved in the Bay Area startup scene, including SpartUp, my college's startup accelerator for Bay Area students, and I've built products like an AI tool to help people with ADHD stay focused. I love turning rough ideas into things people actually use.",
+    "exp-0": "I'm a helper-scientist at my school. I study smart computer brains, called AI, to find out when they get an answer right but don't KNOW they're right, like guessing and not being sure. I even won a prize for explaining it!",
     "exp-1": "Before school I had a real job making apps for a company far away in India. I built the behind-the-scenes parts that keep apps fast and safe, using Amazon's giant cloud computers.",
-    "proj-0": "Rewind is a team of 7 tiny robot-helpers inside your computer. They plan your day — calendar, emails, and to-dos — and you can even talk to them using smart glasses! It won a big prize at Stanford.",
-    "proj-1": "Dispatch is a super-fast search box for everything on your computer — words, pictures, and code — and it all stays private on YOUR machine. It won 1st place at LA Hacks!",
+    "proj-0": "Rewind is a team of 7 tiny robot-helpers inside your computer. They plan your day (calendar, emails, and to-dos) and you can even talk to them using smart glasses! It won a big prize at Stanford.",
+    "proj-1": "Dispatch is a super-fast search box for everything on your computer (words, pictures, and code) and it all stays private on YOUR machine. It won 1st place at LA Hacks!",
     "proj-2": "NeuroBoost helps you get things done. You just talk, and it turns your voice into a to-do list and figures out what matters most. About a thousand people used it!",
     "proj-3": "I moved a whole app onto Amazon's giant cloud so it never runs out of room and fixes itself when it gets busy. It also tests itself before going live.",
-    skills: "These are all the tools I know how to use — like a big toolbox! I can write in many computer languages and use lots of smart-computer and cloud tools.",
+    skills: "These are all the tools I know how to use, like a big toolbox! I can write in many computer languages and use lots of smart-computer and cloud tools.",
     awards: "This is my trophy shelf! I've won lots of coding contests and special scholarships. My favorite: Amazon picked me as 1 of only 100 people in the whole world for a special program.",
     articles: "This is where I share stories I write to teach people about computers and AI. New ones are coming soon!",
-    highlights: "Here are my proud moments — cool things I posted online, big conferences I got to attend, and my most special awards.",
+    highlights: "Here are my proud moments: cool things I posted online, big conferences I got to attend, and my most special awards.",
     contact: "Want to say hi or build something together? This is how you can reach me. My inbox is always open!",
   },
 };

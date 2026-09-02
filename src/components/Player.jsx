@@ -1,12 +1,12 @@
 /**
- * Player — drives the R3F camera and the visible avatar.
+ * Player - drives the R3F camera and the visible avatar.
  *
  *   Third-person (default): WASD moves the Noob, camera orbits behind. Avatar visible.
  *   First-person (press V): camera sits at eye height. Avatar hidden.
  *   Desktop: click to lock the pointer for mouse-look; Esc releases.
  *   Mobile: on-screen joystick + drag-look via <MobileControls> (touchInput).
  *
- * Writes position/focus into the shared mutable `playerState` every frame — no React
+ * Writes position/focus into the shared mutable `playerState` every frame - no React
  * state in the loop, so nothing re-renders while you walk.
  */
 import { useEffect, useMemo, useRef } from "react";
