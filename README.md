@@ -8,9 +8,11 @@ résumé: walk up to one and its panel opens. Steer a blocky avatar in third-per
 or press **V** to drop into first-person. Colorful low-poly town — studded baseplate,
 beacons you navigate by, trees, coins, real-time shadows.
 
-> **v4 — current version.** Walk the city, or hit **View everything** (top-right button or
-> the `R` key) for a flat résumé page. Earlier iterations live in git history: v1 was a
-> scroll-driven Roblox world; v2 the walkable city; v3 (enterable interiors) was dropped.
+> **v5 — current version.** Walk the city, **press `E` at a door to go inside** a building
+> (a museum room + a big center panel with an "explain like I'm 5" **read-it-to-me**),
+> **collect coins** (🪙 counter), and visit the Articles + Highlights buildings. Or hit
+> **View everything** (top-right button / `R` key) for a flat résumé page. There's a lake, too.
+> History: v1 scroll world, v2 walkable city, v3 (holographic interiors) dropped, v4 added the résumé page.
 
 ## Preview
 
@@ -36,6 +38,8 @@ Then open the printed local URL (default http://localhost:5173).
 | **Sprint / Jump** | `Shift` / `Space` |
 | **Toggle 1st ⇄ 3rd person** | `V` |
 | **Read a section** | walk up to a building — its panel opens automatically |
+| **Enter a building** | press `E` at a door — museum room + a big panel with **🔊 read-it-to-me** |
+| **Collect coins** | walk into them — the 🪙 counter goes up |
 | **View everything** | the top-right button or press `R` — opens a flat résumé page (`#all`) |
 | **Mobile** | on-screen joystick to move, drag to look |
 
