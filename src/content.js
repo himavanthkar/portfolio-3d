@@ -150,7 +150,7 @@ export const content = {
 
   // --- "Explain like I'm 5" text, read aloud inside each building -----------
   simple: {
-    about: "Hi! I'm Himavanth. I go to a big-kid school called SJSU to study computers, and I got the best grade you can get. I teach computers to think and to check their own work, and I love building apps that help people. I also win a lot of coding contests!",
+    about: "I'm Himavanth. After a couple of years working as a software engineer, I came to the U.S. for my Master's at San José State University — I wanted to get my foot in the door and really learn everything about AI. I leaned on that industry experience and threw myself into competitive hackathons, winning prizes at events like TreeHacks at Stanford and LA Hacks. Along the way I got deeply involved in the Bay Area startup scene — including SpartUp, my college's startup accelerator for Bay Area students — and I've built products like an AI tool to help people with ADHD stay focused. I love turning rough ideas into things people actually use.",
     "exp-0": "I'm a helper-scientist at my school. I study smart computer brains, called AI, to find out when they get an answer right but don't KNOW they're right — like guessing and not being sure. I even won a prize for explaining it!",
     "exp-1": "Before school I had a real job making apps for a company far away in India. I built the behind-the-scenes parts that keep apps fast and safe, using Amazon's giant cloud computers.",
     "proj-0": "Rewind is a team of 7 tiny robot-helpers inside your computer. They plan your day — calendar, emails, and to-dos — and you can even talk to them using smart glasses! It won a big prize at Stanford.",

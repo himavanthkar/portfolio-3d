@@ -122,7 +122,7 @@ function CenterPanel({ b, onLeave }) {
         {simple && (
           <div className="rw-simple">
             <div className="rw-simple-head">
-              <span>In simple words 🧒</span>
+              <span>In a nutshell 💬</span>
               <button className="rw-btn" onClick={speak}>{speaking ? "◼ Stop" : "🔊 Read it to me"}</button>
             </div>
             <p>{simple}</p>
