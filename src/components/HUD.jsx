@@ -173,6 +173,7 @@ export default function HUD({ city }) {
   const [inside, setInside] = useState(null);
   const [coins, setCoins] = useState(0);
   const [started, setStarted] = useState(false);
+  const [showNudge, setShowNudge] = useState(false);
   const [, setTick] = useState(0);
   const startedRef = useRef(false);
 
@@ -192,8 +193,22 @@ export default function HUD({ city }) {
   // stop any narration when you leave a room
   useEffect(() => { if (!inside) window.speechSynthesis?.cancel(); }, [inside]);
 
+  // once they enter the city, briefly point out the always-there résumé escape hatch
+  useEffect(() => {
+    if (!started) return;
+    setShowNudge(true);
+    const t = setTimeout(() => setShowNudge(false), 7000);
+    return () => clearTimeout(t);
+  }, [started]);
+
   const toggleView = () => { playerState.mode = playerState.mode === "third" ? "first" : "third"; setMode(playerState.mode); };
   const leave = () => { window.speechSynthesis?.cancel(); playerState.inside = null; setInside(null); };
+  const openResume = (e) => { e?.stopPropagation?.(); setShowNudge(false); window.location.hash = "all"; };
+  const startExploring = (e) => {
+    e?.stopPropagation?.();
+    if (isTouch) { startedRef.current = true; setStarted(true); }        // reveal the joystick
+    else { document.querySelector("canvas")?.requestPointerLock?.(); }   // lock + begin (fires 'started' via the poll)
+  };
 
   return (
     <div className="rw-hud">
@@ -204,10 +219,13 @@ export default function HUD({ city }) {
         </div>
         <div className="rw-tools">
           <div className="rw-tool-row">
-            <button className="rw-btn ghost" onClick={() => { window.location.hash = "all"; }}>View everything ↗</button>
-            <button className="rw-btn" onClick={toggleView}>{mode === "third" ? "1st-person" : "3rd-person"} (V)</button>
+            <button className="rw-btn resume-pill" onClick={openResume} title="See the whole résumé on one page">📄 See everything</button>
+            <button className="rw-btn ghost" onClick={toggleView}>{mode === "third" ? "1st-person" : "3rd-person"} (V)</button>
           </div>
           <Minimap buildings={buildings} />
+          {started && !inside && showNudge && (
+            <div className="rw-nudge">Prefer a plain résumé? It is all up here <span aria-hidden="true">↑</span></div>
+          )}
         </div>
       </header>
 
@@ -227,16 +245,27 @@ export default function HUD({ city }) {
         <div className="rw-intro">
           <div className="rw-intro-card">
             <div className="rw-intro-emoji">🏙️</div>
-            <h1>Walk through my portfolio</h1>
-            <p>Every building is part of my résumé. Walk up to read it, or step through the door to go inside. Grab coins along the way!</p>
+            <h1>Welcome to my portfolio</h1>
+            <p>Two ways in. Pick whichever you like, you can switch anytime.</p>
+            <div className="rw-lobby">
+              <button className="rw-choice play" onClick={startExploring}>
+                <span className="rw-choice-emoji">🎮</span>
+                <span className="rw-choice-title">Explore in 3D</span>
+                <span className="rw-choice-sub">{isTouch ? "Walk the city with the joystick" : "Walk the city (WASD + mouse)"}</span>
+              </button>
+              <button className="rw-choice resume" onClick={openResume}>
+                <span className="rw-choice-emoji">📄</span>
+                <span className="rw-choice-title">See everything</span>
+                <span className="rw-choice-sub">Classic résumé, skim in seconds</span>
+              </button>
+            </div>
             <div className="rw-keys">
               {isTouch ? (
                 <span>Joystick to move · drag to look</span>
               ) : (
-                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> enter · <kbd>Shift</kbd> sprint · <kbd>V</kbd> view</span>
+                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> enter · <kbd>V</kbd> view · <kbd>R</kbd> résumé</span>
               )}
             </div>
-            <div className="rw-intro-cta">{isTouch ? "Tap the joystick to begin" : "Click anywhere to explore"}</div>
           </div>
         </div>
       )}
