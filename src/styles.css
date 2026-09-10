@@ -236,3 +236,63 @@ kbd { font-family: "Fredoka", sans-serif; font-size: 0.72rem; background: var(--
 .flat .flat-back { position: static; margin: 0; top: auto; }
 .flat-download { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.9rem; color: #fff;
   background: #2ecc71; padding: 0.5rem 1.05rem; border-radius: 999px; box-shadow: 0 4px 0 #1f9e56; white-space: nowrap; }
+
+/* ============ easier "See everything" discoverability ============ */
+/* the intro card catches its own clicks; clicking the world around it still starts 3D */
+.rw-intro-card { pointer-events: auto; }
+
+/* choose-your-path lobby on the opening screen */
+.rw-lobby { display: flex; gap: 12px; margin: 1.3rem 0 0.4rem; }
+.rw-choice {
+  flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  border: none; cursor: pointer; border-radius: 16px; padding: 1.05rem 0.9rem 1.1rem;
+  font-family: "Nunito", sans-serif; color: #fff; text-align: center;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.rw-choice:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.rw-choice:active { transform: translateY(2px); }
+.rw-choice-emoji { font-size: 1.9rem; line-height: 1; }
+.rw-choice-title { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.08rem; }
+.rw-choice-sub { font-size: 0.76rem; opacity: 0.9; }
+.rw-choice.play { background: var(--accent); box-shadow: 0 5px 0 var(--accent-dk); }
+.rw-choice.resume { background: #2ecc71; box-shadow: 0 5px 0 #1f9e56; }
+@media (max-width: 480px) { .rw-lobby { flex-direction: column; } }
+
+/* persistent green résumé pill in the top-right toolbar */
+.rw-btn.resume-pill { background: #2ecc71; box-shadow: 0 4px 0 #1f9e56; animation: resumePulse 2.6s ease-in-out infinite; }
+.rw-btn.resume-pill:active { box-shadow: 0 1px 0 #1f9e56; }
+@keyframes resumePulse {
+  0%, 100% { box-shadow: 0 4px 0 #1f9e56, 0 0 0 0 rgba(46,204,113,0.5); }
+  50%      { box-shadow: 0 4px 0 #1f9e56, 0 0 0 9px rgba(46,204,113,0); }
+}
+
+/* one-time coach mark under the toolbar */
+.rw-nudge {
+  margin-top: 4px; max-width: 190px; text-align: right; pointer-events: none;
+  background: rgba(22,41,59,0.92); color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 1.35;
+  padding: 0.45rem 0.7rem; border-radius: 12px; box-shadow: 0 8px 20px rgba(18,60,90,0.25);
+  animation: nudgeIn 0.3s ease both;
+}
+.rw-nudge span { color: #7ef0ab; }
+@keyframes nudgeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-btn.resume-pill { animation: none; }
+}
+
+/* ---- top-left Esc control (isolated from the bottom hint) ---- */
+.rw-escape {
+  position: absolute; top: 116px; left: 16px; z-index: 6;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.78rem; color: var(--ink);
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); border: none; cursor: pointer;
+  padding: 0.42rem 0.8rem; border-radius: 999px; box-shadow: 0 6px 18px rgba(18,60,90,0.18);
+}
+.rw-escape:hover { transform: translateY(-1px); }
+.rw-escape kbd { background: var(--card-2); font-size: 0.72rem; }
+
+/* ---- focused room: hide outside clutter when inside a building ---- */
+body.rw-inside .rw-sign { display: none !important; }          /* other buildings' floating labels */
+.rw-center-wrap {
+  background: radial-gradient(ellipse 72% 68% at 50% 44%, rgba(12,22,34,0) 38%, rgba(12,22,34,0.5) 100%);
+}
