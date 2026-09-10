@@ -201,6 +201,13 @@ export default function HUD({ city }) {
     return () => clearTimeout(t);
   }, [started]);
 
+  // inside a room: flag the body so the outside clutter (other buildings' floating
+  // signs) is hidden and the room reads as one focused space
+  useEffect(() => {
+    document.body.classList.toggle("rw-inside", !!inside);
+    return () => document.body.classList.remove("rw-inside");
+  }, [inside]);
+
   const toggleView = () => { playerState.mode = playerState.mode === "third" ? "first" : "third"; setMode(playerState.mode); };
   const leave = () => { window.speechSynthesis?.cancel(); playerState.inside = null; setInside(null); };
   const openResume = (e) => { e?.stopPropagation?.(); setShowNudge(false); window.location.hash = "all"; };
@@ -217,19 +224,27 @@ export default function HUD({ city }) {
           {content.name}<span className="dot">.</span>
           <div className="rw-role">{content.role}</div>
         </div>
-        <div className="rw-tools">
-          <div className="rw-tool-row">
-            <button className="rw-btn resume-pill" onClick={openResume} title="See the whole résumé on one page">📄 See everything</button>
-            <button className="rw-btn ghost" onClick={toggleView}>{mode === "third" ? "1st-person" : "3rd-person"} (V)</button>
+        {!inside && (
+          <div className="rw-tools">
+            <div className="rw-tool-row">
+              <button className="rw-btn resume-pill" onClick={openResume} title="See the whole résumé on one page">📄 See everything</button>
+              <button className="rw-btn ghost" onClick={toggleView}>{mode === "third" ? "1st-person" : "3rd-person"} (V)</button>
+            </div>
+            <Minimap buildings={buildings} />
+            {started && showNudge && (
+              <div className="rw-nudge">Prefer a plain résumé? It is all up here <span aria-hidden="true">↑</span></div>
+            )}
           </div>
-          <Minimap buildings={buildings} />
-          {started && !inside && showNudge && (
-            <div className="rw-nudge">Prefer a plain résumé? It is all up here <span aria-hidden="true">↑</span></div>
-          )}
-        </div>
+        )}
       </header>
 
-      <div className="rw-coins">🪙 {coins}</div>
+      {!inside && <div className="rw-coins">🪙 {coins}</div>}
+
+      {started && !isTouch && !inside && (
+        <button className="rw-escape" onClick={() => document.exitPointerLock?.()} title="Press Esc to free the mouse and use the menus">
+          <kbd>Esc</kbd> <span>menu &amp; cursor</span>
+        </button>
+      )}
 
       {inside ? (
         <CenterPanel b={byId[inside]} onLeave={leave} />
@@ -272,7 +287,7 @@ export default function HUD({ city }) {
 
       {started && !isTouch && !inside && (
         <div className="rw-hint">
-          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp;·&nbsp; <kbd>E</kbd> enter &nbsp;·&nbsp; <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>V</kbd> view &nbsp;·&nbsp; <kbd>R</kbd> résumé &nbsp;·&nbsp; <kbd>Esc</kbd> cursor
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp;·&nbsp; <kbd>E</kbd> enter &nbsp;·&nbsp; <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>V</kbd> view &nbsp;·&nbsp; <kbd>R</kbd> résumé
         </div>
       )}
     </div>

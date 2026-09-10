@@ -279,3 +279,20 @@ kbd { font-family: "Fredoka", sans-serif; font-size: 0.72rem; background: var(--
 @media (prefers-reduced-motion: reduce) {
   .rw-btn.resume-pill { animation: none; }
 }
+
+/* ---- top-left Esc control (isolated from the bottom hint) ---- */
+.rw-escape {
+  position: absolute; top: 116px; left: 16px; z-index: 6;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.78rem; color: var(--ink);
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); border: none; cursor: pointer;
+  padding: 0.42rem 0.8rem; border-radius: 999px; box-shadow: 0 6px 18px rgba(18,60,90,0.18);
+}
+.rw-escape:hover { transform: translateY(-1px); }
+.rw-escape kbd { background: var(--card-2); font-size: 0.72rem; }
+
+/* ---- focused room: hide outside clutter when inside a building ---- */
+body.rw-inside .rw-sign { display: none !important; }          /* other buildings' floating labels */
+.rw-center-wrap {
+  background: radial-gradient(ellipse 72% 68% at 50% 44%, rgba(12,22,34,0) 38%, rgba(12,22,34,0.5) 100%);
+}
