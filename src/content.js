@@ -38,7 +38,7 @@ export const content = {
 
   // --- Awards / recognition -------------------------------------------------
   awards: [
-    { title: "AWS re:Invent Grant Scholar", sub: "100 selected globally" },
+    { title: "AWS re:Invent Grant Scholar", sub: "200 chosen from 100,000 applicants" },
     { title: "TreeHacks 2026: Healthcare AI Track", sub: "Winner · Stanford" },
     { title: "LA Hacks 2026", sub: "1st Place" },
     { title: "UC Berkeley AI Hackathon", sub: "Winner" },
@@ -131,13 +131,13 @@ export const content = {
   // --- Highlights: LinkedIn posts, conferences, prestigious awards ----------
   highlights: {
     conferences: [
-      "AWS re:Invent: All Builders Welcome Grant Scholar (1 of 100 globally)",
+      "AWS re:Invent: All Builders Welcome Grant Scholar (200 chosen from 100,000 applicants at North America's largest tech conference)",
       "TreeHacks @ Stanford: Healthcare AI Track Winner",
       "UC Berkeley AI Hackathon: Winner",
       "YC Startup School 2026",
     ],
     prestigious: [
-      "AWS re:Invent Grant Scholar: 100 selected worldwide",
+      "AWS re:Invent Grant Scholar: 200 chosen from 100,000 applicants",
       "TreeHacks 2026: Healthcare AI Track Winner (Stanford)",
       "LA Hacks 2026: 1st Place",
     ],
@@ -158,7 +158,7 @@ export const content = {
     "proj-2": "NeuroBoost helps you get things done. You just talk, and it turns your voice into a to-do list and figures out what matters most. About a thousand people used it!",
     "proj-3": "I moved a whole app onto Amazon's giant cloud so it never runs out of room and fixes itself when it gets busy. It also tests itself before going live.",
     skills: "These are all the tools I know how to use, like a big toolbox! I can write in many computer languages and use lots of smart-computer and cloud tools.",
-    awards: "This is my trophy shelf! I've won lots of coding contests and special scholarships. My favorite: Amazon picked me as 1 of only 100 people in the whole world for a special program.",
+    awards: "This is my trophy shelf! I've won lots of coding contests and special scholarships. My favorite: Amazon picked me as one of just 200 people out of 100,000 who applied, for a special program at their biggest conference in North America.",
     articles: "This is where I share stories I write to teach people about computers and AI. New ones are coming soon!",
     highlights: "Here are my proud moments: cool things I posted online, big conferences I got to attend, and my most special awards.",
     contact: "Want to say hi or build something together? This is how you can reach me. My inbox is always open!",
