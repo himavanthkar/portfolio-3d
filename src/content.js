@@ -16,7 +16,7 @@ export const content = {
 
   links: [
     { label: "GitHub", url: "https://github.com/himavanthkar" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/himavanth-karpurapu-6907561b3/" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/himavanth-karpurapu/" },
     // Drop a link to your resume PDF here when it's hosted (Drive, site, etc.)
     { label: "Resume", url: "#" },
   ],
@@ -143,8 +143,8 @@ export const content = {
     ],
     // Paste your real LinkedIn post links + a one-line summary each.
     linkedin: [
-      { text: "Add a LinkedIn post highlight here, one line about it.", url: "https://www.linkedin.com/in/himavanth-karpurapu-6907561b3/" },
-      { text: "…and another. These show inside the Highlights building.", url: "https://www.linkedin.com/in/himavanth-karpurapu-6907561b3/" },
+      { text: "Add a LinkedIn post highlight here, one line about it.", url: "https://www.linkedin.com/in/himavanth-karpurapu/" },
+      { text: "…and another. These show inside the Highlights building.", url: "https://www.linkedin.com/in/himavanth-karpurapu/" },
     ],
   },
 
