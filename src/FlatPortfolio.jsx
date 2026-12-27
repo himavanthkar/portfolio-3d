@@ -1,12 +1,72 @@
+import { useState, useEffect } from "react";
 import { content } from "./content.js";
 
-const RESUME_PDF = `${import.meta.env.BASE_URL}Himavanth_Karpurapu_Resume.pdf`;
+const BASE = import.meta.env.BASE_URL;
+const RESUME_PDF = `${BASE}Himavanth_Karpurapu_Resume.pdf`;
 const RESUME_FILE = "Himavanth_Karpurapu_Resume.pdf";
-const OPEN_SOURCE_PAGE = `${import.meta.env.BASE_URL}open-source/`;
+const OPEN_SOURCE_PAGE = `${BASE}open-source/`;
+// Drop a photo named me.jpg into public/ and it appears automatically.
+const PHOTO = `${BASE}me.jpg`;
 
-// The "view everything at once" page - a classic scrollable résumé for anyone who'd
-// This is the primary site, served at the root. The 3D "Roblox" world lives at #roblox.
+const reduceMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Typewriter effect for the hero name, with a reduced-motion fallback.
+function useTypewriter(text, speed = 80) {
+  const [out, setOut] = useState(reduceMotion() ? text : "");
+  const [done, setDone] = useState(reduceMotion());
+  useEffect(() => {
+    if (reduceMotion()) {
+      setOut(text);
+      setDone(true);
+      return;
+    }
+    setOut("");
+    setDone(false);
+    let i = 0;
+    const id = setInterval(() => {
+      i += 1;
+      setOut(text.slice(0, i));
+      if (i >= text.length) {
+        clearInterval(id);
+        setDone(true);
+      }
+    }, speed);
+    return () => clearInterval(id);
+  }, [text, speed]);
+  return [out, done];
+}
+
+// Derive, from the real content, where a skill actually shows up.
+function whereUsed(skill) {
+  const s = skill.toLowerCase();
+  const proj = content.projects
+    .filter((p) => p.tech.some((t) => t.toLowerCase() === s) || p.blurb.toLowerCase().includes(s))
+    .map((p) => p.title);
+  const exp = content.experience
+    .filter((e) => (e.points.join(" ") + " " + (e.meta || "")).toLowerCase().includes(s))
+    .map((e) => e.org);
+  return [...new Set([...proj, ...exp])];
+}
+
+const LEVEL_RANK = { Advanced: 3, Proficient: 2, Familiar: 1 };
+
 export default function FlatPortfolio() {
+  const [typed, typedDone] = useTypewriter(content.name);
+  const [skill, setSkill] = useState(null);
+  const [photoOk, setPhotoOk] = useState(true);
+
+  const articles = content.articles.filter((a) => a.url && a.url !== "#");
+  const levels = content.skillLevels || {};
+
+  const scrollTo = (id) => (e) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+  };
+
   return (
     <div className="flat">
       <div className="flat-topbar">
@@ -15,12 +75,28 @@ export default function FlatPortfolio() {
       </div>
 
       <header className="flat-hero">
-        <h1>{content.name}<span className="dot">.</span></h1>
-        <div className="flat-role">{content.role}</div>
+        <div className="flat-hero-head">
+          {photoOk ? (
+            <img className="flat-avatar" src={PHOTO} alt={content.name} onError={() => setPhotoOk(false)} />
+          ) : (
+            <div className="flat-avatar flat-avatar-ph" aria-hidden="true">HK</div>
+          )}
+          <div className="flat-hero-id">
+            <h1 className="flat-name" aria-label={content.name}>
+              <span aria-hidden="true">{typed}</span>
+              {!typedDone && <span className="type-caret" aria-hidden="true"></span>}
+              <span className="dot">.</span>
+            </h1>
+            <div className="flat-role">{content.role}</div>
+          </div>
+        </div>
         <p className="flat-tagline">{content.tagline}</p>
         <div className="flat-links">
           <a className="btn" href={RESUME_PDF} download={RESUME_FILE}>Download résumé (PDF)</a>
           <a className="btn ghost" href={OPEN_SOURCE_PAGE}>Open source work →</a>
+          {articles.length > 0 && (
+            <a className="btn ghost" href="#writing" onClick={scrollTo("writing")}>Articles →</a>
+          )}
           <a className="btn ghost" href={`mailto:${content.email}`}>{content.email}</a>
           {content.links.filter((l) => l.url && l.url !== "#").map((l) => (
             <a className="btn ghost" key={l.label} href={l.url} target="_blank" rel="noopener">{l.label}</a>
@@ -77,11 +153,11 @@ export default function FlatPortfolio() {
         </div>
       </section>
 
-      {content.articles.filter((a) => a.url && a.url !== "#").length > 0 && (
-        <section className="flat-sec">
+      {articles.length > 0 && (
+        <section className="flat-sec" id="writing">
           <h2>Writing</h2>
           <div className="flat-writing">
-            {content.articles.filter((a) => a.url && a.url !== "#").map((a) => (
+            {articles.map((a) => (
               <article className="article" key={a.title}>
                 <a className="article-title" href={a.url} target="_blank" rel="noopener">{a.title}</a>
                 <p>{a.blurb}</p>
@@ -94,14 +170,47 @@ export default function FlatPortfolio() {
 
       <section className="flat-sec">
         <h2>Toolbox</h2>
+        <p className="flat-skills-hint">Tap a skill to see how I rate it and where I have used it.</p>
         <div className="flat-skills">
           {content.skills.map((g) => (
             <div className="skill-group" key={g.group}>
               <div className="skill-label">{g.group}</div>
-              <div className="chips">{g.items.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
+              <div className="chips">
+                {g.items.map((t) => (
+                  <button
+                    type="button"
+                    className={"chip chip-btn" + (skill === t ? " chip-on" : "")}
+                    key={t}
+                    aria-pressed={skill === t}
+                    onClick={() => setSkill(skill === t ? null : t)}
+                  >{t}</button>
+                ))}
+              </div>
             </div>
           ))}
         </div>
+        {skill && (() => {
+          const lv = levels[skill] || "Proficient";
+          const rank = LEVEL_RANK[lv] || 2;
+          const where = whereUsed(skill);
+          return (
+            <div className="skill-detail" role="status" aria-live="polite">
+              <button className="skill-detail-x" aria-label="Close" onClick={() => setSkill(null)}>×</button>
+              <div className="skill-detail-head">
+                <b>{skill}</b>
+                <span className="skill-level">
+                  <span className="dots" aria-hidden="true">
+                    {[1, 2, 3].map((i) => <i key={i} className={i <= rank ? "on" : ""}></i>)}
+                  </span>
+                  {lv}
+                </span>
+              </div>
+              <div className="skill-where">
+                {where.length ? <>Used in: {where.join(", ")}</> : <>Part of my core toolkit.</>}
+              </div>
+            </div>
+          );
+        })()}
       </section>
 
       <section className="flat-sec flat-contact">

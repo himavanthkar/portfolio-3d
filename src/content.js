@@ -137,6 +137,17 @@ export const content = {
     { group: "Databases", items: ["PostgreSQL", "MySQL", "DynamoDB", "MongoDB", "Redis"] },
   ],
 
+  // --- Skill levels (draft: adjust any of these) ----------------------------
+  // Used by the "tap a skill" detail. Levels: Advanced, Proficient, Familiar.
+  skillLevels: {
+    Python: "Advanced", Java: "Advanced", TypeScript: "Proficient", JavaScript: "Proficient", "C++": "Proficient", SQL: "Advanced", Go: "Familiar",
+    LangGraph: "Advanced", LangChain: "Advanced", LlamaIndex: "Proficient", MCP: "Advanced", "Fetch.ai uAgents": "Proficient", "Hugging Face": "Proficient",
+    PyTorch: "Proficient", TensorFlow: "Familiar", Pinecone: "Proficient", Neo4j: "Familiar", OpenSearch: "Familiar", "Vector DBs": "Proficient",
+    React: "Advanced", "Node.js": "Advanced", Django: "Proficient", FastAPI: "Proficient", "Spring Boot": "Familiar", "React Native": "Proficient",
+    AWS: "Advanced", Docker: "Proficient", Kubernetes: "Proficient", CircleCI: "Proficient", "GitHub Actions": "Advanced",
+    PostgreSQL: "Advanced", MySQL: "Proficient", DynamoDB: "Proficient", MongoDB: "Proficient", Redis: "Familiar",
+  },
+
   // --- Articles (the user's published newsletter pieces) -------------------
   articles: [
     {

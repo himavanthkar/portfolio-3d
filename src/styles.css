@@ -382,3 +382,30 @@ body.rw-inside .rw-sign { display: none !important; }          /* other building
 
 .flat-contact .mailto { color: var(--accent); border-bottom-color: rgba(138,53,40,0.4); font-family: "Fraunces", Georgia, serif; }
 .flat-footer { color: var(--ink-faint); font-weight: 400; font-family: "Fraunces", Georgia, serif; }
+
+/* ---- hero: photo + typewriter name ---- */
+.flat-hero-head { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+.flat-avatar { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; border: 1px solid var(--line); background: var(--card-2); }
+.flat-avatar-ph { display: grid; place-items: center; background: var(--accent); color: #fdf6ee; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 2rem; letter-spacing: 0.02em; }
+.flat-name { min-height: 1.1em; }
+.type-caret { display: inline-block; width: 3px; height: 0.82em; margin-left: 5px; background: var(--accent); vertical-align: baseline; animation: caretBlink 1s steps(1) infinite; }
+@keyframes caretBlink { 50% { opacity: 0; } }
+
+/* ---- interactive skills ---- */
+.flat-skills-hint { color: var(--ink-faint); font-size: 0.9rem; margin: -0.3rem 0 1.1rem; }
+.flat .chip-btn { cursor: pointer; font: inherit; font-family: "Fraunces", Georgia, serif; font-weight: 400; color: var(--ink); background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; padding: 0.28rem 0.8rem; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease; }
+.flat .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+.flat .chip-btn.chip-on { background: var(--accent); color: #fdf6ee; border-color: var(--accent); }
+.skill-detail { position: relative; margin-top: 1.3rem; background: var(--card-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.3rem 1.1rem; animation: skillIn 0.18s ease both; }
+@keyframes skillIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.skill-detail-head { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+.skill-detail-head b { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.15rem; }
+.skill-level { display: inline-flex; align-items: center; gap: 0.5rem; font-family: "Fraunces", Georgia, serif; font-size: 0.85rem; color: var(--ink-dim); }
+.skill-level .dots { display: inline-flex; gap: 3px; }
+.skill-level .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.skill-level .dots i.on { background: var(--accent); }
+.skill-where { margin-top: 0.5rem; color: var(--ink-dim); font-size: 0.95rem; }
+.skill-detail-x { position: absolute; top: 7px; right: 11px; border: none; background: none; font-size: 1.4rem; line-height: 1; color: var(--ink-faint); cursor: pointer; }
+.skill-detail-x:hover { color: var(--accent); }
+@media (max-width: 560px) { .flat-avatar { width: 68px; height: 68px; } .flat-avatar-ph { font-size: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .type-caret, .skill-detail { animation: none; } }
