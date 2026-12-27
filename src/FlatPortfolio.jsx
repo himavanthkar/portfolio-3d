@@ -7,6 +7,9 @@ const RESUME_FILE = "Himavanth_Karpurapu_Resume.pdf";
 const OPEN_SOURCE_PAGE = `${BASE}open-source/`;
 // Drop a photo named me.jpg into public/ and it appears automatically.
 const PHOTO = `${BASE}me.jpg`;
+// "Ask AI about me" lives at the site root (a Netlify Function). On static
+// hosts (GitHub Pages) this 404s, so the widget simply stays hidden.
+const AI_ENDPOINT = "/.netlify/functions/ask";
 
 const reduceMotion = () =>
   typeof window !== "undefined" &&
@@ -53,10 +56,106 @@ function whereUsed(skill) {
 
 const LEVEL_RANK = { Advanced: 3, Proficient: 2, Familiar: 1 };
 
+// Chat panel that answers from the resume via the Netlify Function.
+// Rendered only when the parent's health check says a provider is configured.
+function AskAISection() {
+  const first = content.firstName || content.name;
+  const [q, setQ] = useState("");
+  const [log, setLog] = useState([]);
+  const [busy, setBusy] = useState(false);
+
+  const suggestions = [
+    `What is ${first} working on right now?`,
+    "Which projects are the strongest?",
+    "What AI and agent tools does he use?",
+    "What awards has he won?",
+  ];
+
+  async function ask(question) {
+    const text = (question || "").trim();
+    if (!text || busy) return;
+    setQ("");
+    setLog((l) => [...l, { role: "you", text }]);
+    setBusy(true);
+    try {
+      const r = await fetch(AI_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: text }),
+      });
+      const j = await r.json().catch(() => ({}));
+      const answer =
+        r.ok && j.answer ? j.answer : j.message || "Sorry, something went wrong. Please try again.";
+      setLog((l) => [...l, { role: "ai", text: answer }]);
+    } catch {
+      setLog((l) => [...l, { role: "ai", text: "Sorry, I could not reach the assistant just now." }]);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="flat-sec flat-ask" id="ask">
+      <h2>Ask AI about me</h2>
+      <p className="flat-skills-hint">
+        A small assistant that answers from my résumé. Ask about my work, projects, or skills.
+      </p>
+      <div className="ask-log" aria-live="polite">
+        {log.length === 0 && (
+          <div className="ask-suggest">
+            {suggestions.map((s) => (
+              <button type="button" className="chip chip-btn" key={s} onClick={() => ask(s)} disabled={busy}>
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
+        {log.map((m, i) => (
+          <div className={"ask-msg ask-" + m.role} key={i}>
+            <span className="ask-who">{m.role === "you" ? "You" : "AI"}</span>
+            <p>{m.text}</p>
+          </div>
+        ))}
+        {busy && (
+          <div className="ask-msg ask-ai">
+            <span className="ask-who">AI</span>
+            <p className="ask-typing">Thinking…</p>
+          </div>
+        )}
+      </div>
+      <form className="ask-form" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
+        <input
+          className="ask-input"
+          type="text"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={`Ask anything about ${first}…`}
+          maxLength={500}
+          aria-label={`Ask AI about ${first}`}
+          disabled={busy}
+        />
+        <button className="btn" type="submit" disabled={busy || !q.trim()}>Ask</button>
+      </form>
+      <p className="ask-foot">Answers are AI-generated from public résumé info and may be imperfect.</p>
+    </section>
+  );
+}
+
 export default function FlatPortfolio() {
   const [typed, typedDone] = useTypewriter(content.name);
   const [skill, setSkill] = useState(null);
   const [photoOk, setPhotoOk] = useState(true);
+  const [aiOn, setAiOn] = useState(false);
+
+  // Show the "Ask AI" widget only if the backend reports a provider is set.
+  useEffect(() => {
+    let alive = true;
+    fetch(AI_ENDPOINT, { method: "GET" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (alive && j && j.configured) setAiOn(true); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   const articles = content.articles.filter((a) => a.url && a.url !== "#");
   const levels = content.skillLevels || {};
@@ -97,12 +196,17 @@ export default function FlatPortfolio() {
           {articles.length > 0 && (
             <a className="btn ghost" href="#writing" onClick={scrollTo("writing")}>Articles →</a>
           )}
+          {aiOn && (
+            <a className="btn ghost" href="#ask" onClick={scrollTo("ask")}>Ask AI →</a>
+          )}
           <a className="btn ghost" href={`mailto:${content.email}`}>{content.email}</a>
           {content.links.filter((l) => l.url && l.url !== "#").map((l) => (
             <a className="btn ghost" key={l.label} href={l.url} target="_blank" rel="noopener">{l.label}</a>
           ))}
         </div>
       </header>
+
+      {aiOn && <AskAISection />}
 
       <section className="flat-sec">
         <h2>About</h2>

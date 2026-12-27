@@ -409,3 +409,21 @@ body.rw-inside .rw-sign { display: none !important; }          /* other building
 .skill-detail-x:hover { color: var(--accent); }
 @media (max-width: 560px) { .flat-avatar { width: 68px; height: 68px; } .flat-avatar-ph { font-size: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .type-caret, .skill-detail { animation: none; } }
+
+/* ---- Ask AI about me ---- */
+.flat-ask .ask-log { display: flex; flex-direction: column; gap: 0.8rem; margin: 0.4rem 0 1.1rem; }
+.ask-suggest { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ask-msg { display: flex; gap: 0.75rem; align-items: flex-start; }
+.ask-who { flex: 0 0 auto; width: 2.1rem; margin-top: 0.15rem; font-family: "Fraunces", Georgia, serif; font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-dim); }
+.ask-msg p { margin: 0; line-height: 1.55; }
+.ask-you p { color: var(--ink); }
+.ask-ai { background: var(--card-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 0.7rem 0.95rem; }
+.ask-ai p { color: var(--ink); }
+.ask-typing { color: var(--ink-dim); }
+.ask-form { display: flex; gap: 0.6rem; align-items: center; }
+.flat .ask-input { flex: 1 1 auto; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0.6rem 1rem; transition: border-color 0.15s ease; }
+.flat .ask-input:focus { outline: none; border-color: var(--accent); }
+.flat .ask-input:disabled { opacity: 0.6; }
+.flat .ask-form .btn { flex: 0 0 auto; }
+.ask-foot { color: var(--ink-faint); font-size: 0.82rem; margin-top: 0.6rem; }
+@media (max-width: 560px) { .ask-who { width: 100%; margin-bottom: 0.1rem; } .ask-msg { flex-wrap: wrap; } }
