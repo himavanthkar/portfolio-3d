@@ -2,6 +2,7 @@ import { content } from "./content.js";
 
 const RESUME_PDF = `${import.meta.env.BASE_URL}Himavanth_Karpurapu_Resume.pdf`;
 const RESUME_FILE = "Himavanth_Karpurapu_Resume.pdf";
+const OPEN_SOURCE_PAGE = `${import.meta.env.BASE_URL}open-source/`;
 
 // The "view everything at once" page - a classic scrollable résumé for anyone who'd
 // This is the primary site, served at the root. The 3D "Roblox" world lives at #roblox.
@@ -19,6 +20,7 @@ export default function FlatPortfolio() {
         <p className="flat-tagline">{content.tagline}</p>
         <div className="flat-links">
           <a className="btn" href={RESUME_PDF} download={RESUME_FILE}>⬇ Download résumé (PDF)</a>
+          <a className="btn ghost" href={OPEN_SOURCE_PAGE}>Open source work →</a>
           <a className="btn ghost" href={`mailto:${content.email}`}>{content.email}</a>
           {content.links.filter((l) => l.url && l.url !== "#").map((l) => (
             <a className="btn ghost" key={l.label} href={l.url} target="_blank" rel="noopener">{l.label}</a>

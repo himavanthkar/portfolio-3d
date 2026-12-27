@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open source work</title>
+<meta name="claude:search" content="A colourful one-page portfolio of open-source contributions by Himavanth Karpurapu. It opens on a dark band of slow colour blobs with a drawn merge graph and four coloured number tiles, then a sideways carousel with one card per project that lists each merged pull request with a link and what was learned. Below are the skills the work shows, the method used to find bugs, and the pull requests still in review. Also called an open-source resume or contribution showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a bright "merge board". One hue per project, repeated in the hero graph,
+   the carousel card and the review chips, so colour always means "this project". */
+:root{
+  color-scheme: light;
+  --paper:#F3F5FB;
+  --card:#FFFFFF;
+  --ink:#131735;
+  --ink-soft:#4A5072;
+  --line:#D9DDEC;
+  --merged:#7B3FE4;      /* the purple GitHub uses for a merged pull request */
+  --pass:#0FA36B;
+  --fail:#E5243B;
+  --sun:#FFD23F;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gutter:clamp(16px,4vw,48px);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit}
+a:focus-visible,button:focus-visible,.track:focus-visible{outline:3px solid var(--merged);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gutter)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-0.02em}
+h2{font-size:clamp(28px,4.2vw,44px);font-weight:800;line-height:1.05}
+.kicker{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--merged)}
+.lede{color:var(--ink-soft);max-width:62ch;margin:10px 0 0}
+section{padding-block:clamp(40px,7vw,84px)}
+
+/* hero: a dark band with slow colour blobs behind it */
+.band{position:relative;background:var(--ink);color:#fff;overflow:hidden;border-radius:0 0 40px 40px;padding-bottom:clamp(28px,4vw,48px)}
+.band #mesh{position:absolute;inset:0;width:100%;height:100%}
+.band .wrap{position:relative}
+.hero{padding-block:clamp(28px,5vw,56px) 0}
+.who{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-weight:600}
+.who .name{font-family:var(--display);font-size:20px;font-weight:800}
+.who a{font-family:var(--mono);font-size:14px;text-decoration:none;border-bottom:2px solid var(--sun)}
+.who span.meta{color:#DADDF5;font-size:15px}
+.hero h1{font-size:clamp(40px,8.2vw,104px);font-weight:800;line-height:.95;margin-top:clamp(18px,3vw,34px);max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p.sub{font-size:clamp(17px,1.6vw,20px);max-width:56ch;color:#ECEEFC;margin:18px 0 0}
+.graph{margin-top:clamp(20px,3vw,36px);background:rgba(10,12,34,.62);border:1px solid rgba(255,255,255,.2);border-radius:22px;overflow:hidden;position:relative}
+.graph canvas{display:block;width:100%;height:clamp(190px,26vw,300px)}
+.graph .cap{position:absolute;left:18px;bottom:12px;font-family:var(--mono);font-size:12px;color:#B9BEDD}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.stat{border-radius:18px;padding:18px 18px 16px;color:#fff}
+.stat b{display:block;font-family:var(--display);font-size:clamp(34px,5vw,58px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:6px;color:#fff;font-size:15px;line-height:1.3;font-weight:500}
+.stat:nth-child(1){background:#7B3FE4}
+.stat:nth-child(2){background:#1B7FE0}
+.stat:nth-child(3){background:#E0530E}
+.stat:nth-child(4){background:#0B8A5A}
+.logos{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.logos span{font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff}
+
+/* carousel */
+.carousel-head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.controls{display:flex;gap:10px;align-items:center}
+.controls button{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
+.controls button:hover{background:var(--ink);color:#fff}
+.controls .count{font-family:var(--mono);font-size:14px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.track{display:flex;align-items:flex-start;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px var(--gutter) 26px;margin:0 calc(var(--gutter) * -1);scrollbar-width:thin}
+.slide{scroll-snap-align:center;flex:0 0 min(440px,86vw);min-width:0;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(19,23,53,.45)}
+.slide header{position:relative;color:#fff;padding:20px 22px 18px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(135deg,var(--hue) 0%,var(--hue2) 100%)}
+.slide header canvas{position:absolute;inset:0;width:100%;height:100%}
+.slide header .owner,.slide header h3{position:relative}
+.slide .owner{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.95}
+.slide h3{font-size:34px;font-weight:800;line-height:1.02;margin-top:4px;text-shadow:0 2px 14px rgba(19,23,53,.35)}
+.slide header .badge{position:absolute;top:16px;right:16px;background:#fff;color:var(--ink);font-family:var(--mono);font-weight:700;font-size:13px;border-radius:999px;padding:6px 11px}
+.slide .body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.slide .what{margin:0;font-weight:500}
+.slide .label{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+.prs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.prs li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:15.5px;line-height:1.35}
+.prs a{font-family:var(--mono);font-size:13px;font-weight:700;text-decoration:none;color:#fff;background:var(--merged);border-radius:7px;padding:2px 7px;white-space:nowrap}
+.prs a:hover{background:var(--ink)}
+.learn{margin:0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--hue) 10%,#fff);border-left:5px solid var(--hue);font-size:15.5px}
+.learn b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+
+/* proof grid */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.proof{background:var(--hue);color:#fff;border-radius:22px;padding:22px}
+.proof h3{font-size:22px;font-weight:700;line-height:1.1}
+.proof p{margin:8px 0 0;color:#fff;font-size:16px}
+
+/* method */
+.method{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(24px,4vw,44px)}
+.method h2{color:#fff}
+.method .lede{color:#B9BEDD}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px;counter-reset:s}
+.step{background:#1D2247;border-radius:16px;padding:16px;counter-increment:s}
+.step::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:34px;line-height:1;display:block;color:var(--c)}
+.step b{display:block;margin-top:8px;font-size:17px}
+.step span{display:block;margin-top:4px;color:#B9BEDD;font-size:14.5px;line-height:1.4}
+.run{font-family:var(--mono);font-size:14px;margin-top:20px;background:#0B0E26;border-radius:14px;padding:16px 18px;overflow-x:auto;line-height:1.7;white-space:pre}
+.run .f{color:#FF7A8A}.run .p{color:#4FE0A5}.run .d{color:#8F96C4}
+
+/* team */
+.bring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.bring > div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.bring i{font-style:normal;font-family:var(--display);font-weight:800;font-size:30px;line-height:1;color:#fff;background:var(--hue);width:54px;height:54px;border-radius:16px;display:grid;place-items:center}
+.bring b{font-size:19px;display:block;line-height:1.2}
+.bring p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+
+/* review chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{background:var(--hue);color:#fff;border-radius:14px;padding:10px 16px;font-size:15px;line-height:1.3}
+.chip b{display:block}
+.chip span{color:#fff;font-size:14px;opacity:.92}
+
+/* lessons */
+.lessons{columns:2;column-gap:28px;margin:26px 0 0;padding:0;list-style:none;counter-reset:l}
+.lessons li{break-inside:avoid;counter-increment:l;display:grid;grid-template-columns:44px 1fr;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.lessons li::before{content:counter(l);font-family:var(--display);font-weight:800;font-size:30px;line-height:1;color:var(--merged)}
+.lessons li:nth-child(4n+2)::before{color:#E0530E}
+.lessons li:nth-child(4n+3)::before{color:#0B8A5A}
+.lessons li:nth-child(4n+4)::before{color:#1B7FE0}
+.lessons b{display:block}
+.lessons span{color:var(--ink-soft);font-size:16px}
+
+footer{padding-block:36px 56px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:15px}
+footer a{font-weight:700;color:var(--ink)}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lessons{columns:1}
+}
+@media (max-width:560px){
+  .grid,.bring,.steps{grid-template-columns:1fr}
+  .slide h3{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="band"><canvas id="mesh" aria-hidden="true"></canvas>
+<div class="hero wrap">
+  <div class="who">
+    <span class="name">Himavanth Karpurapu</span>
+    <span class="meta">MS Computer Science, San Jose State University</span>
+    <a href="https://github.com/himavanthkar" target="_blank" rel="noopener">github.com/himavanthkar</a>
+  </div>
+  <h1><em>40 fixes</em> merged into 19 open-source projects.</h1>
+  <p class="sub">In six weeks. Python and TypeScript. More than half are bugs I found myself by running the software on inputs its tests did not cover. Each one begins with a test that fails.</p>
+
+  <div class="graph">
+    <canvas id="merge" aria-hidden="true"></canvas>
+    <div class="cap">each line is one project · each dot is one merged pull request</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>40</b><span>pull requests merged since Nov 13, 2026</span></div>
+    <div class="stat"><b>19</b><span>projects that merged my work</span></div>
+    <div class="stat"><b>67</b><span>more pull requests in review, in 37 projects</span></div>
+    <div class="stat"><b>4 min</b><span>fastest merge. The longest took 7 review rounds</span></div>
+  </div>
+  <div class="logos" aria-label="Organisations that merged this work">
+    <span>NVIDIA</span><span>CNCF · OpenTelemetry</span><span>NumFOCUS · Bokeh</span><span>OpenSSF</span><span>Bytebase</span><span>Unstructured</span><span>Graphistry</span><span>Union AI</span><span>Mila</span><span>Harness</span><span>scverse</span>
+  </div>
+</div>
+</div>
+
+<section class="wrap" id="work">
+  <div class="carousel-head">
+    <div>
+      <div class="kicker">The merged work</div>
+      <h2>One card per project</h2>
+      <p class="lede">What the project is, every pull request that was merged, and what I learned there. Each purple number opens the pull request on GitHub.</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="prev">Previous</button>
+      <span class="count" id="count" aria-live="polite">1 / 19</span>
+      <button type="button" id="next">Next</button>
+    </div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Projects, use the left and right arrow keys"></div>
+</section>
+
+<section class="wrap" id="shows">
+  <div class="kicker">What it shows</div>
+  <h2>Six skills, each with its proof</h2>
+  <div class="grid">
+    <div class="proof" style="--hue:#7B3FE4"><h3>Fast in a new codebase</h3><p>A first merged fix in 19 different projects, from a 20,000-star plotting library to a SQL compiler.</p></div>
+    <div class="proof" style="--hue:#E5243B"><h3>Finds bugs nobody reported</h3><p>More than half of the merged fixes came from my own testing, not from an open issue.</p></div>
+    <div class="proof" style="--hue:#0B8A5A"><h3>Test first, every time</h3><p>Each fix has a test that fails on the old code. NVIDIA's reviewers deleted single lines of my fix to check a test caught it.</p></div>
+    <div class="proof" style="--hue:#1B7FE0"><h3>Good in code review</h3><p>Seven review rounds at NVIDIA, four at Unstructured. Twice I threw away my design for the one the owner wanted.</p></div>
+    <div class="proof" style="--hue:#C2410C"><h3>Careful with odd inputs</h3><p>64-bit integers, IPv6 hosts, time zones, decimal commas, YAML booleans, hash order, state shared across processes.</p></div>
+    <div class="proof" style="--hue:#D4168F"><h3>Writes it down clearly</h3><p>Every pull request says what was wrong, what changed, how it was tested and what was not tested.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="method">
+  <div class="method">
+    <div class="kicker" style="color:#C9B4FF">How I find a bug</div>
+    <h2>Compare the code with something that cannot be wrong</h2>
+    <p class="lede">A spec, a second engine, or a slow brute-force version. Then feed both thousands of random inputs and read every difference.</p>
+    <div class="steps">
+      <div class="step" style="--c:#FF7A8A"><b>Reproduce</b><span>Run the bug on unchanged code and save the real output.</span></div>
+      <div class="step" style="--c:#FFB15C"><b>Failing test</b><span>Commit a test that fails because of the bug, alone.</span></div>
+      <div class="step" style="--c:#4FE0A5"><b>Smallest fix</b><span>Change the cause, not the symptom.</span></div>
+      <div class="step" style="--c:#6FB6FF"><b>Their checks</b><span>The project's own tests, lint and type checks.</span></div>
+      <div class="step" style="--c:#C9B4FF"><b>Say the limits</b><span>Write what was tested and what was not.</span></div>
+    </div>
+    <div class="run" role="img" aria-label="Example: random multi-table feature queries on the Feast project. 804 wrong before the fix, 0 after."><span class="d"># feast: date-range feature joins on Dask, compared with brute force</span>
+<span class="f">before  804 of 804 multi-view queries wrong</span>
+<span class="p">after     0 of 804 wrong</span>
+<span class="d"># ibis: one table expression run on every SQL dialect, four hash seeds</span>
+<span class="f">before  column order changed with the seed</span>
+<span class="p">after   same order on all four dialects</span></div>
+  </div>
+</section>
+
+<section class="wrap" id="team">
+  <div class="kicker">On your team</div>
+  <h2>What this brings to a company</h2>
+  <div class="bring">
+    <div style="--hue:#7B3FE4"><i>1</i><div><b>Productive in days</b><p>Build it, run the tests, learn the conventions, ship a fix. I have done that first week 19 times in six weeks.</p></div></div>
+    <div style="--hue:#E5243B"><i>2</i><div><b>Finds the failure before a customer does</b><p>Wrong query results in Ibis, PyGraphistry and Feast were found by comparison, not by a bug report.</p></div></div>
+    <div style="--hue:#0B8A5A"><i>3</i><div><b>Small changes that are easy to review</b><p>Most merged pull requests are under 150 lines with tests. Several merged within hours.</p></div></div>
+    <div style="--hue:#1B7FE0"><i>4</i><div><b>Already in the AI stack</b><p>LLM gateways, MCP servers, OpenTelemetry tracing for model calls, agent evaluation, document parsing, dataframes and SQL engines.</p></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="review">
+  <div class="kicker">In review now</div>
+  <h2>67 more, waiting on maintainers</h2>
+  <p class="lede">A selection. Two of the Feast fixes are already approved.</p>
+  <div class="chips" id="chips"></div>
+</section>
+
+<section class="wrap" id="lessons">
+  <div class="kicker">What I learned</div>
+  <h2>Eight lessons from 40 merges</h2>
+  <ol class="lessons">
+    <li><span><b>The patch is the cheap part.</b> <span>Finding the cause and proving it take most of the time.</span></span></li>
+    <li><span><b>Passing my own checks is not proof.</b> <span>Reviewers found real bugs in work that passed every test I wrote.</span></span></li>
+    <li><span><b>Test the setup the bug is about.</b> <span>A metric fix passed on one process and failed on two.</span></span></li>
+    <li><span><b>Search before claiming.</b> <span>I dropped several finished fixes because someone had the same one open.</span></span></li>
+    <li><span><b>Their rules beat my habits.</b> <span>Sign-offs, changelogs and templates differ in every project.</span></span></li>
+    <li><span><b>Say what you could not test.</b> <span>Maintainers trust a pull request more when it states its limits.</span></span></li>
+    <li><span><b>Be ready to drop the design.</b> <span>Twice the owner wanted another shape, and that version merged.</span></span></li>
+    <li><span><b>Speed comes from being small.</b> <span>The fastest merges were the smallest, clearest changes.</span></span></li>
+  </ol>
+</section>
+
+<footer class="wrap">
+  Counted from GitHub on December 27, 2026. Every pull request is public:
+  <a href="https://github.com/pulls?q=is%3Apr+author%3Ahimavanthkar+is%3Amerged" target="_blank" rel="noopener">see all merged pull requests</a>.
+</footer>
+
+<script>
+const GH = "https://github.com/";
+const HUES = ["#7B3FE4","#0B8A5A","#E5243B","#1B7FE0","#D9550F","#D4168F","#0A7E8E","#9A6400","#5B6BE8","#C2410C","#15803D","#BE185D","#0369A1","#6D28D9","#B91C1C","#0F766E","#A16207","#4D7C0F","#9D174D"];
+const P = [
+ {n:"OpenTelemetry GenAI", o:"CNCF", repo:"open-telemetry/opentelemetry-python-genai",
+  w:"The official instrumentation that traces calls to LLM providers.",
+  prs:[[1137,"Trace spans for OpenAI's legacy completions API: sync, async and streamed. About 2,000 lines with tests."]],
+  l:"An approver found a stream error recorded as a success. Error paths need their own tests."},
+ {n:"SkillEvaluator", o:"NVIDIA", repo:"NVIDIA/SkillEvaluator",
+  w:"NVIDIA's tool for evaluating the skills of AI agents.",
+  prs:[[1007,"The evaluation-file parser read notes as the test prompt and ignored expected behaviours."]],
+  l:"Seven review rounds. Each round the reviewer ran 30 to 47 real headings through my parser."},
+ {n:"Bokeh", o:"NumFOCUS · 20,000 stars", repo:"bokeh/bokeh",
+  w:"Interactive plotting library: Python API, TypeScript rendering engine.",
+  prs:[[16000,"Colour bars scaled to the wrong values when a plot had a filter and a selection."],[15999,"Zero-size rectangles were drawn as stray lines in WebGL."]],
+  l:"Both shipped in release 3.11. Visual fixes need before-and-after images."},
+ {n:"DBHub", o:"Bytebase · 4,200 stars", repo:"bytebase/dbhub",
+  w:"An MCP server that lets AI agents query databases.",
+  prs:[[645,"DuckDB binary values returned as hex."],[647,"IPv6 hosts in connection strings."],[653,"Valid SQL was rejected as another database's placeholder."],[659,"DuckDB search covers every schema."],[666,"SSH config keywords in any letter case."],[673,"MongoDB 64-bit integers kept exact in references."],[676,"Empty database names and integers in code scopes."],[677,"MongoDB field types named correctly."],[671,"One doc sentence the maintainer asked for."]],
+  l:"Nine merges in two days. The maintainer corrected one of my claims: check the reference first."},
+ {n:"PyGraphistry", o:"Graphistry", repo:"graphistry/pygraphistry",
+  w:"Graph analytics with its own query language, on pandas and Polars.",
+  prs:[[2983,"Aggregate columns returned in the order the query writes them."],[2986,"A Polars aggregate was read from the wrong column."],[3055,"Columns lost next to a whole node."],[2591,"Clear connection errors from every server call."],[2592,"Tests no longer depend on run order."],[3066,"A size-limit cleanup."]],
+  l:"The maintainer found a case where my branch was wrong. I fixed the root cause, not the symptom."},
+ {n:"mycli", o:"dbcli · 12,000 stars", repo:"dbcli/mycli",
+  w:"A MySQL command-line client with auto-completion.",
+  prs:[[2634,"Saved queries that contain triple quotes."],[2637,"A comma in a connection alias."],[2638,"A saved query that starts on a new line."],[2641,"Quoted names in the config file."]],
+  l:"Four merges in one day, the fastest in 4 minutes. Small and clear wins."},
+ {n:"cli_helpers", o:"dbcli", repo:"dbcli/cli_helpers",
+  w:"The table, CSV and JSON output library behind mycli and pgcli.",
+  prs:[[173,"Repeated column names in JSON lines output."],[174,"Backslashes in TSV output."]],
+  l:"Checked against a real PostgreSQL server reading the output back."},
+ {n:"cve-bin-tool", o:"OpenSSF · Linux Foundation", repo:"ossf/cve-bin-tool",
+  w:"Scans binaries and software bills of materials for known vulnerabilities.",
+  prs:[[6632,"A reused report got its severity marked twice and was then counted nowhere."],[6643,"Special characters lost in generated config lists."]],
+  l:"A fix must also handle the bad data the bug already wrote."},
+ {n:"Unstructured", o:"Unstructured · 16,000 stars", repo:"Unstructured-IO/unstructured",
+  w:"Turns PDFs, Office files and web pages into data for LLM pipelines.",
+  prs:[[5012,"Numbers with a decimal comma were split across cells in semicolon and tab files."]],
+  l:"Four review rounds to a merge."},
+ {n:"Ibis", o:"Ibis project · 6,700 stars", repo:"ibis-project/ibis",
+  w:"A Python dataframe API that compiles to SQL for 20+ engines.",
+  prs:[[12260,"After a library update the Trino backend could not tell which schema it was on."]],
+  l:"A reviewer reproduced a hash-order bug under several seeds and found a second place with it."},
+ {n:"pandera", o:"Union AI · 4,500 stars", repo:"unionai-oss/pandera",
+  w:"Data validation for dataframes.",
+  prs:[[2709,"A type check retried a failing import on every call."]],
+  l:"Shipped in 0.37.1. A test that measures the exact cost convinces a maintainer."},
+ {n:"scanpy", o:"scverse", repo:"scverse/scanpy",
+  w:"The standard Python toolkit for single-cell gene expression analysis.",
+  prs:[[4544,"Dot plots can be drawn from any data layer, such as raw counts."]],
+  l:"Merged in one day."},
+ {n:"Pygments", o:"Pygments", repo:"pygments/pygments",
+  w:"The syntax highlighter behind Sphinx and many documentation tools.",
+  prs:[[3816,"YAML keys with brackets, commas or quotes were highlighted as strings."]],
+  l:"Compared with PyYAML's scanner on 4,887 real files."},
+ {n:"LLM Gateway", o:"Manifest · 7,700 stars", repo:"mnfst/llm-gateway",
+  w:"An open-source gateway that routes LLM requests with fallbacks.",
+  prs:[[3277,"Pinning a route to one API key did not apply to the fallback models."]],
+  l:"A fallback could run on another application's key."},
+ {n:"MCP Server", o:"Harness", repo:"harness/mcp-server",
+  w:"The MCP server for the Harness CI/CD platform.",
+  prs:[[1708,"The text \"No\" was sent unquoted and read as false by YAML."]],
+  l:"Merged 3.5 hours after opening."},
+ {n:"cluv", o:"Mila · Quebec AI Institute", repo:"mila-iqia/cluv",
+  w:"A command-line tool for running jobs on research compute clusters.",
+  prs:[[289,"Submit exits with an error when every job failed."],[303,"Status no longer hangs on a cluster that never answers."]],
+  l:"The reviewer tested my fix with his own fake server, then asked for four changes."},
+ {n:"llmsectest", o:"llmsectest", repo:"wehnsdaefflae/llmsectest",
+  w:"A security scanner that tests applications built on language models.",
+  prs:[[48,"Attack results carry a finding rate with a confidence interval."],[49,"A recorded sample report so a first-time user can check a clean result offline."]],
+  l:"The owner asked for an offline example, not my shortcut. That version merged."},
+ {n:"Nimbus", o:"Nimbus", repo:"nimbus-agent/Nimbus",
+  w:"An open-source agent project. My change is in its gateway.",
+  prs:[[2144,"Stack Overflow for Teams answers are now searchable. TypeScript, about 1,100 lines."]],
+  l:"The maintainer called it careful because it said what could not be checked against the live service."},
+ {n:"aw-core", o:"ActivityWatch", repo:"ActivityWatch/aw-core",
+  w:"The core library of an open-source time tracker.",
+  prs:[[252,"A text transform crashed on window titles that are not strings."]],
+  l:"Found by running every query function on odd values."}
+];
+const REVIEW = [
+ ["auto-round","Intel"],["falconpy","CrowdStrike"],["streamdown","Vercel"],["feast","Linux Foundation · approved"],["cel-python","CNCF"],["emulate","WorkOS"],["growthbook-python","GrowthBook"],["singlestoredb-python","SingleStore"],["torchmetrics","Lightning AI"],["anndata","scverse"],["unstructured","Unstructured"],["octoDNS","octoDNS"],["Tortoise ORM","Tortoise"],["PettingZoo","Farama Foundation"],["DocETL","UC Berkeley EPIC Lab"],["OpenFGA SDK","CNCF"],["oas","ReadMe"],["aimock","CopilotKit"],["arlpy","National University of Singapore"],["ibis","4 more"],["pygraphistry","12 more"]
+];
+
+function rng(seed){let s=0;for(const ch of seed)s=(s*31+ch.charCodeAt(0))>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);return[x,r.width,r.height]}
+
+/* carousel */
+const track=document.getElementById("track");
+P.forEach((p,i)=>{
+  const hue=HUES[i%HUES.length];
+  const el=document.createElement("article");
+  el.className="slide";el.style.setProperty("--hue",hue);el.style.setProperty("--hue2",HUES[(i+6)%HUES.length]);
+  const n=p.prs.length;
+  el.innerHTML=`<header><canvas aria-hidden="true"></canvas><span class="badge">${n} merged</span><span class="owner"></span><h3></h3></header>
+  <div class="body"><p class="what"></p><div><p class="label">Merged pull requests</p><ul class="prs"></ul></div><p class="learn"><b>What I learned</b><span></span></p></div>`;
+  el.querySelector(".owner").textContent=p.o;
+  el.querySelector("h3").textContent=p.n;
+  el.querySelector(".what").textContent=p.w;
+  el.querySelector(".learn span").textContent=p.l;
+  const ul=el.querySelector(".prs");
+  p.prs.forEach(([num,text])=>{
+    const li=document.createElement("li"),a=document.createElement("a"),s=document.createElement("span");
+    a.href=GH+p.repo+"/pull/"+num;a.target="_blank";a.rel="noopener";a.textContent="#"+num;
+    a.setAttribute("aria-label",p.n+" pull request "+num);
+    s.textContent=text;li.append(a,s);ul.append(li);
+  });
+  track.append(el);
+});
+function paintCards(){
+  track.querySelectorAll(".slide").forEach((el,i)=>{
+    const c=el.querySelector("canvas"),[x,w,h]=fit(c),r=rng(P[i].repo);
+    x.clearRect(0,0,w,h);x.fillStyle="#fff";x.strokeStyle="#fff";
+    const kind=i%3;
+    if(kind===0){ /* rows of bars, like lines of a diff */
+      for(let y=14;y<h;y+=17){let px=12+r()*40;while(px<w-10){const len=18+r()*110;x.globalAlpha=.10+r()*.26;x.beginPath();x.roundRect(px,y,Math.min(len,w-10-px),8,4);x.fill();px+=len+10+r()*26}}
+    }else if(kind===1){ /* rings spreading from one corner */
+      const cx=w*(.62+r()*.3),cy=h*(.1+r()*.3);x.lineWidth=10;
+      for(let k=1;k<12;k++){x.globalAlpha=.07+r()*.2;x.beginPath();x.arc(cx,cy,k*26+r()*8,0,7);x.stroke()}
+    }else{ /* a field of dots that grow toward one side */
+      for(let gx=14;gx<w;gx+=24)for(let gy=14;gy<h;gy+=24){const rad=1.5+7*(gx/w)*r();x.globalAlpha=.12+.3*r();x.beginPath();x.arc(gx,gy,rad,0,7);x.fill()}
+    }
+    x.globalAlpha=1;
+  });
+}
+const slides=()=>[...track.children];
+function current(){const mid=track.scrollLeft+track.clientWidth/2;let best=0,bd=1e9;slides().forEach((s,i)=>{const d=Math.abs(s.offsetLeft+s.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});return best}
+function go(i){const s=slides();i=Math.max(0,Math.min(s.length-1,i));s[i].scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",inline:"center",block:"nearest"})}
+const count=document.getElementById("count");
+function upd(){count.textContent=(current()+1)+" / "+P.length}
+document.getElementById("prev").addEventListener("click",()=>go(current()-1));
+document.getElementById("next").addEventListener("click",()=>go(current()+1));
+track.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
+track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(current()+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(current()-1)}});
+
+/* review chips */
+const chips=document.getElementById("chips");
+REVIEW.forEach(([n,o],i)=>{const d=document.createElement("div");d.className="chip";d.style.setProperty("--hue",HUES[(i*3+1)%HUES.length]);const b=document.createElement("b"),s=document.createElement("span");b.textContent=n;s.textContent=o;d.append(b,s);chips.append(d)});
+
+/* hero merge graph: one branch per project, one dot per merged pull request */
+const mc=document.getElementById("merge");
+function drawMerge(t){
+  const [x,w,h]=fit(mc);x.clearRect(0,0,w,h);
+  const baseY=h-46,left=26,right=w-26,n=P.length;
+  x.lineCap="round";x.lineJoin="round";
+  /* main line */
+  x.strokeStyle="#FFFFFF";x.lineWidth=5;x.beginPath();x.moveTo(left,baseY);x.lineTo(left+(right-left)*t,baseY);x.stroke();
+  P.forEach((p,i)=>{
+    const r=rng(p.repo),hue=HUES[i%HUES.length];
+    const mergeX=left+(right-left)*((i+1)/(n+1));
+    const lane=18+((i*5)%7)*((baseY-50)/7)+r()*8;
+    const startX=Math.max(left,mergeX-(70+r()*120));
+    const prog=Math.max(0,Math.min(1,(t*(n+3)-i)/3));
+    if(prog<=0)return;
+    const pts=[];const steps=40;
+    for(let k=0;k<=steps*prog;k++){const u=k/steps;const cx=startX+(mergeX-startX)*u;const e=u<.55?0:Math.pow((u-.55)/.45,2);pts.push([cx,lane+(baseY-lane)*e])}
+    x.strokeStyle=hue;x.lineWidth=4;x.beginPath();pts.forEach((q,k)=>k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
+    const dots=p.prs.length;
+    for(let d=0;d<dots;d++){const u=(d+1)/(dots+1)*.5;if(u>prog)break;const cx=startX+(mergeX-startX)*u;x.fillStyle="#131735";x.beginPath();x.arc(cx,lane,6,0,7);x.fill();x.fillStyle=hue;x.beginPath();x.arc(cx,lane,4,0,7);x.fill()}
+    if(prog>=1){x.fillStyle="#131735";x.beginPath();x.arc(mergeX,baseY,9,0,7);x.fill();x.fillStyle=hue;x.beginPath();x.arc(mergeX,baseY,6,0,7);x.fill()}
+  });
+}
+function runMerge(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){drawMerge(1);return}
+  const t0=performance.now(),dur=1800;
+  (function f(now){const t=Math.min(1,(now-t0)/dur);drawMerge(1-Math.pow(1-t,3));if(t<1)requestAnimationFrame(f)})(t0);
+}
+/* hero background: slow colour blobs */
+const mesh=document.getElementById("mesh");
+const BLOBS=[["#7B3FE4",.12,.2,.34],["#E5243B",.82,.12,.30],["#1B7FE0",.55,.62,.36],["#F26A1B",.18,.78,.30],["#0FA36B",.9,.72,.28],["#D4168F",.42,.1,.26],["#FFD23F",.68,.36,.16]];
+function drawMesh(time){
+  const r=mesh.getBoundingClientRect();if(!r.width)return;
+  const w=mesh.width=Math.max(2,Math.round(r.width/3)),h=mesh.height=Math.max(2,Math.round(r.height/3));
+  const x=mesh.getContext("2d");x.fillStyle="#131735";x.fillRect(0,0,w,h);x.globalCompositeOperation="lighter";
+  BLOBS.forEach(([col,bx,by,br],k)=>{
+    const px=(bx+.07*Math.sin(time/5200+k*1.7))*w,py=(by+.09*Math.cos(time/6100+k*2.3))*h,rad=br*Math.max(w,h);
+    const g=x.createRadialGradient(px,py,0,px,py,rad);g.addColorStop(0,col+"B0");g.addColorStop(1,col+"00");
+    x.fillStyle=g;x.fillRect(0,0,w,h);
+  });
+  x.globalCompositeOperation="source-over";
+}
+let meshOn=true;
+if("IntersectionObserver" in window)new IntersectionObserver(e=>{meshOn=e[0].isIntersecting}).observe(mesh);
+function meshLoop(t){if(meshOn)drawMesh(t);requestAnimationFrame(meshLoop)}
+drawMesh(0);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(meshLoop);
+
+drawMerge(1);paintCards();upd();
+requestAnimationFrame(runMerge);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{drawMesh(0);drawMerge(1);paintCards();upd()},120)});
+</script>
+</body>
+</html>
