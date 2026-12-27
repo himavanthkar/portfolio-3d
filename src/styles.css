@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
 
 :root {
   --ink: #16293b; --ink-dim: #51697e; --accent: #0a95e8; --accent-dk: #0668a6;
@@ -296,3 +296,89 @@ body.rw-inside .rw-sign { display: none !important; }          /* other building
 .rw-center-wrap {
   background: radial-gradient(ellipse 72% 68% at 50% 44%, rgba(12,22,34,0) 38%, rgba(12,22,34,0.5) 100%);
 }
+
+/* ============================================================================
+   Option C: warm editorial / print theme, scoped to the flat resume page.
+   The 3D "Roblox" world (.rw-*) keeps its original playful blue look.
+   ============================================================================ */
+.flat {
+  --ink: #2a2420;
+  --ink-dim: #6c6054;
+  --ink-faint: #9a8d79;
+  --accent: #8a3528;
+  --accent-dk: #5f2019;
+  --card: #fbf6ec;
+  --card-2: #f2ead9;
+  --paper: #f4ecdd;
+  --line: #e4d8c3;
+  --radius: 10px;
+  background: var(--paper);
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.flat h1, .flat h2, .flat h3 {
+  font-family: "Fraunces", Georgia, serif; font-weight: 500;
+  letter-spacing: -0.005em; color: var(--ink);
+}
+.flat .dot { color: var(--accent); }
+
+.flat-topbar { background: linear-gradient(var(--paper), rgba(244,236,221,0)); }
+.flat .flat-back {
+  background: none; color: var(--ink-dim); box-shadow: none;
+  font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 0.86rem;
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.42rem 0.95rem;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.flat .flat-back:hover { color: var(--accent); border-color: var(--accent); }
+.flat-download {
+  background: var(--accent); color: #fdf6ee; box-shadow: none;
+  font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 0.86rem;
+  border-radius: 999px; padding: 0.42rem 1rem;
+  transition: background 0.15s ease;
+}
+.flat-download:hover { background: var(--accent-dk); }
+
+.flat-hero h1 { letter-spacing: -0.02em; line-height: 1.03; }
+.flat-role { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-style: italic; color: var(--ink-dim); }
+.flat-tagline { color: var(--ink-dim); font-size: 1.12rem; }
+
+.flat .btn {
+  background: var(--accent); color: #fdf6ee; box-shadow: none;
+  font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 0.9rem;
+  border: 1px solid var(--accent); border-radius: 8px; padding: 0.55rem 1.05rem;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.flat .btn:hover { background: var(--accent-dk); border-color: var(--accent-dk); }
+.flat .btn.ghost { background: transparent; color: var(--ink); box-shadow: none; border: 1px solid var(--line); }
+.flat .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.flat-sec { background: var(--card); box-shadow: none; border: 1px solid var(--line); border-radius: var(--radius); }
+.flat-sec > h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin-bottom: 1.1rem; }
+.flat-sec > h2::after { content: ""; display: block; width: 48px; height: 2px; background: var(--accent); margin-top: 0.55rem; }
+
+.flat-facts .fact { background: var(--card-2); border: 1px solid var(--line); }
+.flat-facts .label { color: var(--ink-faint); font-family: "Fraunces", Georgia, serif; }
+.flat-facts .value { font-family: "Fraunces", Georgia, serif; }
+
+.flat-awards .award { background: var(--card-2); border: 1px solid var(--line); }
+.flat .medal { background: var(--accent); color: #fdf6ee; font-family: "Fraunces", Georgia, serif; }
+
+.flat-exp .exp { background: var(--card-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); }
+.flat-exp .exp-head span { font-family: "Fraunces", Georgia, serif; }
+
+.flat-projects .project { background: var(--card-2); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+.flat .pill { background: rgba(138,53,40,0.10); color: var(--accent-dk); font-family: "Fraunces", Georgia, serif; font-weight: 500; }
+.flat .go { color: var(--accent); font-family: "Fraunces", Georgia, serif; }
+
+.flat-writing { display: grid; gap: 1rem; }
+.flat-writing .article { background: var(--card-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.3rem; }
+.flat-writing .article-title { display: inline-block; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--ink); }
+.flat-writing .article-title:hover { color: var(--accent); }
+.flat-writing .article p { color: var(--ink-dim); font-size: 0.96rem; margin-top: 0.4rem; }
+
+.flat .chip { background: var(--card-2); border: 1px solid var(--line); color: var(--ink); font-family: "Fraunces", Georgia, serif; font-weight: 400; }
+.flat-skills .skill-label { color: var(--accent); font-family: "Fraunces", Georgia, serif; }
+
+.flat-contact .mailto { color: var(--accent); border-bottom-color: rgba(138,53,40,0.4); font-family: "Fraunces", Georgia, serif; }
+.flat-footer { color: var(--ink-faint); font-weight: 400; font-family: "Fraunces", Georgia, serif; }

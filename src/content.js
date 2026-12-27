@@ -121,11 +121,18 @@ export const content = {
     { group: "Databases", items: ["PostgreSQL", "MySQL", "DynamoDB", "MongoDB", "Redis"] },
   ],
 
-  // --- Articles (write your own; these are starter examples, edit/replace) --
+  // --- Articles (the user's published newsletter pieces) -------------------
   articles: [
-    { title: "When LLMs can't check their own work", blurb: "A plain-English tour of the generation-verification gap I research.", url: "#" },
-    { title: "Building a 7-agent system in a weekend", blurb: "What I learned wiring up Fetch.ai uAgents for Rewind.", url: "#" },
-    { title: "Local-first AI search, explained", blurb: "How Dispatch indexes text, images, and code on your own machine.", url: "#" },
+    {
+      title: "A reviewer broke my fix seven times. Then it got merged.",
+      blurb: "What it took to get 14 pull requests merged in 10 open source projects in five weeks, and the work that went nowhere.",
+      url: "https://himas-newsletter-0f613b.beehiiv.com/p/a-reviewer-broke-my-fix-seven-times-then-it-got-merged",
+    },
+    {
+      title: "Everything standing between my AI and a pull request",
+      blurb: "How I use Claude Code to contribute to open source: the checks, the loops, the tools, and a log of what they stopped.",
+      url: "https://himas-newsletter-0f613b.beehiiv.com/p/everything-standing-between-my-ai-and-a-pull-request",
+    },
   ],
 
   // --- Highlights: LinkedIn posts, conferences, prestigious awards ----------

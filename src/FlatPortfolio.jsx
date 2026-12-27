@@ -10,8 +10,8 @@ export default function FlatPortfolio() {
   return (
     <div className="flat">
       <div className="flat-topbar">
-        <a className="flat-back" href="#roblox">🎮 Go to a Roblox version of my résumé →</a>
-        <a className="flat-download" href={RESUME_PDF} download={RESUME_FILE}>⬇ Download PDF</a>
+        <a className="flat-back" href="#roblox">Go to the 3D (Roblox) version →</a>
+        <a className="flat-download" href={RESUME_PDF} download={RESUME_FILE}>Download PDF</a>
       </div>
 
       <header className="flat-hero">
@@ -19,7 +19,7 @@ export default function FlatPortfolio() {
         <div className="flat-role">{content.role}</div>
         <p className="flat-tagline">{content.tagline}</p>
         <div className="flat-links">
-          <a className="btn" href={RESUME_PDF} download={RESUME_FILE}>⬇ Download résumé (PDF)</a>
+          <a className="btn" href={RESUME_PDF} download={RESUME_FILE}>Download résumé (PDF)</a>
           <a className="btn ghost" href={OPEN_SOURCE_PAGE}>Open source work →</a>
           <a className="btn ghost" href={`mailto:${content.email}`}>{content.email}</a>
           {content.links.filter((l) => l.url && l.url !== "#").map((l) => (
@@ -77,6 +77,21 @@ export default function FlatPortfolio() {
         </div>
       </section>
 
+      {content.articles.filter((a) => a.url && a.url !== "#").length > 0 && (
+        <section className="flat-sec">
+          <h2>Writing</h2>
+          <div className="flat-writing">
+            {content.articles.filter((a) => a.url && a.url !== "#").map((a) => (
+              <article className="article" key={a.title}>
+                <a className="article-title" href={a.url} target="_blank" rel="noopener">{a.title}</a>
+                <p>{a.blurb}</p>
+                <a className="go" href={a.url} target="_blank" rel="noopener">Read →</a>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="flat-sec">
         <h2>Toolbox</h2>
         <div className="flat-skills">
@@ -94,7 +109,7 @@ export default function FlatPortfolio() {
         <p>Have a role, an idea, or just want to talk shop? My inbox is open.</p>
         <a className="mailto" href={`mailto:${content.email}`}>{content.email}</a>
         <div style={{ marginTop: "1rem" }}>
-          <a className="btn ghost" href="#roblox">🎮 Explore it as a Roblox 3D world instead →</a>
+          <a className="btn ghost" href="#roblox">Explore it as a 3D (Roblox) world instead →</a>
         </div>
       </section>
 
