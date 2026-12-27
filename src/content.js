@@ -56,9 +56,22 @@ export const content = {
       meta: "Advisor: Dr. Robert Chun",
       period: "May 2025 to Present",
       points: [
-        "Formalized the generation-verification gap in LLMs as G(M,T) - V(M,T) with LangGraph, building evaluation pipelines that quantify when models solve problems but cannot verify their own outputs.",
-        "Benchmarked GPT-4o, Claude 3.5 Sonnet, Llama 3.1, and DeepSeek on GSM8K, MATH, HumanEval, and MBPP, analyzing false positives, calibration errors, and diversity collapse.",
-        "Won SJSU Grad Slam 2026 presenting findings on when LLMs recognize their own mistakes.",
+        "Chasing one question: when can an LLM solve a problem but not tell that its own answer is right? I formalized this generation-verification gap as G(M,T) minus V(M,T) and built LangGraph pipelines that measure it.",
+        "Put GPT-4o, Claude 3.5 Sonnet, Llama 3.1, and DeepSeek head to head on GSM8K, MATH, HumanEval, and MBPP, exposing the false positives, calibration errors, and diversity collapse that hide behind headline accuracy.",
+        "Won SJSU Grad Slam 2026 for turning the research into a talk anyone could follow: when LLMs catch their own mistakes, and when they do not.",
+      ],
+    },
+    {
+      role: "Open Source Contributor",
+      org: "21 open-source projects",
+      meta: "Python libraries, developer tooling, and docs",
+      period: "Ongoing",
+      link: "open-source/",
+      linkLabel: "See the full open source log →",
+      points: [
+        "47 fixes merged into 21 external open-source projects, with 75 more in review across 43, all maintainer-reviewed on real pull requests, none in my own repos.",
+        "My loop on every one: reproduce the issue, write the fix and the tests, then carry it through maintainer review until it ships.",
+        "Documented the whole process publicly, including one fix a reviewer broke seven times before it finally merged.",
       ],
     },
     {
@@ -67,9 +80,9 @@ export const content = {
       meta: "Hyderabad, India",
       period: "May 2022 to Jul 2024",
       points: [
-        "Delivered features for a production platform on AWS Lambda, API Gateway, and DynamoDB using GitHub Actions and Agile sprints across the full SDLC.",
-        "Wrote and maintained Lambda functions and SQL queries, improving performance on high-traffic endpoints.",
-        "Implemented JWT authentication in Java with Kubernetes secrets and led security reviews that strengthened access controls.",
+        "Shipped features on a high-traffic production platform built on AWS Lambda, API Gateway, and DynamoDB, delivered through GitHub Actions CI and Agile sprints across the full SDLC.",
+        "Went after the slow paths: rewrote Lambda functions and SQL queries so the busiest endpoints held up under load.",
+        "Owned security on my own features, building JWT authentication in Java with Kubernetes secrets and leading reviews that tightened access controls.",
       ],
     },
   ],

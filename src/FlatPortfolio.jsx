@@ -237,6 +237,14 @@ export default function FlatPortfolio() {
               <div className="exp-head"><h3>{e.role} · {e.org}</h3><span>{e.period}</span></div>
               <div className="sub">{e.meta}</div>
               <ul>{e.points.map((p, i) => <li key={i}>{p}</li>)}</ul>
+              {e.link && (
+                <a
+                  className="go"
+                  href={e.link.startsWith("http") ? e.link : BASE + e.link}
+                  target={e.link.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener"
+                >{e.linkLabel || "View →"}</a>
+              )}
             </div>
           ))}
         </div>
