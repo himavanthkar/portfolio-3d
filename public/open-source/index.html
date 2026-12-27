@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open source work</title>
-<meta name="claude:search" content="A colourful one-page portfolio of open-source contributions by Himavanth Karpurapu. It opens on a dark band of slow colour blobs with a drawn merge graph and four coloured number tiles, then a sideways carousel with one card per project that lists each merged pull request with a link and what was learned. Below are the skills the work shows, the method used to find bugs, and the pull requests still in review. Also called an open-source resume or contribution showcase.">
+<meta name="claude:search" content="A focused one-page portfolio of open-source contributions by Himavanth Karpurapu. It opens on a dark band with a slow glow, a drawn merge graph and four number tiles, then a sideways carousel with one card per project that lists each merged pull request with a link and what was learned. Below are the skills the work shows, a diagram of the differential-testing method used to find bugs, and the pull requests still in review. Also called an open-source resume or contribution showcase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -18,10 +18,10 @@
   --ink:#131735;
   --ink-soft:#4A5072;
   --line:#D9DDEC;
-  --merged:#7B3FE4;      /* the purple GitHub uses for a merged pull request */
+  --merged:#6B52C4;      /* a calmer take on the purple GitHub uses for a merged pull request */
   --pass:#0FA36B;
   --fail:#E5243B;
-  --sun:#FFD23F;
+  --sun:#D9B45C;
   --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -59,10 +59,8 @@ section{padding-block:clamp(40px,7vw,84px)}
 .stat{border-radius:18px;padding:18px 18px 16px;color:#fff}
 .stat b{display:block;font-family:var(--display);font-size:clamp(34px,5vw,58px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .stat span{display:block;margin-top:6px;color:#fff;font-size:15px;line-height:1.3;font-weight:500}
-.stat:nth-child(1){background:#7B3FE4}
-.stat:nth-child(2){background:#1B7FE0}
-.stat:nth-child(3){background:#E0530E}
-.stat:nth-child(4){background:#0B8A5A}
+.stat{background:#20283C;border:1px solid rgba(255,255,255,.10)}
+.stat:nth-child(1) b{color:#B6A9EC}
 .logos{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .logos span{font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff}
 
@@ -107,6 +105,16 @@ section{padding-block:clamp(40px,7vw,84px)}
 .step span{display:block;margin-top:4px;color:#B9BEDD;font-size:14.5px;line-height:1.4}
 .run{font-family:var(--mono);font-size:14px;margin-top:20px;background:#0B0E26;border-radius:14px;padding:16px 18px;overflow-x:auto;line-height:1.7;white-space:pre}
 .run .f{color:#FF7A8A}.run .p{color:#4FE0A5}.run .d{color:#8F96C4}
+/* differential-testing diagram */
+.diagram{margin:26px 0 0;padding:0;display:grid;gap:10px;justify-items:center}
+.diagram figcaption{font-family:var(--mono);font-size:12.5px;color:#9AA2CF;text-align:center;margin-top:6px}
+.dg-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 16px;font-size:15px;color:#ECEEFC;text-align:center;max-width:48ch}
+.dg-split{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.dg-vs{font-family:var(--mono);font-size:12.5px;color:#9AA2CF;letter-spacing:.04em}
+.dg-arrow{font-family:var(--mono);font-size:12.5px;color:#9AA2CF}
+.dg-branch{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.dg-same{border-color:rgba(79,224,165,.45)}
+.dg-diff{border-color:rgba(139,121,224,.65);background:rgba(107,82,196,.16)}
 
 /* team */
 .bring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
@@ -125,9 +133,9 @@ section{padding-block:clamp(40px,7vw,84px)}
 .lessons{columns:2;column-gap:28px;margin:26px 0 0;padding:0;list-style:none;counter-reset:l}
 .lessons li{break-inside:avoid;counter-increment:l;display:grid;grid-template-columns:44px 1fr;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
 .lessons li::before{content:counter(l);font-family:var(--display);font-weight:800;font-size:30px;line-height:1;color:var(--merged)}
-.lessons li:nth-child(4n+2)::before{color:#E0530E}
-.lessons li:nth-child(4n+3)::before{color:#0B8A5A}
-.lessons li:nth-child(4n+4)::before{color:#1B7FE0}
+.lessons li:nth-child(4n+2)::before{color:var(--merged)}
+.lessons li:nth-child(4n+3)::before{color:var(--merged)}
+.lessons li:nth-child(4n+4)::before{color:var(--merged)}
 .lessons b{display:block}
 .lessons span{color:var(--ink-soft);font-size:16px}
 
@@ -156,7 +164,7 @@ footer a{font-weight:700;color:var(--ink)}
     <span class="meta">MS Computer Science, San Jose State University</span>
     <a href="https://github.com/himavanthkar" target="_blank" rel="noopener">github.com/himavanthkar</a>
   </div>
-  <h1><em>40 fixes</em> merged into 19 open-source projects.</h1>
+  <h1><em>47 fixes</em> merged into 21 open-source projects.</h1>
   <p class="sub">In six weeks. Python and TypeScript. More than half are bugs I found myself by running the software on inputs its tests did not cover. Each one begins with a test that fails.</p>
 
   <div class="graph">
@@ -165,9 +173,9 @@ footer a{font-weight:700;color:var(--ink)}
   </div>
 
   <div class="stats">
-    <div class="stat"><b>40</b><span>pull requests merged since Nov 13, 2026</span></div>
-    <div class="stat"><b>19</b><span>projects that merged my work</span></div>
-    <div class="stat"><b>67</b><span>more pull requests in review, in 37 projects</span></div>
+    <div class="stat"><b>47</b><span>pull requests merged since Nov 13, 2026</span></div>
+    <div class="stat"><b>21</b><span>projects that merged my work</span></div>
+    <div class="stat"><b>75</b><span>more pull requests in review, in 43 projects</span></div>
     <div class="stat"><b>4 min</b><span>fastest merge. The longest took 7 review rounds</span></div>
   </div>
   <div class="logos" aria-label="Organisations that merged this work">
@@ -196,12 +204,12 @@ footer a{font-weight:700;color:var(--ink)}
   <div class="kicker">What it shows</div>
   <h2>Six skills, each with its proof</h2>
   <div class="grid">
-    <div class="proof" style="--hue:#7B3FE4"><h3>Fast in a new codebase</h3><p>A first merged fix in 19 different projects, from a 20,000-star plotting library to a SQL compiler.</p></div>
-    <div class="proof" style="--hue:#E5243B"><h3>Finds bugs nobody reported</h3><p>More than half of the merged fixes came from my own testing, not from an open issue.</p></div>
-    <div class="proof" style="--hue:#0B8A5A"><h3>Test first, every time</h3><p>Each fix has a test that fails on the old code. NVIDIA's reviewers deleted single lines of my fix to check a test caught it.</p></div>
-    <div class="proof" style="--hue:#1B7FE0"><h3>Good in code review</h3><p>Seven review rounds at NVIDIA, four at Unstructured. Twice I threw away my design for the one the owner wanted.</p></div>
-    <div class="proof" style="--hue:#C2410C"><h3>Careful with odd inputs</h3><p>64-bit integers, IPv6 hosts, time zones, decimal commas, YAML booleans, hash order, state shared across processes.</p></div>
-    <div class="proof" style="--hue:#D4168F"><h3>Writes it down clearly</h3><p>Every pull request says what was wrong, what changed, how it was tested and what was not tested.</p></div>
+    <div class="proof" style="--hue:#3D4663"><h3>Fast in a new codebase</h3><p>A first merged fix in 21 different projects, from a 20,000-star plotting library to a SQL compiler.</p></div>
+    <div class="proof" style="--hue:#3A5160"><h3>Finds bugs nobody reported</h3><p>More than half of the merged fixes came from my own testing, not from an open issue.</p></div>
+    <div class="proof" style="--hue:#4A4668"><h3>Test first, every time</h3><p>Each fix has a test that fails on the old code. NVIDIA's reviewers deleted single lines of my fix to check a test caught it.</p></div>
+    <div class="proof" style="--hue:#38506A"><h3>Good in code review</h3><p>Seven review rounds at NVIDIA, four at Unstructured. Twice I threw away my design for the one the owner wanted.</p></div>
+    <div class="proof" style="--hue:#45505F"><h3>Careful with odd inputs</h3><p>64-bit integers, IPv6 hosts, time zones, decimal commas, YAML booleans, hash order, state shared across processes.</p></div>
+    <div class="proof" style="--hue:#3F5557"><h3>Writes it down clearly</h3><p>Every pull request says what was wrong, what changed, how it was tested and what was not tested.</p></div>
   </div>
 </section>
 
@@ -210,12 +218,27 @@ footer a{font-weight:700;color:var(--ink)}
     <div class="kicker" style="color:#C9B4FF">How I find a bug</div>
     <h2>Compare the code with something that cannot be wrong</h2>
     <p class="lede">A spec, a second engine, or a slow brute-force version. Then feed both thousands of random inputs and read every difference.</p>
+    <figure class="diagram" role="group" aria-label="Differential testing. The same thousands of random and edge-case inputs go to the code under test and to an independent oracle, such as a spec, a second engine, or a slow brute-force version. Every output is compared. Matching outputs mean nothing to fix; a difference is a real bug with the exact input that triggers it.">
+      <div class="dg-box">Thousands of random and edge-case inputs</div>
+      <div class="dg-arrow">feeds both &#8595;</div>
+      <div class="dg-split">
+        <div class="dg-box">Code under test</div>
+        <div class="dg-vs">compared with</div>
+        <div class="dg-box">An oracle: a spec, a second engine, or slow brute force</div>
+      </div>
+      <div class="dg-arrow">&#8595; read every difference</div>
+      <div class="dg-branch">
+        <div class="dg-box dg-same">Same output, nothing to fix</div>
+        <div class="dg-box dg-diff">Different output, a real bug with the input that triggers it</div>
+      </div>
+      <figcaption>every merged fix starts from a difference a machine found, not a guess</figcaption>
+    </figure>
     <div class="steps">
-      <div class="step" style="--c:#FF7A8A"><b>Reproduce</b><span>Run the bug on unchanged code and save the real output.</span></div>
-      <div class="step" style="--c:#FFB15C"><b>Failing test</b><span>Commit a test that fails because of the bug, alone.</span></div>
-      <div class="step" style="--c:#4FE0A5"><b>Smallest fix</b><span>Change the cause, not the symptom.</span></div>
-      <div class="step" style="--c:#6FB6FF"><b>Their checks</b><span>The project's own tests, lint and type checks.</span></div>
-      <div class="step" style="--c:#C9B4FF"><b>Say the limits</b><span>Write what was tested and what was not.</span></div>
+      <div class="step" style="--c:#A9A2DC"><b>Reproduce</b><span>Run the bug on unchanged code and save the real output.</span></div>
+      <div class="step" style="--c:#A9A2DC"><b>Failing test</b><span>Commit a test that fails because of the bug, alone.</span></div>
+      <div class="step" style="--c:#A9A2DC"><b>Smallest fix</b><span>Change the cause, not the symptom.</span></div>
+      <div class="step" style="--c:#A9A2DC"><b>Their checks</b><span>The project's own tests, lint and type checks.</span></div>
+      <div class="step" style="--c:#A9A2DC"><b>Say the limits</b><span>Write what was tested and what was not.</span></div>
     </div>
     <div class="run" role="img" aria-label="Example: random multi-table feature queries on the Feast project. 804 wrong before the fix, 0 after."><span class="d"># feast: date-range feature joins on Dask, compared with brute force</span>
 <span class="f">before  804 of 804 multi-view queries wrong</span>
@@ -230,23 +253,23 @@ footer a{font-weight:700;color:var(--ink)}
   <div class="kicker">On your team</div>
   <h2>What this brings to a company</h2>
   <div class="bring">
-    <div style="--hue:#7B3FE4"><i>1</i><div><b>Productive in days</b><p>Build it, run the tests, learn the conventions, ship a fix. I have done that first week 19 times in six weeks.</p></div></div>
-    <div style="--hue:#E5243B"><i>2</i><div><b>Finds the failure before a customer does</b><p>Wrong query results in Ibis, PyGraphistry and Feast were found by comparison, not by a bug report.</p></div></div>
-    <div style="--hue:#0B8A5A"><i>3</i><div><b>Small changes that are easy to review</b><p>Most merged pull requests are under 150 lines with tests. Several merged within hours.</p></div></div>
-    <div style="--hue:#1B7FE0"><i>4</i><div><b>Already in the AI stack</b><p>LLM gateways, MCP servers, OpenTelemetry tracing for model calls, agent evaluation, document parsing, dataframes and SQL engines.</p></div></div>
+    <div style="--hue:#3D4663"><i>1</i><div><b>Productive in days</b><p>Build it, run the tests, learn the conventions, ship a fix. I have done that first week 21 times in six weeks.</p></div></div>
+    <div style="--hue:#3A5160"><i>2</i><div><b>Finds the failure before a customer does</b><p>Wrong query results in Ibis, PyGraphistry and Feast were found by comparison, not by a bug report.</p></div></div>
+    <div style="--hue:#4A4668"><i>3</i><div><b>Small changes that are easy to review</b><p>Most merged pull requests are under 150 lines with tests. Several merged within hours.</p></div></div>
+    <div style="--hue:#38506A"><i>4</i><div><b>Already in the AI stack</b><p>LLM gateways, MCP servers, OpenTelemetry tracing for model calls, agent evaluation, document parsing, dataframes and SQL engines.</p></div></div>
   </div>
 </section>
 
 <section class="wrap" id="review">
   <div class="kicker">In review now</div>
-  <h2>67 more, waiting on maintainers</h2>
+  <h2>75 more, waiting on maintainers</h2>
   <p class="lede">A selection. Two of the Feast fixes are already approved.</p>
   <div class="chips" id="chips"></div>
 </section>
 
 <section class="wrap" id="lessons">
   <div class="kicker">What I learned</div>
-  <h2>Eight lessons from 40 merges</h2>
+  <h2>Eight lessons from 47 merges</h2>
   <ol class="lessons">
     <li><span><b>The patch is the cheap part.</b> <span>Finding the cause and proving it take most of the time.</span></span></li>
     <li><span><b>Passing my own checks is not proof.</b> <span>Reviewers found real bugs in work that passed every test I wrote.</span></span></li>
@@ -266,7 +289,7 @@ footer a{font-weight:700;color:var(--ink)}
 
 <script>
 const GH = "https://github.com/";
-const HUES = ["#7B3FE4","#0B8A5A","#E5243B","#1B7FE0","#D9550F","#D4168F","#0A7E8E","#9A6400","#5B6BE8","#C2410C","#15803D","#BE185D","#0369A1","#6D28D9","#B91C1C","#0F766E","#A16207","#4D7C0F","#9D174D"];
+const HUES = ["#3D4663","#3A5160","#4A4668","#38506A","#45505F","#3F5557","#424A66","#37535D","#4C4A62","#3B4D63","#44485C","#39545A"];
 const P = [
  {n:"OpenTelemetry GenAI", o:"CNCF", repo:"open-telemetry/opentelemetry-python-genai",
   w:"The official instrumentation that traces calls to LLM providers.",
@@ -282,11 +305,11 @@ const P = [
   l:"Both shipped in release 3.11. Visual fixes need before-and-after images."},
  {n:"DBHub", o:"Bytebase · 4,200 stars", repo:"bytebase/dbhub",
   w:"An MCP server that lets AI agents query databases.",
-  prs:[[645,"DuckDB binary values returned as hex."],[647,"IPv6 hosts in connection strings."],[653,"Valid SQL was rejected as another database's placeholder."],[659,"DuckDB search covers every schema."],[666,"SSH config keywords in any letter case."],[673,"MongoDB 64-bit integers kept exact in references."],[676,"Empty database names and integers in code scopes."],[677,"MongoDB field types named correctly."],[671,"One doc sentence the maintainer asked for."]],
-  l:"Nine merges in two days. The maintainer corrected one of my claims: check the reference first."},
+  prs:[[645,"DuckDB binary values returned as hex."],[647,"IPv6 hosts in connection strings."],[653,"Valid SQL was rejected as another database's placeholder."],[659,"DuckDB search covers every schema."],[666,"SSH config keywords in any letter case."],[673,"MongoDB 64-bit integers kept exact in references."],[676,"Empty database names and integers in code scopes."],[677,"MongoDB field types named correctly."],[671,"One doc sentence the maintainer asked for."],[689,"A DuckDB FLOAT returned as 0.1, not its 32-bit noise."]],
+  l:"Ten merges in a few days. The maintainer corrected one of my claims: check the reference first."},
  {n:"PyGraphistry", o:"Graphistry", repo:"graphistry/pygraphistry",
   w:"Graph analytics with its own query language, on pandas and Polars.",
-  prs:[[2983,"Aggregate columns returned in the order the query writes them."],[2986,"A Polars aggregate was read from the wrong column."],[3055,"Columns lost next to a whole node."],[2591,"Clear connection errors from every server call."],[2592,"Tests no longer depend on run order."],[3066,"A size-limit cleanup."]],
+  prs:[[2983,"Aggregate columns returned in the order the query writes them."],[2986,"A Polars aggregate was read from the wrong column."],[3055,"Columns lost next to a whole node."],[2591,"Clear connection errors from every server call."],[2592,"Tests no longer depend on run order."],[3066,"A size-limit cleanup."],[3130,"Edge columns kept on a graph that has no edges."]],
   l:"The maintainer found a case where my branch was wrong. I fixed the root cause, not the symptom."},
  {n:"mycli", o:"dbcli · 12,000 stars", repo:"dbcli/mycli",
   w:"A MySQL command-line client with auto-completion.",
@@ -298,7 +321,7 @@ const P = [
   l:"Checked against a real PostgreSQL server reading the output back."},
  {n:"cve-bin-tool", o:"OpenSSF · Linux Foundation", repo:"ossf/cve-bin-tool",
   w:"Scans binaries and software bills of materials for known vulnerabilities.",
-  prs:[[6632,"A reused report got its severity marked twice and was then counted nowhere."],[6643,"Special characters lost in generated config lists."]],
+  prs:[[6632,"A reused report got its severity marked twice and was then counted nowhere."],[6643,"Special characters lost in generated config lists."],[6652,"Version ranges with a space after the operator are read correctly."],[6671,"Preview and release-candidate versions sort before the release."]],
   l:"A fix must also handle the bad data the bug already wrote."},
  {n:"Unstructured", o:"Unstructured · 16,000 stars", repo:"Unstructured-IO/unstructured",
   w:"Turns PDFs, Office files and web pages into data for LLM pipelines.",
@@ -318,7 +341,7 @@ const P = [
   l:"Merged in one day."},
  {n:"Pygments", o:"Pygments", repo:"pygments/pygments",
   w:"The syntax highlighter behind Sphinx and many documentation tools.",
-  prs:[[3816,"YAML keys with brackets, commas or quotes were highlighted as strings."]],
+  prs:[[3816,"YAML keys with brackets, commas or quotes were highlighted as strings."],[3810,"Terraform: every operator is now lexed."]],
   l:"Compared with PyYAML's scanner on 4,887 real files."},
  {n:"LLM Gateway", o:"Manifest · 7,700 stars", repo:"mnfst/llm-gateway",
   w:"An open-source gateway that routes LLM requests with fallbacks.",
@@ -343,7 +366,15 @@ const P = [
  {n:"aw-core", o:"ActivityWatch", repo:"ActivityWatch/aw-core",
   w:"The core library of an open-source time tracker.",
   prs:[[252,"A text transform crashed on window titles that are not strings."]],
-  l:"Found by running every query function on odd values."}
+  l:"Found by running every query function on odd values."},
+ {n:"Orval", o:"Orval", repo:"orval-labs/orval",
+  w:"Generates typed API clients and mocks from an OpenAPI spec.",
+  prs:[[4904,"Query parameters declared with a content type are now sent as JSON."]],
+  l:"Read the spec's own rules for how each parameter should be serialised."},
+ {n:"djLint", o:"djLint", repo:"djlint/djLint",
+  w:"A formatter and linter for HTML templates: Django, Jinja, Nunjucks and more.",
+  prs:[[3295,"An ignored block whose tag spans several lines keeps its contents."]],
+  l:"A block's start and end are easy to mismatch when the tag wraps across lines."}
 ];
 const REVIEW = [
  ["auto-round","Intel"],["falconpy","CrowdStrike"],["streamdown","Vercel"],["feast","Linux Foundation · approved"],["cel-python","CNCF"],["emulate","WorkOS"],["growthbook-python","GrowthBook"],["singlestoredb-python","SingleStore"],["torchmetrics","Lightning AI"],["anndata","scverse"],["unstructured","Unstructured"],["octoDNS","octoDNS"],["Tortoise ORM","Tortoise"],["PettingZoo","Farama Foundation"],["DocETL","UC Berkeley EPIC Lab"],["OpenFGA SDK","CNCF"],["oas","ReadMe"],["aimock","CopilotKit"],["arlpy","National University of Singapore"],["ibis","4 more"],["pygraphistry","12 more"]
@@ -434,7 +465,7 @@ function runMerge(){
 }
 /* hero background: slow colour blobs */
 const mesh=document.getElementById("mesh");
-const BLOBS=[["#7B3FE4",.12,.2,.34],["#E5243B",.82,.12,.30],["#1B7FE0",.55,.62,.36],["#F26A1B",.18,.78,.30],["#0FA36B",.9,.72,.28],["#D4168F",.42,.1,.26],["#FFD23F",.68,.36,.16]];
+const BLOBS=[["#3A3F66",.16,.22,.38],["#2E4859",.80,.18,.34],["#443E62",.54,.68,.34],["#32506A",.86,.74,.30]];
 function drawMesh(time){
   const r=mesh.getBoundingClientRect();if(!r.width)return;
   const w=mesh.width=Math.max(2,Math.round(r.width/3)),h=mesh.height=Math.max(2,Math.round(r.height/3));
