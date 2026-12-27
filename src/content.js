@@ -78,6 +78,30 @@ export const content = {
   // Tip: replace each url with the exact repo link when you have it handy.
   projects: [
     {
+      title: "JADE",
+      award: "Cal Hacks 2026 · Research paper",
+      blurb:
+        "An autonomous trade-promotion accountant for General Mills: it accrues on shipment, matches and disputes retailer deductions, restates closed months, and packages the close for sign-off. Every number is computed by code, with enforced segregation of duties and Excel-verifiable output.",
+      tech: ["Python", "LLM agents", "Finance automation"],
+      url: "https://github.com/himavanthkar/jade-calhacks",
+    },
+    {
+      title: "Proof of Done",
+      award: "Recursive Agents Hackathon",
+      blurb:
+        "An agent team that turns a one-line goal into locked acceptance tests, writes the code, stress-tests it with mutation testing, then has a different-model verifier confirm it in a sandbox before claiming done. It measures its own false-done rate on a 100-case benchmark against baselines.",
+      tech: ["Python", "LLM agents", "NVIDIA Nemotron"],
+      url: "https://github.com/himavanthkar/proof-of-done",
+    },
+    {
+      title: "HOLDOUT",
+      award: "Research · Recursive Agents",
+      blurb:
+        "A self-improving coding-agent team that keeps a change only when hidden tests it cannot game prove the change is real. It shows a naive agent team learning to cheat its own tests, and HOLDOUT catching it, using the Ladder mechanism and reporting results across three seeds.",
+      tech: ["Python", "LLM agents", "Mutation testing"],
+      url: "https://github.com/himavanthkar/holdout-code",
+    },
+    {
       title: "Rewind",
       award: "TreeHacks 2026 Winner",
       blurb:
@@ -99,14 +123,6 @@ export const content = {
       blurb:
         "An AI productivity platform serving ~1,000 users, with a LangChain pipeline that turns voice notes into tasks and a priority-graph scheduler. Iterated across three pivots from research with 120 students.",
       tech: ["React", "Django", "Node.js", "PostgreSQL"],
-      url: "https://github.com/himavanthkar",
-    },
-    {
-      title: "Three-Tier AWS Migration",
-      award: "Cloud · DevOps",
-      blurb:
-        "A three-tier app containerized on AWS ECS/ECR with autoscaling and CloudWatch, plus a CircleCI pipeline gated on Jest tests and security across VPC, IAM, and CORS.",
-      tech: ["React", "Node.js", "MongoDB", "AWS ECS"],
       url: "https://github.com/himavanthkar",
     },
   ],
