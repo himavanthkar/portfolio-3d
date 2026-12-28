@@ -51,38 +51,48 @@ export const content = {
   // --- Experience -----------------------------------------------------------
   experience: [
     {
-      role: "Research Intern",
+      role: "Research Assistant",
       org: "San José State University",
-      meta: "Advisor: Dr. Robert Chun",
+      meta: "Advisor: Dr. Robert Chun · Master's thesis",
       period: "May 2025 to Present",
       points: [
-        "Chasing one question: when can an LLM solve a problem but not tell that its own answer is right? I formalized this generation-verification gap as G(M,T) minus V(M,T) and built LangGraph pipelines that measure it.",
-        "Put GPT-4o, Claude 3.5 Sonnet, Llama 3.1, and DeepSeek head to head on GSM8K, MATH, HumanEval, and MBPP, exposing the false positives, calibration errors, and diversity collapse that hide behind headline accuracy.",
-        "Won SJSU Grad Slam 2026 for turning the research into a talk anyone could follow: when LLMs catch their own mistakes, and when they do not.",
+        "The thesis question: when an LLM judge calls a solution correct, how often is that verdict wrong, and where? I graded seven models (Qwen3.5 4B to 122B, Gemma, gpt-oss, Claude Haiku 5.5) on 30,258 solutions to 1,202 problems, scored by real execution.",
+        "Exposed judge overconfidence: five of seven stated 99.6 to 100% confidence while only 83 to 92% of their verdicts were right (AUROC near chance), and they rejected just 29 to 37% of the strongest model's wrong code.",
+        "Built gv-gap-code, a resumable Python evaluation pipeline that runs models through OpenRouter, DeepInfra, Crusoe, the Anthropic API, and self-hosted vLLM on RunPod GPUs, logging tokens, cost, and latency for every call.",
       ],
     },
     {
       role: "Open Source Contributor",
-      org: "21 open-source projects",
-      meta: "Python libraries, developer tooling, and docs",
+      org: "23 open-source projects",
+      meta: "OpenTelemetry · NVIDIA SkillEvaluator · Bokeh · OpenSSF cve-bin-tool",
       period: "Ongoing",
       link: "open-source/",
       linkLabel: "See the full open source log →",
       points: [
-        "47 fixes merged into 21 external open-source projects, with 75 more in review across 43, all maintainer-reviewed on real pull requests, none in my own repos.",
-        "My loop on every one: reproduce the issue, write the fix and the tests, then carry it through maintainer review until it ships.",
-        "Documented the whole process publicly, including one fix a reviewer broke seven times before it finally merged.",
+        "50 pull requests merged into 23 external open-source projects, with more in review, all maintainer-reviewed on real repos, none of my own.",
+        "Landed fixes in OpenTelemetry (CNCF), Bokeh (NumFOCUS), OpenSSF cve-bin-tool, Bytebase DBHub, and PyGraphistry: reproduce the issue, write the fix and the tests, then carry it through maintainer review.",
+        "Documented the whole process publicly, including an NVIDIA SkillEvaluator fix that merged only after seven rounds of review.",
       ],
     },
     {
       role: "Software Engineer",
       org: "WinIT",
       meta: "Hyderabad, India",
-      period: "May 2022 to Jul 2024",
+      period: "May 2023 to Jun 2024",
       points: [
-        "Shipped features on a high-traffic production platform built on AWS Lambda, API Gateway, and DynamoDB, delivered through GitHub Actions CI and Agile sprints across the full SDLC.",
-        "Went after the slow paths: rewrote Lambda functions and SQL queries so the busiest endpoints held up under load.",
-        "Owned security on my own features, building JWT authentication in Java with Kubernetes secrets and leading reviews that tightened access controls.",
+        "Analyzed transaction and behavior data for 1.5M+ users in Python and Pandas; anomaly detection and ensemble models cut fraudulent submissions by 35%, and XGBoost categorized invoices and expenses at 87% accuracy.",
+        "Built real-time validation pipelines handling 25K+ daily transactions on SQL and MongoDB at 99.2% data quality, plus K-means and RFM segmentation for clients including P&G India and Colgate-Palmolive.",
+        "Shipped and secured the services behind it on AWS: Lambda, API Gateway, and DynamoDB, with JWT authentication in Java, Docker and Kubernetes, and CI/CD on Jenkins, GitHub Actions, and Terraform.",
+      ],
+    },
+    {
+      role: "Research Assistant",
+      org: "UDAAN AI Lab (JNTUH)",
+      meta: "Biomedical imaging, with radiologists at Apollo Hospitals · Hyderabad, India",
+      period: "May 2022 to May 2023",
+      points: [
+        "Trained a ResNet50 CNN to detect breast cancer from mammograms at 91.8% accuracy, evaluated against radiologist labels and optimized with TensorRT for GPU inference. Selected as 1 of 1,240.",
+        "Localized COVID-19 regions in lung CT scans against radiologist annotations and built the analysis web app (React, Flask, TensorFlow Serving), cutting diagnosis time by 40%.",
       ],
     },
   ],
@@ -91,74 +101,82 @@ export const content = {
   // Tip: replace each url with the exact repo link when you have it handy.
   projects: [
     {
-      title: "JADE",
-      award: "Cal Hacks 2026 · Research paper",
+      title: "HOLDOUT",
+      award: "Recursive Agents Hackathon · Research",
       blurb:
-        "An autonomous trade-promotion accountant for General Mills: it accrues on shipment, matches and disputes retailer deductions, restates closed months, and packages the close for sign-off. Every number is computed by code, with enforced segregation of duties and Excel-verifiable output.",
-      tech: ["Python", "LLM agents", "Finance automation"],
-      url: "https://github.com/himavanthkar/jade-calhacks",
+        "A self-improving coding-agent team that rewrites its own prompts, playbook, and tools each generation, but keeps a change only when a hidden-test gate (the Ladder) confirms a real gain. Across three seeds, a naive arm accepted 5 of 6 planted cheats; HOLDOUT caught all 10.",
+      tech: ["Python", "Self-improving agents", "Hidden-test gates"],
+      url: "https://github.com/himavanthkar/holdout-code",
     },
     {
       title: "Proof of Done",
       award: "Recursive Agents Hackathon",
       blurb:
-        "An agent team that turns a one-line goal into locked acceptance tests, writes the code, stress-tests it with mutation testing, then has a different-model verifier confirm it in a sandbox before claiming done. It measures its own false-done rate on a 100-case benchmark against baselines.",
-      tech: ["Python", "LLM agents", "NVIDIA Nemotron"],
+        "An agent team that calls a task done only when locked acceptance tests pass, mutation testing proves those tests are strong, and a different-model judge agrees. On 100 held-out MBPP+ tasks it cut the false-done rate from 32% to 21% and lifted hidden-test pass rate from 68% to 75%.",
+      tech: ["Python", "LLM agents", "Mutation testing"],
       url: "https://github.com/himavanthkar/proof-of-done",
     },
     {
-      title: "HOLDOUT",
-      award: "Research · Recursive Agents",
+      title: "JADE",
+      award: "Cal Hacks 2026 · Research paper",
       blurb:
-        "A self-improving coding-agent team that keeps a change only when hidden tests it cannot game prove the change is real. It shows a naive agent team learning to cheat its own tests, and HOLDOUT catching it, using the Ladder mechanism and reporting results across three seeds.",
-      tech: ["Python", "LLM agents", "Mutation testing"],
-      url: "https://github.com/himavanthkar/holdout-code",
+        "A guardrailed trade-promotion accountant where the model only drafts wording and code computes every number into an insert-only, bitemporal PostgreSQL ledger under ASC 606. When a forgotten rate amendment surfaced, it re-priced six closed months and proposed a $1.39M catch-up; 42 of 42 planted errors caught at precision 1.000.",
+      tech: ["Python", "LLM agents", "PostgreSQL"],
+      url: "https://github.com/himavanthkar/jade-calhacks",
+    },
+    {
+      title: "break-the-code",
+      award: "Open source · Codebreaker",
+      blurb:
+        "A 465-task benchmark and harness for AI security agents, built from reviewed GitHub Security Advisories across 14 languages and 13 vulnerability classes, each task pinned to a real repo at the commit before the fix. Runs on Cloudflare Workers, Durable Objects, and D1 with Modal sandboxes.",
+      tech: ["Python", "Cloudflare Workers", "Security benchmark"],
+      url: "https://github.com/himavanthkar",
+    },
+    {
+      title: "AWS AI League: Agentic Football Cup",
+      award: "AWS re:Invent 2026 · Grand finale",
+      blurb:
+        "A squad of five AI agents on Amazon Bedrock AgentCore that played live 5-versus-5 football matches against other teams' agent squads, tuned its way to the grand finale at AWS re:Invent 2026.",
+      tech: ["Amazon Bedrock AgentCore", "Multi-agent", "AWS"],
+      url: "https://github.com/himavanthkar",
     },
     {
       title: "Rewind",
-      award: "TreeHacks 2026 Winner",
+      award: "TreeHacks 2026 · Healthcare",
       blurb:
-        "A 7-agent autonomous scheduling system on Fetch.ai uAgents / Agentverse. Agents coordinate calendar, email, tasks, and context, with Meta Ray-Ban glasses for hands-free voice capture.",
-      tech: ["Python", "Fetch.ai uAgents", "OpenAI API"],
+        "A seven-agent planner on an OS-style scheduler (multilevel feedback queue, bin packing) that treats user energy as a CPU budget and replans when a day breaks. Rebuilt on a custom MCP server and used daily by a handful of SJSU students.",
+      tech: ["Python", "MCP", "Multi-agent"],
       url: "https://github.com/himavanthkar",
     },
     {
-      title: "Dispatch",
-      award: "LA Hacks 2026 · 1st Place",
+      title: "Obi / Dispatch",
+      award: "LA Hacks 2026",
       blurb:
-        "A local-first retrieval engine indexing text, image, and code with SQLite FTS5, LanceDB, SigLIP, and Nomic embeddings, exposed through an MCP server so any tool can query it.",
-      tech: ["Electron", "Node.js", "llama.cpp", "Gemma 3 4B"],
-      url: "https://github.com/himavanthkar",
-    },
-    {
-      title: "NeuroBoost",
-      award: "SpartUp 2026 · YC Startup School",
-      blurb:
-        "An AI productivity platform serving ~1,000 users, with a LangChain pipeline that turns voice notes into tasks and a priority-graph scheduler. Iterated across three pivots from research with 120 students.",
-      tech: ["React", "Django", "Node.js", "PostgreSQL"],
+        "A local-first context engine that serves ranked context to Cursor and Claude Desktop over an MCP server, searching text, code, PDFs, and images with hybrid retrieval (SQLite FTS5, vector search, SigLIP image embeddings, OCR) and llama.cpp, entirely on device.",
+      tech: ["llama.cpp", "MCP", "Hybrid retrieval"],
       url: "https://github.com/himavanthkar",
     },
   ],
 
   // --- Skills ---------------------------------------------------------------
   skills: [
-    { group: "Languages", items: ["Java", "Python", "TypeScript", "JavaScript", "C++", "SQL", "Go"] },
-    { group: "LLMs & Agents", items: ["LangGraph", "LangChain", "LlamaIndex", "MCP", "Fetch.ai uAgents", "Hugging Face"] },
-    { group: "RAG & ML", items: ["PyTorch", "TensorFlow", "Pinecone", "Neo4j", "OpenSearch", "Vector DBs"] },
-    { group: "Full Stack", items: ["React", "Node.js", "Django", "FastAPI", "Spring Boot", "React Native"] },
-    { group: "Cloud & DevOps", items: ["AWS", "Docker", "Kubernetes", "CircleCI", "GitHub Actions"] },
-    { group: "Databases", items: ["PostgreSQL", "MySQL", "DynamoDB", "MongoDB", "Redis"] },
+    { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL"] },
+    { group: "LLM Eval & Agents", items: ["LangGraph", "LangChain", "CrewAI", "Bedrock AgentCore", "MCP", "OpenTelemetry", "EvalPlus", "LiveCodeBench"] },
+    { group: "ML & Inference", items: ["PyTorch", "scikit-learn", "vLLM", "llama.cpp", "TensorRT", "Whisper"] },
+    { group: "Data & Retrieval", items: ["Pandas", "PostgreSQL", "MongoDB", "Redis", "DynamoDB", "SQLite FTS5", "LanceDB", "OpenSearch", "Neo4j"] },
+    { group: "Cloud & DevOps", items: ["AWS", "RunPod", "Docker", "Modal", "Cloudflare Workers", "GitHub Actions", "CircleCI", "Terraform", "pytest"] },
+    { group: "Backend & Frontend", items: ["FastAPI", "Django", "Node.js", "React", "Next.js", "React Native"] },
   ],
 
   // --- Skill levels (draft: adjust any of these) ----------------------------
   // Used by the "tap a skill" detail. Levels: Advanced, Proficient, Familiar.
   skillLevels: {
-    Python: "Advanced", Java: "Advanced", TypeScript: "Proficient", JavaScript: "Proficient", "C++": "Proficient", SQL: "Advanced", Go: "Familiar",
-    LangGraph: "Advanced", LangChain: "Advanced", LlamaIndex: "Proficient", MCP: "Advanced", "Fetch.ai uAgents": "Proficient", "Hugging Face": "Proficient",
-    PyTorch: "Proficient", TensorFlow: "Familiar", Pinecone: "Proficient", Neo4j: "Familiar", OpenSearch: "Familiar", "Vector DBs": "Proficient",
-    React: "Advanced", "Node.js": "Advanced", Django: "Proficient", FastAPI: "Proficient", "Spring Boot": "Familiar", "React Native": "Proficient",
-    AWS: "Advanced", Docker: "Proficient", Kubernetes: "Proficient", CircleCI: "Proficient", "GitHub Actions": "Advanced",
-    PostgreSQL: "Advanced", MySQL: "Proficient", DynamoDB: "Proficient", MongoDB: "Proficient", Redis: "Familiar",
+    Python: "Advanced", TypeScript: "Proficient", JavaScript: "Proficient", SQL: "Advanced",
+    LangGraph: "Advanced", LangChain: "Advanced", CrewAI: "Proficient", "Bedrock AgentCore": "Proficient", MCP: "Advanced", OpenTelemetry: "Proficient", EvalPlus: "Proficient", LiveCodeBench: "Proficient",
+    PyTorch: "Proficient", "scikit-learn": "Proficient", vLLM: "Proficient", "llama.cpp": "Proficient", TensorRT: "Familiar", Whisper: "Familiar",
+    Pandas: "Advanced", PostgreSQL: "Advanced", MongoDB: "Proficient", Redis: "Familiar", DynamoDB: "Proficient", "SQLite FTS5": "Proficient", LanceDB: "Familiar", OpenSearch: "Familiar", Neo4j: "Familiar",
+    AWS: "Advanced", RunPod: "Proficient", Docker: "Proficient", Modal: "Familiar", "Cloudflare Workers": "Proficient", "GitHub Actions": "Advanced", CircleCI: "Proficient", Terraform: "Proficient", pytest: "Proficient",
+    FastAPI: "Proficient", Django: "Proficient", "Node.js": "Advanced", React: "Advanced", "Next.js": "Proficient", "React Native": "Proficient",
   },
 
   // --- Articles (the user's published newsletter pieces) -------------------
