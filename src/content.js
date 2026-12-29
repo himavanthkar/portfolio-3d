@@ -130,7 +130,7 @@ export const content = {
       blurb:
         "A 465-task benchmark and harness for AI security agents, built from reviewed GitHub Security Advisories across 14 languages and 13 vulnerability classes, each task pinned to a real repo at the commit before the fix. Runs on Cloudflare Workers, Durable Objects, and D1 with Modal sandboxes.",
       tech: ["Python", "Cloudflare Workers", "Security benchmark"],
-      url: "https://github.com/himavanthkar",
+      url: "https://github.com/himavanthkar/break-the-code",
     },
     {
       title: "AWS AI League: Agentic Football Cup",
@@ -146,7 +146,7 @@ export const content = {
       blurb:
         "A seven-agent planner on an OS-style scheduler (multilevel feedback queue, bin packing) that treats user energy as a CPU budget and replans when a day breaks. Rebuilt on a custom MCP server, controlled hands-free by voice through Meta Ray-Ban smart glasses, and used daily by a handful of SJSU students.",
       tech: ["Python", "MCP", "Multi-agent", "Meta Ray-Ban"],
-      url: "https://github.com/himavanthkar",
+      url: "https://github.com/himavanthkar/rewind_Treehacks",
     },
     {
       title: "Obi / Dispatch",
@@ -154,7 +154,7 @@ export const content = {
       blurb:
         "A local-first context engine that serves ranked context to Cursor and Claude Desktop over an MCP server, searching text, code, PDFs, and images with hybrid retrieval (SQLite FTS5, vector search, SigLIP image embeddings, OCR) and llama.cpp, entirely on device.",
       tech: ["llama.cpp", "MCP", "Hybrid retrieval"],
-      url: "https://github.com/himavanthkar",
+      url: "https://github.com/himavanthkar/Local-First-Multimodal-File-Index-via-MCP",
     },
   ],
 
