@@ -63,13 +63,13 @@ export const content = {
     },
     {
       role: "Open Source Contributor",
-      org: "23 open-source projects",
+      org: "35 open-source projects",
       meta: "OpenTelemetry · NVIDIA SkillEvaluator · Bokeh · OpenSSF cve-bin-tool",
       period: "Ongoing",
       link: "open-source/",
       linkLabel: "See the full open source log →",
       points: [
-        "50 pull requests merged into 23 external open-source projects, with more in review, all maintainer-reviewed on real repos, none of my own.",
+        "75 pull requests merged into 35 external open-source projects, with more in review, all maintainer-reviewed on real repos, none of my own.",
         "Landed fixes in OpenTelemetry (CNCF), Bokeh (NumFOCUS), OpenSSF cve-bin-tool, Bytebase DBHub, and PyGraphistry: reproduce the issue, write the fix and the tests, then carry it through maintainer review.",
         "Documented the whole process publicly, including an NVIDIA SkillEvaluator fix that merged only after seven rounds of review.",
       ],
@@ -144,8 +144,8 @@ export const content = {
       title: "Rewind",
       award: "TreeHacks 2026 · Healthcare",
       blurb:
-        "A seven-agent planner on an OS-style scheduler (multilevel feedback queue, bin packing) that treats user energy as a CPU budget and replans when a day breaks. Rebuilt on a custom MCP server and used daily by a handful of SJSU students.",
-      tech: ["Python", "MCP", "Multi-agent"],
+        "A seven-agent planner on an OS-style scheduler (multilevel feedback queue, bin packing) that treats user energy as a CPU budget and replans when a day breaks. Rebuilt on a custom MCP server, controlled hands-free by voice through Meta Ray-Ban smart glasses, and used daily by a handful of SJSU students.",
+      tech: ["Python", "MCP", "Multi-agent", "Meta Ray-Ban"],
       url: "https://github.com/himavanthkar",
     },
     {
