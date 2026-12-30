@@ -13,6 +13,7 @@ export const content = {
     "I build agentic AI systems and full-stack products that ship. Currently researching how LLMs verify their own reasoning.",
   location: "San Jose, CA",
   email: "himvanth89@gmail.com",
+  calendly: "https://calendly.com/himvanth89",
 
   links: [
     { label: "GitHub", url: "https://github.com/himavanthkar" },

@@ -192,6 +192,9 @@ export default function FlatPortfolio() {
         <p className="flat-tagline">{content.tagline}</p>
         <div className="flat-links">
           <a className="btn" href={RESUME_PDF} download={RESUME_FILE}>Download résumé (PDF)</a>
+          {content.calendly && (
+            <a className="btn" href={content.calendly} target="_blank" rel="noopener">☕ Book a coffee chat →</a>
+          )}
           <a className="btn ghost" href={OPEN_SOURCE_PAGE}>Open source work →</a>
           {articles.length > 0 && (
             <a className="btn ghost" href="#writing" onClick={scrollTo("writing")}>Articles →</a>
@@ -327,9 +330,12 @@ export default function FlatPortfolio() {
 
       <section className="flat-sec flat-contact">
         <h2>Let's build something<span className="dot">.</span></h2>
-        <p>Have a role, an idea, or just want to talk shop? My inbox is open.</p>
+        <p>Have a role, an idea, or just want to talk shop? My inbox is open, or grab a time to chat over coffee.</p>
         <a className="mailto" href={`mailto:${content.email}`}>{content.email}</a>
-        <div style={{ marginTop: "1rem" }}>
+        <div style={{ marginTop: "1.25rem", display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
+          {content.calendly && (
+            <a className="btn" href={content.calendly} target="_blank" rel="noopener">☕ Book a coffee chat →</a>
+          )}
           <a className="btn ghost" href="#roblox">Explore it as a 3D (Roblox) world instead →</a>
         </div>
       </section>
