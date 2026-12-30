@@ -255,15 +255,34 @@ export default function FlatPortfolio() {
 
       <section className="flat-sec">
         <h2>Selected work</h2>
+        <p className="flat-skills-hint">Tap a project to open the full story, the numbers, and links.</p>
         <div className="flat-projects">
           {content.projects.map((p) => (
-            <article className="project" key={p.title}>
-              {p.award && <span className="pill">{p.award}</span>}
-              <h3>{p.title}</h3>
-              <p>{p.blurb}</p>
-              <div className="chips">{p.tech.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
-              {p.url && p.url !== "#" && <a className="go" href={p.url} target="_blank" rel="noopener">View on GitHub →</a>}
-            </article>
+            <details className="project" key={p.title}>
+              <summary className="project-head">
+                <span className="project-head-main">
+                  {p.award && <span className="pill">{p.award}</span>}
+                  <h3>{p.title}</h3>
+                  {p.one && <span className="project-one">{p.one}</span>}
+                </span>
+                <span className="project-toggle" aria-hidden="true"></span>
+              </summary>
+              <div className="project-body">
+                <p>{p.blurb}</p>
+                {p.highlights && p.highlights.length > 0 && (
+                  <ul className="project-highlights">
+                    {p.highlights.map((h, i) => <li key={i}>{h}</li>)}
+                  </ul>
+                )}
+                <div className="chips">{p.tech.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
+                <div className="project-links">
+                  {p.url && p.url !== "#" && <a className="go" href={p.url} target="_blank" rel="noopener">GitHub →</a>}
+                  {(p.links || []).filter((l) => l.url && l.url !== "#").map((l) => (
+                    <a className="go" key={l.url} href={l.url} target="_blank" rel="noopener">{l.label} →</a>
+                  ))}
+                </div>
+              </div>
+            </details>
           ))}
         </div>
       </section>

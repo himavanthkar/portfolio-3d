@@ -181,6 +181,24 @@ kbd { font-family: "Fredoka", sans-serif; font-size: 0.72rem; background: var(--
 .flat-projects .project h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
 .flat-projects .project p { color: var(--ink-dim); font-size: 0.92rem; margin-bottom: 0.7rem; }
 .flat-projects .go { display: inline-block; margin-top: 0.7rem; color: var(--accent); font-family: "Fredoka", sans-serif; font-size: 0.9rem; }
+/* Expandable project cards */
+.flat-projects .project { padding: 0; overflow: hidden; }
+.project-head { list-style: none; cursor: pointer; display: flex; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.3rem; }
+.project-head::-webkit-details-marker { display: none; }
+.project-head-main { flex: 1; min-width: 0; }
+.project-head h3 { font-size: 1.25rem; margin: 0.35rem 0 0; }
+.project-one { display: block; color: var(--ink-dim); font-size: 0.92rem; margin-top: 0.3rem; line-height: 1.45; }
+.project-toggle { flex: none; width: 24px; height: 24px; margin-top: 0.3rem; border: 1px solid var(--line); border-radius: 50%; position: relative; }
+.project-toggle::before, .project-toggle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 10px; height: 2px; background: var(--accent); transform: translate(-50%, -50%); }
+.project-toggle::after { transform: translate(-50%, -50%) rotate(90deg); transition: opacity 0.2s ease; }
+.project[open] .project-toggle::after { opacity: 0; }
+.project[open] .project-head h3 { color: var(--accent-dk); }
+.project-body { padding: 0 1.3rem 1.2rem; animation: skillIn 0.18s ease both; }
+.project-body > p { color: var(--ink-dim); font-size: 0.95rem; line-height: 1.6; margin: 0 0 0.85rem; }
+.project-highlights { margin: 0 0 0.95rem; padding-left: 1.15rem; display: grid; gap: 0.45rem; }
+.project-highlights li { color: var(--ink); font-size: 0.93rem; line-height: 1.5; }
+.project-links { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+.project-links .go { margin-top: 0; }
 .flat-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
 .flat-skills .skill-label { font-family: "Fredoka", sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 0.5rem; }
 .flat-contact { text-align: center; }

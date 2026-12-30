@@ -106,6 +106,12 @@ export const content = {
       award: "Recursive Agents Hackathon · Research",
       blurb:
         "A self-improving coding-agent team that rewrites its own prompts, playbook, and tools each generation, but keeps a change only when a hidden-test gate (the Ladder) confirms a real gain. Across three seeds, a naive arm accepted 5 of 6 planted cheats; HOLDOUT caught all 10.",
+      one: "Self-improving coding agents that cannot cheat their way to better.",
+      highlights: [
+        "Agents rewrite their own prompts, playbook, and tools each generation.",
+        "A hidden-test gate (the Ladder) keeps a change only when it proves a real gain.",
+        "Across three seeds it caught all 10 planted cheats; a naive arm accepted 5 of 6.",
+      ],
       tech: ["Python", "Self-improving agents", "Hidden-test gates"],
       url: "https://github.com/himavanthkar/holdout-code",
     },
@@ -114,6 +120,12 @@ export const content = {
       award: "Recursive Agents Hackathon",
       blurb:
         "An agent team that calls a task done only when locked acceptance tests pass, mutation testing proves those tests are strong, and a different-model judge agrees. On 100 held-out MBPP+ tasks it cut the false-done rate from 32% to 21% and lifted hidden-test pass rate from 68% to 75%.",
+      one: "An agent team that only calls a task done when it can prove it.",
+      highlights: [
+        "Done requires locked acceptance tests to pass, mutation testing to prove those tests are strong, and a different-model judge to agree.",
+        "On 100 held-out MBPP+ tasks, the false-done rate fell from 32% to 21%.",
+        "Hidden-test pass rate rose from 68% to 75%.",
+      ],
       tech: ["Python", "LLM agents", "Mutation testing"],
       url: "https://github.com/himavanthkar/proof-of-done",
     },
@@ -122,6 +134,12 @@ export const content = {
       award: "Cal Hacks 2026 · Research paper",
       blurb:
         "A guardrailed trade-promotion accountant where the model only drafts wording and code computes every number into an insert-only, bitemporal PostgreSQL ledger under ASC 606. When a forgotten rate amendment surfaced, it re-priced six closed months and proposed a $1.39M catch-up; 42 of 42 planted errors caught at precision 1.000.",
+      one: "A guardrailed AI accountant where code, not the model, touches the numbers.",
+      highlights: [
+        "The model only drafts wording; code computes every number into an insert-only, bitemporal PostgreSQL ledger under ASC 606.",
+        "Surfaced a forgotten rate amendment, re-priced six closed months, and proposed a $1.39M catch-up.",
+        "Caught 42 of 42 planted errors at precision 1.000.",
+      ],
       tech: ["Python", "LLM agents", "PostgreSQL"],
       url: "https://github.com/himavanthkar/jade-calhacks",
     },
@@ -130,6 +148,12 @@ export const content = {
       award: "Open source · Codebreaker",
       blurb:
         "A 465-task benchmark and harness for AI security agents, built from reviewed GitHub Security Advisories across 14 languages and 13 vulnerability classes, each task pinned to a real repo at the commit before the fix. Runs on Cloudflare Workers, Durable Objects, and D1 with Modal sandboxes.",
+      one: "A 465-task benchmark for AI security agents, built from real CVEs.",
+      highlights: [
+        "465 tasks from reviewed GitHub Security Advisories across 14 languages and 13 vulnerability classes.",
+        "Each task is pinned to a real repo at the commit just before the fix.",
+        "Runs on Cloudflare Workers, Durable Objects, and D1 with Modal sandboxes.",
+      ],
       tech: ["Python", "Cloudflare Workers", "Security benchmark"],
       url: "https://github.com/himavanthkar/break-the-code",
     },
@@ -138,6 +162,11 @@ export const content = {
       award: "AWS re:Invent 2026 · Grand finale",
       blurb:
         "A squad of five AI agents on Amazon Bedrock AgentCore that played live 5-versus-5 football matches against other teams' agent squads, tuned its way to the grand finale at AWS re:Invent 2026.",
+      one: "Five AI agents that played live football against other teams' agents.",
+      highlights: [
+        "A squad of five agents on Amazon Bedrock AgentCore played 5-versus-5 matches against other teams' agent squads.",
+        "Tuned roles and tactics between rounds all the way to the grand finale at AWS re:Invent 2026.",
+      ],
       tech: ["Amazon Bedrock AgentCore", "Multi-agent", "AWS"],
       url: "https://github.com/himavanthkar",
     },
@@ -146,6 +175,12 @@ export const content = {
       award: "TreeHacks 2026 · Healthcare",
       blurb:
         "A seven-agent planner on an OS-style scheduler (multilevel feedback queue, bin packing) that treats user energy as a CPU budget and replans when a day breaks. Rebuilt on a custom MCP server, controlled hands-free by voice through Meta Ray-Ban smart glasses, and used daily by a handful of SJSU students.",
+      one: "A day-planner that runs your schedule like an operating system.",
+      highlights: [
+        "Seven agents on an OS-style scheduler (multilevel feedback queue, bin packing) treat your energy as a CPU budget.",
+        "Replans the day when it breaks; rebuilt on a custom MCP server.",
+        "Controlled hands-free by voice through Meta Ray-Ban glasses; used daily by a handful of SJSU students.",
+      ],
       tech: ["Python", "MCP", "Multi-agent", "Meta Ray-Ban"],
       url: "https://github.com/himavanthkar/rewind_Treehacks",
     },
@@ -154,6 +189,12 @@ export const content = {
       award: "LA Hacks 2026",
       blurb:
         "A local-first context engine that serves ranked context to Cursor and Claude Desktop over an MCP server, searching text, code, PDFs, and images with hybrid retrieval (SQLite FTS5, vector search, SigLIP image embeddings, OCR) and llama.cpp, entirely on device.",
+      one: "A local-first context engine for Cursor and Claude Desktop, all on-device.",
+      highlights: [
+        "Serves ranked context to Cursor and Claude Desktop over an MCP server.",
+        "Hybrid retrieval over text, code, PDFs, and images: SQLite FTS5, vector search, SigLIP embeddings, and OCR.",
+        "Local inference with llama.cpp, so nothing leaves the machine.",
+      ],
       tech: ["llama.cpp", "MCP", "Hybrid retrieval"],
       url: "https://github.com/himavanthkar/Local-First-Multimodal-File-Index-via-MCP",
     },
