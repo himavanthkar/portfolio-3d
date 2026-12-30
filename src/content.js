@@ -13,7 +13,7 @@ export const content = {
     "I build agentic AI systems and full-stack products that ship. Currently researching how LLMs verify their own reasoning.",
   location: "San Jose, CA",
   email: "himvanth89@gmail.com",
-  calendly: "https://calendly.com/himvanth89",
+  calendly: "https://calendly.com/himvanth89/30min",
 
   links: [
     { label: "GitHub", url: "https://github.com/himavanthkar" },
@@ -64,13 +64,13 @@ export const content = {
     },
     {
       role: "Open Source Contributor",
-      org: "35 open-source projects",
+      org: "46 open-source projects",
       meta: "OpenTelemetry · NVIDIA SkillEvaluator · Bokeh · OpenSSF cve-bin-tool",
       period: "Ongoing",
       link: "open-source/",
       linkLabel: "See the full open source log →",
       points: [
-        "75 pull requests merged into 35 external open-source projects, with more in review, all maintainer-reviewed on real repos, none of my own.",
+        "125 pull requests merged into 46 external open-source projects, with 78 more in review, all maintainer-reviewed on real repos, none of my own.",
         "Landed fixes in OpenTelemetry (CNCF), Bokeh (NumFOCUS), OpenSSF cve-bin-tool, Bytebase DBHub, and PyGraphistry: reproduce the issue, write the fix and the tests, then carry it through maintainer review.",
         "Documented the whole process publicly, including an NVIDIA SkillEvaluator fix that merged only after seven rounds of review.",
       ],
@@ -178,6 +178,61 @@ export const content = {
     Pandas: "Advanced", PostgreSQL: "Advanced", MongoDB: "Proficient", Redis: "Familiar", DynamoDB: "Proficient", "SQLite FTS5": "Proficient", LanceDB: "Familiar", OpenSearch: "Familiar", Neo4j: "Familiar",
     AWS: "Advanced", RunPod: "Proficient", Docker: "Proficient", Modal: "Familiar", "Cloudflare Workers": "Proficient", "GitHub Actions": "Advanced", CircleCI: "Proficient", Terraform: "Proficient", pytest: "Proficient",
     FastAPI: "Proficient", Django: "Proficient", "Node.js": "Advanced", React: "Advanced", "Next.js": "Proficient", "React Native": "Proficient",
+  },
+
+  // --- Skill notes (draft: one line on how I actually use each) --------------
+  // Shown in the "tap a skill" detail. Grounded in the résumé/projects; the
+  // thinner ones (Whisper, Redis, LanceDB, OpenSearch, Neo4j, CircleCI, FastAPI,
+  // Django, Next.js, React Native) are best guesses to tighten with real detail.
+  skillNotes: {
+    // Languages
+    Python: "My primary language: the thesis evaluation pipeline, all 127 open-source fixes, and every agent project are Python.",
+    TypeScript: "The Nimbus gateway contribution (~1,100 lines) and most of my web tooling are TypeScript.",
+    JavaScript: "Open-source fixes in JS parsers and tools (meriyah, javascript-obfuscator) and the front-ends of my hackathon projects.",
+    SQL: "JADE's bitemporal PostgreSQL ledger, real-time validation on 25K+ daily transactions at WinIT, and many database-tool fixes (mycli, Antares, DBHub).",
+    // LLM Eval & Agents
+    LangGraph: "Orchestrates the multi-agent planners in HOLDOUT, Proof of Done, and Rewind.",
+    LangChain: "Agent tooling and retrieval glue across my LLM projects.",
+    CrewAI: "Multi-agent role orchestration in hackathon builds.",
+    "Bedrock AgentCore": "Ran a five-agent squad on Amazon Bedrock AgentCore to the AWS re:Invent 2026 grand finale.",
+    MCP: "Built custom MCP servers for Rewind (voice agents) and Obi/Dispatch (on-device context), plus fixes to DBHub, an MCP server for databases.",
+    OpenTelemetry: "Contributed to OpenTelemetry's GenAI instrumentation and use it to trace agent runs.",
+    EvalPlus: "Scored models on MBPP+ and HumanEval+ in Proof of Done and the thesis work.",
+    LiveCodeBench: "A contamination-resistant benchmark I use to measure coding models in my evaluation work.",
+    // ML & Inference
+    PyTorch: "Trained a ResNet50 to detect breast cancer from mammograms at 91.8% accuracy.",
+    "scikit-learn": "Ensemble models, anomaly detection, and K-means / RFM segmentation on 1.5M+ users at WinIT.",
+    vLLM: "Self-host open models on vLLM (RunPod GPUs) for the thesis evaluation pipeline.",
+    "llama.cpp": "Runs the models in Obi / Dispatch entirely on-device.",
+    TensorRT: "Optimized the mammogram CNN for GPU inference at the UDAAN lab.",
+    Whisper: "Speech-to-text for voice-driven interfaces.",
+    // Data & Retrieval
+    Pandas: "Behaviour data for 1.5M+ users, thesis result tables, and dataframe-library fixes (PyGraphistry).",
+    PostgreSQL: "JADE's insert-only bitemporal ledger, plus fixes at the SQL layer (Antares, ibis).",
+    MongoDB: "Real-time validation pipelines at WinIT at 99.2% data quality.",
+    Redis: "Caching and queues in backend services.",
+    DynamoDB: "Backed the AWS services I shipped at WinIT (Lambda + API Gateway + DynamoDB).",
+    "SQLite FTS5": "The full-text half of Obi / Dispatch's hybrid on-device retrieval.",
+    LanceDB: "On-device vector store for retrieval.",
+    OpenSearch: "Search and retrieval over larger corpora.",
+    Neo4j: "Graph data modelling and queries.",
+    // Cloud & DevOps
+    AWS: "Shipped Lambda, API Gateway, and DynamoDB services at WinIT; AWS re:Invent Grant Scholar (200 of 100,000).",
+    RunPod: "Rent GPUs to self-host vLLM for model evaluation.",
+    Docker: "Containerised the services I shipped at WinIT.",
+    Modal: "Sandboxes that run untrusted code in the break-the-code security benchmark.",
+    "Cloudflare Workers": "break-the-code runs on Workers, Durable Objects, and D1.",
+    "GitHub Actions": "CI/CD at WinIT and the checks on every open-source pull request.",
+    CircleCI: "CI pipelines for build and test.",
+    Terraform: "Infrastructure-as-code for the AWS stack at WinIT.",
+    pytest: "Every open-source fix ships with pytest tests that prove it.",
+    // Backend & Frontend
+    FastAPI: "Python API backends for my agent and data projects.",
+    Django: "Server-rendered Python web apps.",
+    "Node.js": "Backend services and build tooling.",
+    React: "This portfolio (React Three Fiber) and the COVID-analysis web app.",
+    "Next.js": "React apps with server rendering.",
+    "React Native": "Cross-platform mobile front-ends.",
   },
 
   // --- Articles (the user's published newsletter pieces) -------------------

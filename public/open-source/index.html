@@ -164,8 +164,8 @@ footer a{font-weight:700;color:var(--ink)}
     <span class="meta">MS Computer Science, San Jose State University</span>
     <a href="https://github.com/himavanthkar" target="_blank" rel="noopener">github.com/himavanthkar</a>
   </div>
-  <h1><em>75 fixes</em> merged into 35 open-source projects.</h1>
-  <p class="sub">In six weeks. Python and TypeScript. More than half are bugs I found myself by running the software on inputs its tests did not cover. Each one begins with a test that fails.</p>
+  <h1><em>127 fixes</em> merged into 47 open-source projects.</h1>
+  <p class="sub">In seven weeks. Python and TypeScript. More than half are bugs I found myself by running the software on inputs its tests did not cover. Each one begins with a test that fails.</p>
 
   <div class="graph">
     <canvas id="merge" aria-hidden="true"></canvas>
@@ -173,9 +173,9 @@ footer a{font-weight:700;color:var(--ink)}
   </div>
 
   <div class="stats">
-    <div class="stat"><b>75</b><span>pull requests merged since Nov 13, 2026</span></div>
-    <div class="stat"><b>35</b><span>projects that merged my work</span></div>
-    <div class="stat"><b>72</b><span>more pull requests in review, in 44 projects</span></div>
+    <div class="stat"><b>127</b><span>pull requests merged since Nov 13, 2026</span></div>
+    <div class="stat"><b>47</b><span>projects that merged my work</span></div>
+    <div class="stat"><b>75</b><span>more pull requests in review, in 48 projects</span></div>
     <div class="stat"><b>4 min</b><span>fastest merge. The longest took 7 review rounds</span></div>
   </div>
   <div class="logos" aria-label="Organisations that merged this work">
@@ -193,7 +193,7 @@ footer a{font-weight:700;color:var(--ink)}
     </div>
     <div class="controls">
       <button type="button" id="prev">Previous</button>
-      <span class="count" id="count" aria-live="polite">1 / 35</span>
+      <span class="count" id="count" aria-live="polite">1 / 47</span>
       <button type="button" id="next">Next</button>
     </div>
   </div>
@@ -204,7 +204,7 @@ footer a{font-weight:700;color:var(--ink)}
   <div class="kicker">What it shows</div>
   <h2>Six skills, each with its proof</h2>
   <div class="grid">
-    <div class="proof" style="--hue:#3D4663"><h3>Fast in a new codebase</h3><p>A first merged fix in 35 different projects, from a 20,000-star plotting library to a SQL compiler.</p></div>
+    <div class="proof" style="--hue:#3D4663"><h3>Fast in a new codebase</h3><p>A first merged fix in 47 different projects, from a 20,000-star plotting library to a SQL compiler.</p></div>
     <div class="proof" style="--hue:#3A5160"><h3>Finds bugs nobody reported</h3><p>More than half of the merged fixes came from my own testing, not from an open issue.</p></div>
     <div class="proof" style="--hue:#4A4668"><h3>Test first, every time</h3><p>Each fix has a test that fails on the old code. NVIDIA's reviewers deleted single lines of my fix to check a test caught it.</p></div>
     <div class="proof" style="--hue:#38506A"><h3>Good in code review</h3><p>Seven review rounds at NVIDIA, four at Unstructured. Twice I threw away my design for the one the owner wanted.</p></div>
@@ -253,7 +253,7 @@ footer a{font-weight:700;color:var(--ink)}
   <div class="kicker">On your team</div>
   <h2>What this brings to a company</h2>
   <div class="bring">
-    <div style="--hue:#3D4663"><i>1</i><div><b>Productive in days</b><p>Build it, run the tests, learn the conventions, ship a fix. I have done that first week 35 times in six weeks.</p></div></div>
+    <div style="--hue:#3D4663"><i>1</i><div><b>Productive in days</b><p>Build it, run the tests, learn the conventions, ship a fix. I have done that first week 47 times in seven weeks.</p></div></div>
     <div style="--hue:#3A5160"><i>2</i><div><b>Finds the failure before a customer does</b><p>Wrong query results in Ibis, PyGraphistry and Feast were found by comparison, not by a bug report.</p></div></div>
     <div style="--hue:#4A4668"><i>3</i><div><b>Small changes that are easy to review</b><p>Most merged pull requests are under 150 lines with tests. Several merged within hours.</p></div></div>
     <div style="--hue:#38506A"><i>4</i><div><b>Already in the AI stack</b><p>LLM gateways, MCP servers, OpenTelemetry tracing for model calls, agent evaluation, document parsing, dataframes and SQL engines.</p></div></div>
@@ -262,14 +262,14 @@ footer a{font-weight:700;color:var(--ink)}
 
 <section class="wrap" id="review">
   <div class="kicker">In review now</div>
-  <h2>72 more, waiting on maintainers</h2>
+  <h2>75 more, waiting on maintainers</h2>
   <p class="lede">A selection. Two of the Feast fixes are already approved.</p>
   <div class="chips" id="chips"></div>
 </section>
 
 <section class="wrap" id="lessons">
   <div class="kicker">What I learned</div>
-  <h2>Eight lessons from 75 merges</h2>
+  <h2>Eight lessons from 127 merges</h2>
   <ol class="lessons">
     <li><span><b>The patch is the cheap part.</b> <span>Finding the cause and proving it take most of the time.</span></span></li>
     <li><span><b>Passing my own checks is not proof.</b> <span>Reviewers found real bugs in work that passed every test I wrote.</span></span></li>
@@ -283,7 +283,7 @@ footer a{font-weight:700;color:var(--ink)}
 </section>
 
 <footer class="wrap">
-  Counted from GitHub on December 28, 2026. Every pull request is public:
+  Counted from GitHub on December 30, 2026. Every pull request is public:
   <a href="https://github.com/pulls?q=is%3Apr+author%3Ahimavanthkar+is%3Amerged" target="_blank" rel="noopener">see all merged pull requests</a>.
 </footer>
 
@@ -297,7 +297,7 @@ const P = [
   l:"An approver found a stream error recorded as a success. Error paths need their own tests."},
  {n:"SkillEvaluator", o:"NVIDIA", repo:"NVIDIA/SkillEvaluator",
   w:"NVIDIA's tool for evaluating the skills of AI agents.",
-  prs:[[1007,"The evaluation-file parser read notes as the test prompt and ignored expected behaviours."]],
+  prs:[[1007,"The evaluation-file parser read notes as the test prompt and ignored expected behaviours."],[1194,"License detection recognises BSD license files that never say \"BSD\"."],[1198,"License detection recognises MIT-0, 0BSD and Zlib files."]],
   l:"Seven review rounds. Each round the reviewer ran 30 to 47 real headings through my parser."},
  {n:"Bokeh", o:"NumFOCUS · 20,000 stars", repo:"bokeh/bokeh",
   w:"Interactive plotting library: Python API, TypeScript rendering engine.",
@@ -309,7 +309,7 @@ const P = [
   l:"Ten merges in a few days. The maintainer corrected one of my claims: check the reference first."},
  {n:"PyGraphistry", o:"Graphistry", repo:"graphistry/pygraphistry",
   w:"Graph analytics with its own query language, on pandas and Polars.",
-  prs:[[2983,"Aggregate columns returned in the order the query writes them."],[2986,"A Polars aggregate was read from the wrong column."],[3055,"Columns lost next to a whole node."],[2591,"Clear connection errors from every server call."],[2592,"Tests no longer depend on run order."],[3066,"A size-limit cleanup."],[3130,"Edge columns kept on a graph that has no edges."],[3067,"Columns next to a whole node kept after a connected OPTIONAL MATCH."],[3078,"Hypergraph: an entity column named src, dst or edgeType kept apart from the edge columns."],[3079,"igraph: each edge keeps its own values after a sort or filter."],[3129,"Predicates in a call's filters preserved across JSON."],[3131,"Polars text filters fill missing cells with True when na=True."]],
+  prs:[[2983,"Aggregate columns returned in the order the query writes them."],[2986,"A Polars aggregate was read from the wrong column."],[3055,"Columns lost next to a whole node."],[2591,"Clear connection errors from every server call."],[2592,"Tests no longer depend on run order."],[3066,"A size-limit cleanup."],[3130,"Edge columns kept on a graph that has no edges."],[3067,"Columns next to a whole node kept after a connected OPTIONAL MATCH."],[3078,"Hypergraph: an entity column named src, dst or edgeType kept apart from the edge columns."],[3079,"igraph: each edge keeps its own values after a sort or filter."],[3129,"Predicates in a call's filters preserved across JSON."],[3131,"Polars text filters fill missing cells with True when na=True."],[3076,"A node id can share a name with an edge endpoint, or be named index, in undirected hops."],[3307,"Edge endpoints with a pandas category dtype are accepted."]],
   l:"The maintainer found a case where my branch was wrong. I fixed the root cause, not the symptom."},
  {n:"mycli", o:"dbcli · 12,000 stars", repo:"dbcli/mycli",
   w:"A MySQL command-line client with auto-completion.",
@@ -343,7 +343,7 @@ const P = [
   w:"The syntax highlighter behind Sphinx and many documentation tools.",
   prs:[[3816,"YAML keys with brackets, commas or quotes were highlighted as strings."],[3810,"Terraform: every operator is now lexed."]],
   l:"Compared with PyYAML's scanner on 4,887 real files."},
- {n:"LLM Gateway", o:"Manifest · 7,700 stars", repo:"mnfst/llm-gateway",
+ {n:"Manifest", o:"Manifest · 7,700 stars", repo:"mnfst/manifest",
   w:"An open-source gateway that routes LLM requests with fallbacks.",
   prs:[[3277,"Pinning a route to one API key did not apply to the fallback models."]],
   l:"A fallback could run on another application's key."},
@@ -369,7 +369,7 @@ const P = [
   l:"Found by running every query function on odd values."},
  {n:"Orval", o:"Orval", repo:"orval-labs/orval",
   w:"Generates typed API clients and mocks from an OpenAPI spec.",
-  prs:[[4904,"Query parameters declared with a content type are now sent as JSON."]],
+  prs:[[4904,"Query parameters declared with a content type are now sent as JSON."],[5071,"JSON and binary request bodies are sent the right way for fetch and solid-start."]],
   l:"Read the spec's own rules for how each parameter should be serialised."},
  {n:"djLint", o:"djLint", repo:"djlint/djLint",
   w:"A formatter and linter for HTML templates: Django, Jinja, Nunjucks and more.",
@@ -377,7 +377,7 @@ const P = [
   l:"A block's start and end are easy to mismatch when the tag wraps across lines."},
  {n:"mechanize", o:"python-mechanize", repo:"python-mechanize/mechanize",
   w:"A programmatic, stateful web browser for Python: it follows links and submits forms with no real browser.",
-  prs:[[132,"A select with a disabled selected option is read correctly."],[133,"An option takes its value from its own text when it has no value attribute."],[134,"Forms are submitted in the character encoding named in the HTTP headers."]],
+  prs:[[132,"A select with a disabled selected option is read correctly."],[133,"An option takes its value from its own text when it has no value attribute."],[134,"Forms are submitted in the character encoding named in the HTTP headers."],[135,"No option is selected by default in a list box."],[136,"Backslashes and line breaks in a page's URLs are read the way browsers read them."],[137,"Controls with no name are sent as browsers send them."],[138,"Line breaks in forms are sent as CRLF."],[139,"Forms with an unusual method or enctype are submitted."],[140,"Controls of an unknown type are treated as browsers treat them."],[141,"The bytes of URLs in Location and Refresh headers are percent-encoded."],[142,"Refresh values are read the way browsers read them."],[143,"Unreadable cookie attributes are ignored."],[144,"Two-digit years in cookies are read the way browsers read them."],[145,"A cookie with no domain is sent only to the host that set it."],[148,"Forms are submitted in the encoding the page declares."],[149,"Forms are submitted in the encoding of their accept-charset attribute."]],
   l:"A browser library has to read a form the way a browser would, down to disabled options and the page's own encoding."},
  {n:"octoDNS", o:"octoDNS", repo:"octodns/octodns",
   w:"DNS as code: it manages records across many providers from one set of config.",
@@ -397,11 +397,11 @@ const P = [
   l:"Renaming is safe only when it can never collide with a name you chose to leave alone."},
  {n:"arlpy", o:"Acoustic Research Lab · NUS", repo:"org-arl/arlpy",
   w:"A Python toolbox for underwater acoustics and signal processing.",
-  prs:[[131,"The short-time Fourier transform of complex data with overlap is correct."],[132,"Skewed stable random numbers are drawn from the right distribution."]],
+  prs:[[131,"The short-time Fourier transform of complex data with overlap is correct."],[132,"Skewed stable random numbers are drawn from the right distribution."],[133,"bb2pb and lfilter0 handle several signals along the last axis."],[134,"awgn adds complex noise to complex64 signals."],[135,"delay_and_sum is scaled correctly with shading."],[136,"broadband handles real data at 0 Hz and at half the sampling rate."]],
   l:"Signal code is easy to get wrong on complex input and in the tail of a distribution. I tested both."},
  {n:"robotframework-robocop", o:"Robot Framework · MarketSquare", repo:"MarketSquare/robotframework-robocop",
   w:"Robocop, the linter and formatter for Robot Framework.",
-  prs:[[2019,"Every branch of a multi-line inline IF is kept when separators are normalised."]],
+  prs:[[2019,"Every branch of a multi-line inline IF is kept when separators are normalised."],[2026,"The line breaks of multi-line inline IFs are kept when newlines are normalised."],[2029,"An inline IF with a comment after the assignment is aligned correctly."]],
   l:"A formatter may never change what the code does across the branches of an inline IF."},
  {n:"cantools", o:"cantools", repo:"cantools/cantools",
   w:"A Python library for CAN bus database files: it encodes and decodes automotive messages.",
@@ -409,7 +409,7 @@ const P = [
   l:"Encoding should fail loudly on a value that will not fit, not write silent garbage onto the bus."},
  {n:"chardet", o:"chardet", repo:"chardet/chardet",
   w:"The character-encoding detector used across the Python ecosystem.",
-  prs:[[515,"A source map is no longer read as UTF-7 because of its byte pattern."]],
+  prs:[[515,"A source map is no longer read as UTF-7 because of its byte pattern."],[517,"SIP+D2U in a DNS zone is no longer read as UTF-7."]],
   l:"A detector must not trust a byte pattern that another format can produce by accident."},
  {n:"FormatJS", o:"FormatJS · React Intl", repo:"formatjs/formatjs",
   w:"The internationalisation libraries behind React Intl.",
@@ -430,10 +430,58 @@ const P = [
  {n:"DocETL", o:"UC Berkeley EPIC Lab", repo:"ucbepic/docetl",
   w:"A system for building LLM-powered document-processing pipelines.",
   prs:[[565,"Link resolution counts its embedding cost and runs with no blocking threshold."]],
-  l:"Cost should be measured, and a step should not block on a threshold that was never set."}
+  l:"Cost should be measured, and a step should not block on a threshold that was never set."},
+ {n:"ImageMagick", o:"ImageMagick", repo:"ImageMagick/ImageMagick",
+  w:"The image-processing suite used across the web for over thirty years.",
+  prs:[[9358,"The PegtopLight compositing operator uses the PegTop formula again."],[9359,"The RMS evaluate-sequence operator squares the first image."]],
+  l:"Image maths has to match the published formula exactly; the reviewer checks the output pixel by pixel."},
+ {n:"PettingZoo", o:"Farama Foundation", repo:"Farama-Foundation/PettingZoo",
+  w:"Standard multi-agent reinforcement-learning environments, the multi-agent side of Gymnasium.",
+  prs:[[1672,"parallel_to_aec no longer crashes when an agent joins and ends on the same step."]],
+  l:"A conversion layer has to handle the agent that appears and disappears in one step, not just the steady state."},
+ {n:"Panel", o:"HoloViz", repo:"holoviz/panel",
+  w:"A Python framework for building dashboards and data apps.",
+  prs:[[9521,"DiscreteSlider accepts dates and other options that are not numbers."]],
+  l:"A widget called discrete should take any ordered values, not assume numbers."},
+ {n:"OCRmyPDF", o:"OCRmyPDF", repo:"ocrmypdf/OCRmyPDF",
+  w:"Adds a searchable text layer to scanned PDFs.",
+  prs:[[1869,"JPEGs with a mask stay JPEGs when the PDF is optimised."]],
+  l:"An optimiser must not change an image's format when that would drop data the PDF relies on."},
+ {n:"Etherpad", o:"Etherpad", repo:"ether/etherpad",
+  w:"The real-time collaborative document editor used across many open communities.",
+  prs:[[8779,"The native PDF export keeps lists and spaces and stops underlines from running on."]],
+  l:"Export formatting is easy to regress, so the fix needed a rendered PDF to prove it."},
+ {n:"Antares SQL", o:"Antares SQL", repo:"antares-sql/antares",
+  w:"A cross-platform SQL client with a visual table editor.",
+  prs:[[1110,"PostgreSQL intervals keep their value through exports and edits instead of turning into JSON."],[1112,"PostgreSQL arrays survive export, copy and edit."],[1113,"Rows with JSON or arrays can be saved and deleted on a table with no key."],[1115,"Fractions of a second are kept in the SQL export of all rows."],[1116,"Bit strings are shown and exported without their neighbours' bits."]],
+  l:"A database client has to round-trip every column type, not just the common ones."},
+ {n:"pyecharts", o:"pyecharts", repo:"pyecharts/pyecharts",
+  w:"A Python binding for Apache ECharts, for interactive charts.",
+  prs:[[2531,"MinorSplitLineOpts applies its width, type and opacity."],[2535,"animation_opts accepts a dict."],[2537,"The wordcloud applies textstyle_opts and the shadow of highlighted words."]],
+  l:"A binding is only useful if every option it exposes reaches the library underneath."},
+ {n:"PyGSP", o:"EPFL LTS2", repo:"epfl-lts2/pygsp",
+  w:"Graph signal processing in Python: filters and transforms defined on graphs.",
+  prs:[[129,"graph_sparsify and graph_multiresolution work with recent SciPy."],[132,"lmax is estimated again after the Laplacian type changes."],[133,"The graph pyramid works for several signals and default parameters."],[136,"graph_multiresolution no longer crashes when it runs out of nodes."],[146,"Nearest-neighbour graphs handle identical points without spurious self-loops."]],
+  l:"Numerical code rots as its dependencies move; several of these were SciPy API drift."},
+ {n:"Xpra", o:"Xpra", repo:"Xpra-org/xpra",
+  w:"Screen for X: it runs remote applications and reattaches their windows anywhere.",
+  prs:[[5273,"Window shapes with short runs of pixels are drawn correctly."],[5274,"Scaled window shapes get the right size."],[5276,"Red and blue are no longer swapped with csc_cython on RGB or RGBX."]],
+  l:"Pixel-format and scaling bugs only show on screen, so each fix needed a before-and-after capture."},
+ {n:"Wapiti", o:"Wapiti", repo:"wapiti-scanner/wapiti",
+  w:"A web-application vulnerability scanner.",
+  prs:[[1003,"Fields that name their form with the form attribute are submitted with it."],[1004,"The srcset attribute is split the way browsers split it."],[1009,"A meta refresh with no url= is followed."]],
+  l:"A scanner has to parse HTML exactly as a browser does, or it misses the inputs an attacker can reach."},
+ {n:"pikepdf", o:"pikepdf", repo:"pikepdf/pikepdf",
+  w:"A Python library for reading and editing PDFs, built on QPDF.",
+  prs:[[811,"JPEG images are given the colours that PDF viewers actually show."]],
+  l:"Colour handling has to match what the viewer does, not just what the spec allows."},
+ {n:"fastavro", o:"fastavro", repo:"fastavro/fastavro",
+  w:"A fast Python implementation of the Avro data-serialisation format.",
+  prs:[[970,"A bytes value picks a bytes or fixed branch of a union before an array branch."]],
+  l:"Union resolution has to prefer the branch that matches the value's real type."}
 ];
 const REVIEW = [
- ["auto-round","Intel"],["falconpy","CrowdStrike"],["streamdown","Vercel"],["feast","Linux Foundation · approved"],["phoenix","Arize AI"],["cel-python","Cloud Custodian"],["emulate","WorkOS"],["singlestoredb-python","SingleStore"],["torchmetrics","Lightning AI"],["OCRmyPDF","OCRmyPDF"],["PyTables","PyTables"],["anndata","scverse"],["panel","HoloViz"],["Tortoise ORM","Tortoise"],["PettingZoo","Farama Foundation"],["OpenFGA SDK","CNCF"],["oas","ReadMe"],["aimock","CopilotKit"],["ibis","4 more in review"],["pygraphistry","7 more in review"]
+ ["auto-round","Intel"],["falconpy","CrowdStrike"],["streamdown","Vercel"],["feast","Linux Foundation · approved"],["phoenix","Arize AI"],["cel-python","Cloud Custodian"],["emulate","WorkOS"],["singlestoredb-python","SingleStore"],["torchmetrics","Lightning AI"],["Pillow","Python Pillow"],["PyTables","PyTables"],["anndata","scverse"],["pydal","web2py"],["Tortoise ORM","Tortoise"],["narwhals","Narwhals"],["FxTS","Marpple"],["OpenFGA SDK","CNCF"],["oas","ReadMe"],["aimock","CopilotKit"],["ibis","4 more in review"],["pygraphistry","7 more in review"]
 ];
 
 function rng(seed){let s=0;for(const ch of seed)s=(s*31+ch.charCodeAt(0))>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}

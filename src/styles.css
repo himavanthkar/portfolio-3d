@@ -404,7 +404,8 @@ body.rw-inside .rw-sign { display: none !important; }          /* other building
 .skill-level .dots { display: inline-flex; gap: 3px; }
 .skill-level .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
 .skill-level .dots i.on { background: var(--accent); }
-.skill-where { margin-top: 0.5rem; color: var(--ink-dim); font-size: 0.95rem; }
+.skill-note { margin: 0.6rem 0 0; color: var(--ink); font-size: 1rem; line-height: 1.55; max-width: 60ch; }
+.skill-where { margin-top: 0.5rem; color: var(--ink-dim); font-size: 0.9rem; }
 .skill-detail-x { position: absolute; top: 7px; right: 11px; border: none; background: none; font-size: 1.4rem; line-height: 1; color: var(--ink-faint); cursor: pointer; }
 .skill-detail-x:hover { color: var(--accent); }
 @media (max-width: 560px) { .flat-avatar { width: 68px; height: 68px; } .flat-avatar-ph { font-size: 1.5rem; } }

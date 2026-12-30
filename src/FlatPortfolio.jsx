@@ -308,6 +308,7 @@ export default function FlatPortfolio() {
           const lv = levels[skill] || "Proficient";
           const rank = LEVEL_RANK[lv] || 2;
           const where = whereUsed(skill);
+          const note = (content.skillNotes || {})[skill];
           return (
             <div className="skill-detail" role="status" aria-live="polite">
               <button className="skill-detail-x" aria-label="Close" onClick={() => setSkill(null)}>×</button>
@@ -320,9 +321,10 @@ export default function FlatPortfolio() {
                   {lv}
                 </span>
               </div>
-              <div className="skill-where">
-                {where.length ? <>Used in: {where.join(", ")}</> : <>Part of my core toolkit.</>}
-              </div>
+              {note && <p className="skill-note">{note}</p>}
+              {where.length > 0 && (
+                <div className="skill-where">Used in: {where.join(", ")}</div>
+              )}
             </div>
           );
         })()}
